@@ -2885,8 +2885,9 @@
                 const memCount = (sess && sess.memories) ? sess.memories.length : 0;
                 const isInMyChats = state.myChatIds.indexOf(c.id) !== -1;
 
-                const photoHtml = c.avatar
-                    ? '<img src="' + escapeHtml(c.avatar) + '" alt="' + escapeHtml(c.name) + '">'
+                const shownAvatar = c.avatar || ((DEFAULT_CHARACTERS.find(function (d) { return d.id === c.id; }) || {}).avatar || '');
+                const photoHtml = shownAvatar
+                    ? '<img src="' + escapeHtml(shownAvatar) + '" alt="' + escapeHtml(c.name) + '">'
                     : [
                         '<div class="photo-placeholder">',
                         '<div class="photo-placeholder-icon">📷</div>',
@@ -2907,7 +2908,7 @@
                                 topRightBadge,
                             '</div>',
                             photoHtml,
-                            '<span class="photo-upload-badge">' + (c.avatar ? '✎ Фото' : '+ Фото') + '</span>',
+                            '<span class="photo-upload-badge">' + (shownAvatar ? '✎ Фото' : '+ Фото') + '</span>',
                         '</div>',
                         '<div class="char-body">',
                             '<div>',
@@ -3072,8 +3073,9 @@
 
                     const isBuiltInChar = DEFAULT_CHARACTERS.some(function (d) { return d.id === c.id; });
 
-                    const avatarHtml = c.avatar
-                        ? '<img src="' + escapeHtml(c.avatar) + '" alt="' + escapeHtml(c.name) + '">'
+                    const shownAvatarChat = c.avatar || ((DEFAULT_CHARACTERS.find(function (d) { return d.id === c.id; }) || {}).avatar || '');
+                    const avatarHtml = shownAvatarChat
+                        ? '<img src="' + escapeHtml(shownAvatarChat) + '" alt="' + escapeHtml(c.name) + '">'
                         : escapeHtml(c.name.slice(0, 1));
 
                     const triggerChip = evalState.badgeLabel
