@@ -1323,6 +1323,57 @@
             border-color: rgba(16, 185, 129, 0.4);
             color: #6ee7b7;
         }
+
+        /* ===== СВЕТЛАЯ ПАСТЕЛЬНАЯ ТЕМА (по умолчанию) ===== */
+        :root[data-theme="light"] {
+            --bg: #fbf7fb;
+            --surface: #ffffff;
+            --surface-2: #f6eff8;
+            --surface-3: #efe6f3;
+            --border: #e4d8ea;
+            --border-bright: #cbbad8;
+            --text: #3d3550;
+            --text-muted: #7f7594;
+            --crimson: #e89bb4;
+            --violet: #b9a6e6;
+            --green: #9fd6b9;
+            --amber: #f1d08a;
+            --cyan: #9dd3e0;
+            color-scheme: light;
+        }
+        :root[data-theme="light"] .app-header { background: rgba(251, 247, 251, 0.94); }
+        :root[data-theme="light"] .brand { color: #3d3550; }
+        :root[data-theme="light"] .brand-slash { color: #e89bb4; }
+        :root[data-theme="light"] .brand-rp { background: linear-gradient(135deg, #e89bb4, #b9a6e6); -webkit-background-clip: text; background-clip: text; }
+        :root[data-theme="light"] .btn-primary,
+        :root[data-theme="light"] .btn-roleplay,
+        :root[data-theme="light"] .send-btn { color: #3d3550; box-shadow: 0 4px 16px rgba(185, 166, 230, 0.35); }
+        :root[data-theme="light"] .tab-btn.active { color: #3d3550; border-color: #e89bb4; background: linear-gradient(135deg, rgba(232, 155, 180, 0.28), rgba(185, 166, 230, 0.28)); }
+        :root[data-theme="light"] .tab-btn.active .tab-count { background: #e89bb4; color: #3d3550; }
+        :root[data-theme="light"] .chip.active { background: #e89bb4; color: #3d3550; }
+        :root[data-theme="light"] .char-photo-box { background: radial-gradient(circle at top, #fdf6fb, #efe6f3); }
+        :root[data-theme="light"] .photo-upload-badge,
+        :root[data-theme="light"] .badge { background: rgba(255, 255, 255, 0.9); color: #3d3550; border-color: #e4d8ea; }
+        :root[data-theme="light"] .modal-backdrop { background: rgba(120, 100, 140, 0.35); }
+        :root[data-theme="light"] .welcome-gate { background: radial-gradient(circle at top, #fff5fa 0%, #fbf7fb 65%); }
+        :root[data-theme="light"] .toast { background: #ffffff; color: #3d3550; border-color: #e89bb4; }
+        :root[data-theme="light"] .trigger-pill-item { background: rgba(255, 255, 255, 0.92); }
+        :root[data-theme="light"] .info-box { background: rgba(157, 211, 224, 0.25); }
+        :root[data-theme="light"] .input-field,
+        :root[data-theme="light"] .select-field,
+        :root[data-theme="light"] .textarea-field { background: #ffffff; color: #3d3550; border-color: #e4d8ea; }
+
+        /* ===== СВЕТЛАЯ ТЕМА: СТАРТОВЫЙ ЭКРАН С ИНСТРУКЦИЕЙ ПО КЛЮЧУ ===== */
+        :root[data-theme="light"] .welcome-gate,
+        :root[data-theme="light"] .welcome-gate * { color: #3d3550; }
+        :root[data-theme="light"] .welcome-gate .guide-provider-title { color: #3d3550; font-weight: 900; }
+        :root[data-theme="light"] .welcome-gate .guide-provider-desc,
+        :root[data-theme="light"] .welcome-gate .field-label { color: #6b6282; }
+        :root[data-theme="light"] .welcome-gate code { background: #efe6f3; color: #5b4a7a; padding: 1px 4px; border-radius: 4px; }
+        :root[data-theme="light"] .welcome-gate .guide-provider-card { background: #ffffff; border-color: #d9cbe6; }
+        :root[data-theme="light"] .guide-link-btn { background: rgba(185, 166, 230, 0.25); border: 1px solid #b9a6e6; color: #3d3550; }
+        :root[data-theme="light"] .welcome-gate .btn-primary { color: #ffffff; background: linear-gradient(135deg, #e0799c, #9b84dc); }
+        :root[data-theme="light"] .welcome-gate .btn-pill:not(.btn-primary) { background: #ffffff; border-color: #d9cbe6; color: #3d3550; }
     </style>
 </head>
 <body>
@@ -1935,6 +1986,23 @@
             </div>
             <div class="modal-body">
                 <div class="field-group">
+                    <label class="field-label">Тема оформления:</label>
+                    <div style="display:flex;gap:8px;">
+                        <button class="btn-pill" style="flex:1;justify-content:center;" data-action="set-theme" data-theme="light">☀ Светлая (пастель)</button>
+                        <button class="btn-pill" style="flex:1;justify-content:center;" data-action="set-theme" data-theme="dark">🌙 Тёмная</button>
+                    </div>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label">Контент 18+ (NSFW):</label>
+                    <div style="display:flex;gap:8px;">
+                        <button class="btn-pill" style="flex:1;justify-content:center;" data-action="set-nsfw" data-nsfw="on">Включить NSFW</button>
+                        <button class="btn-pill" style="flex:1;justify-content:center;" data-action="set-nsfw" data-nsfw="off">Выключить NSFW</button>
+                    </div>
+                    <div id="nsfwStatus" class="field-label" style="margin-top:6px;">Сейчас: выключен</div>
+                </div>
+
+                <div class="field-group">
                     <label class="field-label">Локация и время текущей сцены:</label>
                     <input type="text" id="fsLocationInput" class="input-field" placeholder="Например: Общага колледжа, 3-й этаж, комн. 304...">
                 </div>
@@ -2509,7 +2577,7 @@
                         if (!oldC || !oldC.id) return;
                         if (existingMap.has(oldC.id)) {
                             const cur = existingMap.get(oldC.id);
-                            if (oldC.avatar && oldC.avatar.length > 10) cur.avatar = oldC.avatar;
+                            if (!cur.avatar && oldC.avatar && oldC.avatar.length > 10) cur.avatar = oldC.avatar;
                             if (oldC.emotions) cur.emotions = Object.assign(zeroEmotions(), oldC.emotions);
                         } else {
                             state.characters.push(oldC);
@@ -2926,7 +2994,7 @@
                             '</div>',
                             '<div class="char-actions">',
                                 '<button class="btn-roleplay" data-action="start-roleplay" data-id="' + escapeHtml(c.id) + '">💬 ' + (isInMyChats ? 'Продолжить' : 'Ролить') + '</button>',
-                                '<button class="btn-icon" data-action="open-photo-url-modal" data-id="' + escapeHtml(c.id) + '" title="Загрузить фото / URL">📷</button>',
+                                isBuiltInChar ? null : '<button class="btn-icon" data-action="open-photo-url-modal" data-id="' + escapeHtml(c.id) + '" title="Загрузить фото / URL">📷</button>',
                                 isBuiltInChar ? null : '<button class="btn-icon" data-action="open-edit-char-modal" data-id="' + escapeHtml(c.id) + '" title="Редактировать анкету">✎</button>',
                                 '<button class="btn-icon" data-action="open-memory-card" data-id="' + escapeHtml(c.id) + '" title="Память сюжета">🧠</button>',
                             '</div>',
@@ -3711,10 +3779,11 @@
                         }),
                         signal: signal
                     });
-                    // 404 = модель недоступна: пробуем следующую из списка
-                    if (resp.status !== 404) break;
+                    // 404 = модель недоступна, 429/503 = перегружена или лимит: пробуем следующую из списка
+                    if (resp.status !== 404 && resp.status !== 429 && resp.status !== 503) break;
                 }
                 if (resp.status === 404) throw new Error('MODEL_NOT_FOUND');
+                if (resp.status === 429) throw new Error('RATE_LIMIT');
                 if (!resp.ok) throw new Error('API HTTP ' + resp.status);
                 const data = await resp.json();
                 return (data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '';
@@ -3813,6 +3882,9 @@
                     'ЗАКОН ЭМОЦИОНАЛЬНОЙ ИНЕРЦИИ И ЖИВЫХ ЧУВСТВ: Персонаж — живой человек, а не бот с памятью рыбки! Если ранее игрок нагрубил, унизил, ударил или предал (Раздражение >= 40% или Обида >= 25%), а в последнем сообщении резко полез с объятиями, поцелуями, нежностью или сухим «прости» — ТЫ НЕ ИМЕЕШЬ ПРАВА МГНОВЕННО ТАЯТЬ И ВСЁ ПРОЩАТЬ! Отреагируй по-настоящему с обидой, настороженностью и внутренним сопротивлением (' + evalState.rules.grudgeReaction + '). Доверие и тепло возвращаются только постепенно через поступки.',
                     '-------------------------------------------------------------------------',
                     'Правила лексики и тона: ' + (toneRules[state.tone] || toneRules.realistic),
+                    state.nsfw
+                        ? 'NSFW-РЕЖИМ ВКЛЮЧЁН: допустимы откровенные взрослые темы и интимные сцены между взрослыми по взаимному согласию, без порнографических подробностей. ЖЁСТКИЙ ЗАПРЕТ: никакого сексуального контента с участием несовершеннолетних и с персонажами, которых можно принять за несовершеннолетних.'
+                        : 'NSFW ВЫКЛЮЧЕН: никакого откровенного сексуального контента. Допустим только сдержанный романтический намёк.',
                     'Стиль подачи ответа: ' + (responseStyleRules[state.responseStyle] || responseStyleRules.cinematic),
                     'Лицо повествования: ' + (povStyleRules[state.povStyle] || povStyleRules.third),
                     'КРИТИЧЕСКОЕ ПРАВИЛО КАЧЕСТВА: Все персонажи из разных вселенных должны звучать по-разному! Пациент психклиники говорит тихо, заторможенно или с тревогой после таблеток; враг из элитной среды — холодно и язвительно; сводный брат — сдержанно. В авторских ремарках (*в звёздочках*) НИКОГДА не пиши мат. В репликах («в кавычках») мат допустим только редко и строго по делу.',
@@ -4010,6 +4082,7 @@
                         const detail = err && err.message ? err.message : String(err);
                         const hints = {
                             MODEL_NOT_FOUND: 'все бесплатные модели недоступны, попробуй позже или смени модель в ⚙ Настройках',
+                            RATE_LIMIT: 'все бесплатные модели перегружены, подожди 1–2 минуты и попробуй снова',
                             EMPTY_REPLY: 'модель вернула ответ не в формате JSON',
                             'Failed to fetch': 'запрос не дошёл до сервера (сеть или блокировка)',
                             'The object can not be cloned': 'песочница не смогла передать запрос (исправлено, обнови страницу)'
@@ -4036,6 +4109,25 @@
                 if (!target) return;
 
                 const action = target.dataset.action;
+
+                if (action === 'set-theme') {
+                    applyTheme(target.dataset.theme);
+                    refreshSettingsUi();
+                    return;
+                }
+
+                if (action === 'set-nsfw') {
+                    state.nsfw = target.dataset.nsfw === 'on';
+                    try { localStorage.setItem(NSFW_KEY, state.nsfw ? '1' : '0'); } catch (e) {}
+                    refreshSettingsUi();
+                    showToast(state.nsfw ? 'NSFW включён (только 18+)' : 'NSFW выключен');
+                    return;
+                }
+
+                if ((action === 'upload-char-photo' || action === 'open-photo-url-modal') && isBuiltInCharId(target.dataset.id)) {
+                    showToast('Фото готовых персонажей меняет только создатель');
+                    return;
+                }
 
                 if (action === 'backdrop-close') {
                     if (e.target === target) closeAllModals();
@@ -4820,6 +4912,7 @@
                 if (files.length === 0) return;
                 const count = Math.min(files.length, state.characters.length);
                 for (let i = 0; i < count; i++) {
+                    if (isBuiltInCharId(state.characters[i].id)) continue;
                     try {
                         const dataUrl = await compressImageFile(files[i]);
                         state.characters[i].avatar = dataUrl;
@@ -4886,6 +4979,53 @@
             // 15. ЗАПУСК ПРИЛОЖЕНИЯ
             // =========================================================================
             // =========================================================================
+            // 15a. ТЕМА, NSFW И ЗАЩИТА ФОТО ГОТОВЫХ ПЕРСОНАЖЕЙ
+            // =========================================================================
+            const THEME_KEY = 'noir_rp_v19_theme';
+            const NSFW_KEY = 'noir_rp_v19_nsfw';
+
+            function isBuiltInCharId(id) {
+                return DEFAULT_CHARACTERS.some(function (d) { return d.id === id; });
+            }
+
+            function applyTheme(theme) {
+                const t = theme === 'dark' ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', t);
+                try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+                const tg = window.Telegram && window.Telegram.WebApp;
+                if (tg) {
+                    const bg = t === 'dark' ? '#060608' : '#fbf7fb';
+                    try {
+                        if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor(bg);
+                        if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor(bg);
+                    } catch (e) {}
+                }
+            }
+
+            function refreshSettingsUi() {
+                const theme = document.documentElement.getAttribute('data-theme') || 'light';
+                const st = document.getElementById('nsfwStatus');
+                if (st) st.textContent = state.nsfw ? 'Сейчас: включён (только 18+)' : 'Сейчас: выключен';
+                document.querySelectorAll('[data-action="set-theme"]').forEach(function (b) {
+                    b.style.outline = b.dataset.theme === theme ? '2px solid #e89bb4' : 'none';
+                });
+                document.querySelectorAll('[data-action="set-nsfw"]').forEach(function (b) {
+                    const on = b.dataset.nsfw === 'on';
+                    b.style.outline = on === !!state.nsfw ? '2px solid #e89bb4' : 'none';
+                });
+            }
+
+            function initUiSettings() {
+                let savedTheme = 'light';
+                try { savedTheme = localStorage.getItem(THEME_KEY) || 'light'; } catch (e) {}
+                let savedNsfw = false;
+                try { savedNsfw = localStorage.getItem(NSFW_KEY) === '1'; } catch (e) {}
+                state.nsfw = savedNsfw;
+                applyTheme(savedTheme);
+                refreshSettingsUi();
+            }
+
+            // =========================================================================
             // 16. ИНТЕГРАЦИЯ С TELEGRAM MINI APP (вне Telegram ничего не делает)
             // =========================================================================
             (function initTelegramWebApp() {
@@ -4907,6 +5047,7 @@
                 });
             }
 
+            initUiSettings();
             hydrateFromStorage().then(function () {
                 fillBuiltInAvatars();
                 renderAll();
