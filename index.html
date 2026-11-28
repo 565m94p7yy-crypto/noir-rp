@@ -1380,7 +1380,6 @@
 
     <!-- Скрытые input для загрузки фотографий -->
     <input type="file" id="singlePhotoInput" accept="image/*" style="position:fixed;left:-9999px;top:0;opacity:0;width:1px;height:1px;">
-    <input type="file" id="bulkPhotoInput" accept="image/*" multiple style="position:fixed;left:-9999px;top:0;opacity:0;width:1px;height:1px;">
     <input type="file" id="playerPhotoInput" accept="image/*" style="position:fixed;left:-9999px;top:0;opacity:0;width:1px;height:1px;">
     <input type="file" id="backupImportInput" accept=".json,application/json" class="hidden">
 
@@ -1469,7 +1468,6 @@
             <div class="header-actions">
                 <span id="apiStatusPill" class="api-status-pill" data-action="open-welcome-gate" title="Настроить API-ключ">API: Нет ключа ⚠</span>
                 <span id="saveBadge" class="save-badge">Сохранено ✓</span>
-                <button class="btn-pill" data-action="trigger-bulk-photos">Загрузить все фото</button>
                 <button class="btn-pill" data-action="open-global-settings">⚙ Настройки</button>
             </div>
         </div>
@@ -3630,10 +3628,14 @@
 
                 if (resolvedProvider === 'gemini') {
                     const geminiModel = (userModel && userModel.indexOf('gemini-') === 0) ? userModel : 'gemini-2.5-flash';
-                    const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(geminiModel) + ':generateContent?key=' + encodeURIComponent(userKey);
+                    // Ключи AQ.… передаются заголовком Authorization: Bearer, ключи AIza… — параметром ?key=
+                    const isAuthKey = userKey.indexOf('AQ.') === 0;
+                    const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(geminiModel) + ':generateContent' + (isAuthKey ? '' : '?key=' + encodeURIComponent(userKey));
+                    const geminiHeaders = { 'Content-Type': 'application/json' };
+                    if (isAuthKey) geminiHeaders['Authorization'] = 'Bearer ' + userKey;
                     const resp = await safeFetch(url, {
                         method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
+                        headers: geminiHeaders,
                         body: JSON.stringify({
                             systemInstruction: { parts: [{ text: systemPrompt }] },
                             contents: [{ role: 'user', parts: [{ text: conversationPrompt }] }],
@@ -4117,10 +4119,6 @@
                     return;
                 }
 
-                if (action === 'trigger-bulk-photos') {
-                    document.getElementById('bulkPhotoInput').click();
-                    return;
-                }
 
                 if (action === 'trigger-player-photo') {
                     document.getElementById('playerPhotoInput').click();
@@ -4794,22 +4792,6 @@
                 e.target.value = '';
             });
 
-            document.getElementById('bulkPhotoInput').addEventListener('change', async function (e) {
-                const files = Array.from(e.target.files || []);
-                if (files.length === 0) return;
-                const count = Math.min(files.length, state.characters.length);
-                for (let i = 0; i < count; i++) {
-                    if (isBuiltInCharId(state.characters[i].id)) continue;
-                    try {
-                        const dataUrl = await compressImageFile(files[i]);
-                        state.characters[i].avatar = dataUrl;
-                    } catch (err) {}
-                }
-                await persistAll();
-                renderAll();
-                showToast('Загружено и сохранено фото: ' + count + ' шт. ✓');
-                e.target.value = '';
-            });
 
             document.addEventListener('keydown', function (e) {
                 if (e.key === 'Escape') {
