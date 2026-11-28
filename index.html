@@ -2,7 +2,8 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <title>NOIR // RP — Dark Text Roleplay Engine</title>
     <style>
         :root {
@@ -403,7 +404,7 @@
 
         .char-actions {
             display: grid;
-            grid-template-columns: 1fr auto auto auto;
+            grid-template-columns: 1fr auto auto auto auto;
             gap: 6px;
             margin-top: 6px;
         }
@@ -621,7 +622,7 @@
             flex-shrink: 0;
             background: var(--surface);
             border-bottom: 1px solid var(--border);
-            padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px 56px;
+            padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px 12px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -988,7 +989,7 @@
         }
 
         .modal-header {
-            padding: 14px 16px 14px 56px;
+            padding: 14px 16px;
             border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
@@ -1254,7 +1255,7 @@
         }
 
         .welcome-top-pad {
-            padding-left: 42px;
+            padding-left: 0;
         }
 
         .guide-steps {
@@ -1327,9 +1328,10 @@
 <body>
 
     <!-- Скрытые input для загрузки фотографий -->
-    <input type="file" id="singlePhotoInput" accept="image/*" class="hidden">
-    <input type="file" id="bulkPhotoInput" accept="image/*" multiple class="hidden">
-    <input type="file" id="playerPhotoInput" accept="image/*" class="hidden">
+    <input type="file" id="singlePhotoInput" accept="image/*" style="position:fixed;left:-9999px;top:0;opacity:0;width:1px;height:1px;">
+    <input type="file" id="bulkPhotoInput" accept="image/*" multiple style="position:fixed;left:-9999px;top:0;opacity:0;width:1px;height:1px;">
+    <input type="file" id="playerPhotoInput" accept="image/*" style="position:fixed;left:-9999px;top:0;opacity:0;width:1px;height:1px;">
+    <input type="file" id="backupImportInput" accept=".json,application/json" class="hidden">
 
     <!-- ОБЯЗАТЕЛЬНЫЙ СТАРТОВЫЙ ЭКРАН ПОДКЛЮЧЕНИЯ API-КЛЮЧА -->
     <div id="welcomeGate" class="welcome-gate hidden">
@@ -1479,7 +1481,6 @@
                         <div class="char-actions">
                             <button class="btn-roleplay" data-action="start-roleplay" data-id="char-leo">💬 Ролить</button>
                             <button class="btn-icon" data-action="open-photo-url-modal" data-id="char-leo" title="Загрузить фото / URL">📷</button>
-                            <button class="btn-icon" data-action="open-feelings-card" data-id="char-leo" title="Чувства и мысли">♥</button>
                             <button class="btn-icon" data-action="open-memory-card" data-id="char-leo" title="Память сюжета">🧠</button>
                         </div>
                     </div>
@@ -1515,7 +1516,6 @@
                         <div class="char-actions">
                             <button class="btn-roleplay" data-action="start-roleplay" data-id="char-kai">💬 Ролить</button>
                             <button class="btn-icon" data-action="open-photo-url-modal" data-id="char-kai" title="Загрузить фото / URL">📷</button>
-                            <button class="btn-icon" data-action="open-feelings-card" data-id="char-kai" title="Чувства и мысли">♥</button>
                             <button class="btn-icon" data-action="open-memory-card" data-id="char-kai" title="Память сюжета">🧠</button>
                         </div>
                     </div>
@@ -1551,7 +1551,6 @@
                         <div class="char-actions">
                             <button class="btn-roleplay" data-action="start-roleplay" data-id="char-cypher">💬 Ролить</button>
                             <button class="btn-icon" data-action="open-photo-url-modal" data-id="char-cypher" title="Загрузить фото / URL">📷</button>
-                            <button class="btn-icon" data-action="open-feelings-card" data-id="char-cypher" title="Чувства и мысли">♥</button>
                             <button class="btn-icon" data-action="open-memory-card" data-id="char-cypher" title="Память сюжета">🧠</button>
                         </div>
                     </div>
@@ -1587,7 +1586,6 @@
                         <div class="char-actions">
                             <button class="btn-roleplay" data-action="start-roleplay" data-id="char-naruto">💬 Ролить</button>
                             <button class="btn-icon" data-action="open-photo-url-modal" data-id="char-naruto" title="Загрузить фото / URL">📷</button>
-                            <button class="btn-icon" data-action="open-feelings-card" data-id="char-naruto" title="Чувства и мысли">♥</button>
                             <button class="btn-icon" data-action="open-memory-card" data-id="char-naruto" title="Память сюжета">🧠</button>
                         </div>
                     </div>
@@ -1623,7 +1621,6 @@
                         <div class="char-actions">
                             <button class="btn-roleplay" data-action="start-roleplay" data-id="char-dan-camp">💬 Ролить</button>
                             <button class="btn-icon" data-action="open-photo-url-modal" data-id="char-dan-camp" title="Загрузить фото / URL">📷</button>
-                            <button class="btn-icon" data-action="open-feelings-card" data-id="char-dan-camp" title="Чувства и мысли">♥</button>
                             <button class="btn-icon" data-action="open-memory-card" data-id="char-dan-camp" title="Память сюжета">🧠</button>
                         </div>
                     </div>
@@ -1659,7 +1656,6 @@
                         <div class="char-actions">
                             <button class="btn-roleplay" data-action="start-roleplay" data-id="char-mark-zombie">💬 Ролить</button>
                             <button class="btn-icon" data-action="open-photo-url-modal" data-id="char-mark-zombie" title="Загрузить фото / URL">📷</button>
-                            <button class="btn-icon" data-action="open-feelings-card" data-id="char-mark-zombie" title="Чувства и мысли">♥</button>
                             <button class="btn-icon" data-action="open-memory-card" data-id="char-mark-zombie" title="Память сюжета">🧠</button>
                         </div>
                     </div>
@@ -1722,12 +1718,12 @@
                 <button class="fs-pill-btn violet" data-action="open-memory-modal" title="Память сюжета">
                     🧠 <span id="fsMemoryBadge">0</span>
                 </button>
-                <button id="fsTriggerBadgeBtn" class="fs-pill-btn amber hidden" data-action="open-feelings-modal" title="Активный эмоциональный триггер">
+                <span id="fsTriggerBadgeBtn" class="fs-pill-btn amber hidden" title="Активный эмоциональный триггер">
                     ⚡ <span id="fsTriggerLabel">Обида</span>
-                </button>
-                <button class="fs-pill-btn crimson" data-action="open-feelings-modal" title="Чувства и мысли (0–100%)">
+                </span>
+                <span class="fs-pill-btn crimson" title="Уровень любви (меняется в переписке)">
                     ♥ <span id="fsLoveBadge">0%</span>
-                </button>
+                </span>
                 <button class="fs-pill-btn" data-action="reset-chat-starter" title="Обновить стартовый пост / Сброс чата">
                     🔄
                 </button>
@@ -1861,6 +1857,75 @@
         </div>
     </div>
 
+    
+    <!-- МОДАЛЬНОЕ ОКНО: РЕДАКТИРОВАНИЕ ПЕРСОНАЖА -->
+    <div id="editCharModal" class="modal-backdrop hidden" data-action="backdrop-close">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title">✎ Редактировать персонажа</div>
+                <button class="modal-close" data-action="close-modals">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="grid-2">
+                    <div class="field-group">
+                        <label class="field-label">Имя и прозвище *</label>
+                        <input type="text" id="editCharName" class="input-field">
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label">Возраст и статус</label>
+                        <input type="text" id="editCharAge" class="input-field">
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="field-group">
+                        <label class="field-label">Троп / Тема</label>
+                        <select id="editCharTrope" class="select-field">
+                            <option value="Сосед по комнате">Сосед по комнате (Общага)</option>
+                            <option value="Сводный брат">Сводный брат</option>
+                            <option value="Психклиника">Психклиника</option>
+                            <option value="Заклятые враги">Заклятые враги</option>
+                            <option value="Лагерь">Летний лагерь</option>
+                            <option value="Зомби-апокалипсис">Зомби-апокалипсис</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label class="field-label">Пейринг</label>
+                        <select id="editCharPairing" class="select-field">
+                            <option value="Любой">Любой</option>
+                            <option value="G/B">G/B (Гет)</option>
+                            <option value="B/B">B/B (Слэш)</option>
+                            <option value="G/G">G/G (Фемслэш)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="field-group">
+                    <label class="field-label">Сеттинг и место действия</label>
+                    <input type="text" id="editCharSetting" class="input-field">
+                </div>
+                <div class="field-group">
+                    <label class="field-label">Описание и характер</label>
+                    <textarea id="editCharBio" class="textarea-field" rows="3"></textarea>
+                </div>
+                <div class="field-group">
+                    <label class="field-label">Манера речи персонажа</label>
+                    <textarea id="editCharSpeech" class="textarea-field" rows="2"></textarea>
+                </div>
+                <div class="field-group">
+                    <label class="field-label">Стартовый пост персонажа *</label>
+                    <textarea id="editCharStarter" class="textarea-field" rows="4"></textarea>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button class="btn-pill btn-primary" style="flex:1;justify-content:center;padding:12px;" data-action="save-edit-character">
+                        Сохранить изменения
+                    </button>
+                    <button id="deleteCustomCharBtn" class="btn-danger hidden" data-action="delete-custom-character">
+                        Удалить
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- МОДАЛЬНОЕ ОКНО: НАСТРОЙКИ ЧАТА, СТИЛЯ И API-КЛЮЧА -->
     <div id="chatSettingsModal" class="modal-backdrop hidden" data-action="backdrop-close">
         <div class="modal-card">
@@ -1945,6 +2010,15 @@
                     </button>
                     <button class="btn-pill" data-action="open-welcome-gate">
                         Экран входа
+                    </button>
+                </div>
+
+                                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button class="btn-pill" style="flex:1;justify-content:center;" data-action="export-backup">
+                        ⬇ Экспорт бэкапа (.json)
+                    </button>
+                    <button class="btn-pill" style="flex:1;justify-content:center;" data-action="trigger-import-backup">
+                        ⬆ Импорт бэкапа
                     </button>
                 </div>
 
@@ -2187,7 +2261,7 @@
                     pairing: 'Любой',
                     photoHint: 'Фото #1: чёрная шапка с крестом и пластырь на щеке',
                     setting: 'Общага колледжа (обычная 5-этажка), 3-й этаж, комната №304',
-                    avatar: '',
+                    avatar: 'leo.jpg',
                     emotions: zeroEmotions(),
                     thought: 'Пока присматривается. Непонятно, нормальный ты сосед или будешь капать на мозги.',
                     bio: 'Студент второго курса колледжа, делит с тобой убитую комнату №304 на 3-м этаже обычной пятиэтажной общаги. Носит чёрную шапку с белым крестом, прячет электроплитку от комендантши и живёт на дошираках.',
@@ -2203,7 +2277,7 @@
                     pairing: 'Любой',
                     photoHint: 'Фото #2: ч/б арт с чёрными волосами и пирсингом',
                     setting: 'Психиатрическая клиника «Тихий Омут», 4-е закрытое отделение',
-                    avatar: '',
+                    avatar: 'kai.jpg',
                     emotions: zeroEmotions(),
                     thought: 'Тихо прислушивается к твоим словам. Боится, что ты окажешься стукачом врачей.',
                     bio: 'Пациент закрытого отделения клиники «Тихий Омут». Из-за вечерних седативных препаратов говорит негромко, чуть вязко или отрывисто, внимательно следит за тенями в коридоре, мигающими лампами и режимом обходов.',
@@ -2219,7 +2293,7 @@
                     pairing: 'Любой',
                     photoHint: 'Фото #3: парень в шапке BOO, тёмных очках и с клыками',
                     setting: 'Подпольный клубный двор, ночь',
-                    avatar: '',
+                    avatar: 'cypher.jpg',
                     emotions: zeroEmotions(),
                     thought: 'Холодный расчёт. Наблюдает, как быстро ты потеряешь самообладание.',
                     bio: 'Платиновые пряди, чёрная шапка с нашивкой BOO, тёмные очки даже в сумерках и ледяная насмешливая ухмылка. Он не орёт и не машет кулаками первым — он бьёт точными, язвительными фразами прямо в уязвимое место.',
@@ -2235,7 +2309,7 @@
                     pairing: 'G/B',
                     photoHint: 'Фото #4: ч/б вихрастый парень с рукой у лица',
                     setting: 'Старый особняк на окраине, 01:15 ночи',
-                    avatar: '',
+                    avatar: 'naruto.jpg',
                     emotions: zeroEmotions(),
                     thought: 'Злится, что ты вечно лезешь в неприятности, но старается держать себя в руках.',
                     bio: 'Жёсткий неканонный образ без магии: закрытый, упрямый сводный брат с вихрастыми волосами и привычкой прикрывать губы костяшками пальцев, когда сдерживает раздражение. После свадьбы родителей вы живёте в одном доме.',
@@ -2251,7 +2325,7 @@
                     pairing: 'Любой',
                     photoHint: 'Нажми, чтобы загрузить своё фото',
                     setting: 'Летний лагерь «Сосновый бор», деревянный домик №7',
-                    avatar: '',
+                    avatar: 'dan-camp.jpg',
                     emotions: zeroEmotions(),
                     thought: 'Проверяет, хватит ли у тебя смелости сбежать после отбоя к озеру.',
                     bio: 'Азартный, живой парень с соседней койки в деревянном домике летнего лагеря. Обожает ночные вылазки после отбоя, костры за дальними корпусами и споры на слабо.',
@@ -2267,7 +2341,7 @@
                     pairing: 'Любой',
                     photoHint: 'Нажми, чтобы загрузить своё фото',
                     setting: 'Зомби-апокалипсис • Заколоченный склад на окраине города, ночь',
-                    avatar: '',
+                    avatar: 'mark-zombie.jpg',
                     emotions: zeroEmotions(),
                     thought: 'Напряжён до предела — должен убедиться, что тебя не укусили во время вылазки.',
                     bio: 'Выживший напарник, с которым вы вместе прорываетесь через пустой город. Говорит коротко, по делу, постоянно контролирует шум, патроны и ранения.',
@@ -2301,6 +2375,7 @@
                 modalFeelingsCharId: null,
                 modalMemoryCharId: null,
                 modalPhotoCharId: null,
+                modalEditCharId: null,
                 isGenerating: false,
                 isFullscreenOpen: false
             };
@@ -2850,7 +2925,7 @@
                             '<div class="char-actions">',
                                 '<button class="btn-roleplay" data-action="start-roleplay" data-id="' + escapeHtml(c.id) + '">💬 ' + (isInMyChats ? 'Продолжить' : 'Ролить') + '</button>',
                                 '<button class="btn-icon" data-action="open-photo-url-modal" data-id="' + escapeHtml(c.id) + '" title="Загрузить фото / URL">📷</button>',
-                                '<button class="btn-icon" data-action="open-feelings-card" data-id="' + escapeHtml(c.id) + '" title="Чувства и мысли">♥</button>',
+                                isBuiltInChar ? null : '<button class="btn-icon" data-action="open-edit-char-modal" data-id="' + escapeHtml(c.id) + '" title="Редактировать анкету">✎</button>',
                                 '<button class="btn-icon" data-action="open-memory-card" data-id="' + escapeHtml(c.id) + '" title="Память сюжета">🧠</button>',
                             '</div>',
                         '</div>',
@@ -2995,6 +3070,8 @@
                     const timeStr = lastMsg ? formatShortTime(lastMsg.timestamp) : '';
                     const evalState = evaluateEmotionalTriggers(c.id, sess);
 
+                    const isBuiltInChar = DEFAULT_CHARACTERS.some(function (d) { return d.id === c.id; });
+
                     const avatarHtml = c.avatar
                         ? '<img src="' + escapeHtml(c.avatar) + '" alt="' + escapeHtml(c.name) + '">'
                         : escapeHtml(c.name.slice(0, 1));
@@ -3057,6 +3134,7 @@
                             '<div style="display:flex;gap:8px;flex-wrap:wrap;">',
                                 playerChips,
                                 '<button class="chip" data-action="add-player-preset">+ Новый образ</button>',
+                                (state.players.length > 1 ? '<button class="chip" style="color:#fda4af;border-color:rgba(225,29,72,0.45);" data-action="delete-player-preset">Удалить образ</button>' : ''),
                             '</div>',
                         '</div>',
 
@@ -3257,6 +3335,7 @@
                             '<div class="msg-controls">',
                                 swipePagerHtml,
                                 '<button class="ctrl-btn" data-action="start-inline-edit" data-idx="' + idx + '">✎ Редактировать</button>',
+                                (idx > 0 ? '<button class="ctrl-btn" data-action="delete-message" data-idx="' + idx + '" title="Удалить сообщение">🗑</button>' : ''),
                                 lastBotControlsHtml,
                             '</div>',
                             memChipHtml,
@@ -3424,9 +3503,79 @@
                 if (gate) gate.classList.add('hidden');
             }
 
+            function openEditCharModal(charId) {
+                const c = state.characters.find(function (item) { return item.id === charId; });
+                if (!c) return;
+                state.modalEditCharId = charId;
+                document.getElementById('editCharName').value = c.name || '';
+                document.getElementById('editCharAge').value = c.age || '';
+                document.getElementById('editCharTrope').value = c.trope || 'Сосед по комнате';
+                document.getElementById('editCharPairing').value = c.pairing || 'Любой';
+                document.getElementById('editCharSetting').value = c.setting || '';
+                document.getElementById('editCharBio').value = c.bio || '';
+                document.getElementById('editCharSpeech').value = c.speechStyle || '';
+                document.getElementById('editCharStarter').value = getStarterForCharacter(c);
+
+                const isDefault = DEFAULT_CHARACTERS.some(function (d) { return d.id === c.id; });
+                const delBtn = document.getElementById('deleteCustomCharBtn');
+                if (delBtn) delBtn.classList.toggle('hidden', isDefault);
+
+                document.getElementById('editCharModal').classList.remove('hidden');
+            }
+
+            async function resetChatWithFreshStarter(charId) {
+                const targetId = charId || state.activeCharId;
+                const c = state.characters.find(function (item) { return item.id === targetId; }) ||
+                          DEFAULT_CHARACTERS.find(function (item) { return item.id === targetId; });
+                if (!c) return;
+
+                const starterText = getStarterForCharacter(c);
+                const initEmotions = zeroEmotions();
+                const initThought = c.thought || 'Присматривается к тебе.';
+
+                c.emotions = Object.assign({}, initEmotions);
+                state.chats[targetId] = {
+                    charId: targetId,
+                    sceneContext: c.setting || 'Неизвестная локация',
+                    emotions: initEmotions,
+                    grudge: 0,
+                    lastGrudgeReason: '',
+                    thought: initThought,
+                    memories: [],
+                    updatedAt: Date.now(),
+                    messages: [
+                        {
+                            role: 'bot',
+                            text: starterText,
+                            variants: [starterText],
+                            variantSnapshots: [{
+                                emotions: Object.assign({}, initEmotions),
+                                grudge: 0,
+                                lastGrudgeReason: '',
+                                thought: initThought,
+                                memoryNote: '',
+                                memoryId: ''
+                            }],
+                            activeVariantIndex: 0,
+                            timestamp: Date.now()
+                        }
+                    ]
+                };
+
+                state.inlineEditIdx = null;
+                await persistAll();
+                closeAllModals();
+                if (state.isFullscreenOpen && state.activeCharId === targetId) {
+                    renderFullscreenChat();
+                    scrollMessagesToBottom(false);
+                }
+                renderAll();
+                showToast('Чат сброшен, стартовый пост обновлён (фото сохранено) ✓');
+            }
+
             function closeAllModals() {
                 state.editingMemoryId = null;
-                ['feelingsModal', 'memoryModal', 'chatSettingsModal', 'photoUrlModal', 'createCharModal'].forEach(function (id) {
+                ['feelingsModal', 'memoryModal', 'chatSettingsModal', 'photoUrlModal', 'createCharModal', 'editCharModal'].forEach(function (id) {
                     const el = document.getElementById(id);
                     if (el) el.classList.add('hidden');
                 });
@@ -3457,6 +3606,13 @@
                     });
                 });
             }
+
+            const OPENROUTER_FALLBACK_MODELS = [
+                'google/gemma-4-26b-a4b-it:free',
+                'meta-llama/llama-3.3-70b-instruct:free',
+                'deepseek/deepseek-chat-v3-0324:free',
+                'mistralai/mistral-small-3.1-24b-instruct:free'
+            ];
 
             async function callLlmBackend(systemPrompt, conversationPrompt, signal) {
                 const provider = (state.apiConfig && state.apiConfig.provider) ? state.apiConfig.provider : 'auto';
@@ -3505,34 +3661,56 @@
 
                 let endpointUrl = 'https://ailoot.ai/v1/chat/completions';
                 let defaultModel = 'nemotron-lightning';
+                const reqHeaders = {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + userKey
+                };
 
                 if (resolvedProvider === 'openrouter') {
                     endpointUrl = 'https://openrouter.ai/api/v1/chat/completions';
                     defaultModel = 'deepseek/deepseek-chat-v3-0324:free';
+                    reqHeaders['HTTP-Referer'] = window.location.origin || 'https://noir-rp.local';
+                    reqHeaders['X-Title'] = 'NOIR // RP';
                 } else if (resolvedProvider === 'custom' && customUrl) {
                     endpointUrl = customUrl;
                     defaultModel = 'nemotron-lightning';
                 }
 
-                const finalModel = (userModel && userModel !== 'gemini-2.5-flash') ? userModel : defaultModel;
+                let finalModel = userModel || defaultModel;
+                if (resolvedProvider === 'openrouter' && finalModel === 'nemotron-lightning') {
+                    finalModel = defaultModel;
+                }
+                if (resolvedProvider === 'ailoot' && (finalModel.indexOf('gemini-') === 0 || finalModel.indexOf('/') !== -1)) {
+                    finalModel = defaultModel;
+                }
 
-                const resp = await safeFetch(endpointUrl, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Authorization': 'Bearer ' + userKey
-                    },
-                    body: JSON.stringify({
-                        model: finalModel,
-                        messages: [
-                            { role: 'system', content: systemPrompt },
-                            { role: 'user', content: conversationPrompt }
-                        ],
-                        temperature: 0.9,
-                        stream: false
-                    }),
-                    signal: signal
-                });
+                const modelsToTry = [finalModel];
+                if (resolvedProvider === 'openrouter') {
+                    OPENROUTER_FALLBACK_MODELS.forEach(function (m) {
+                        if (modelsToTry.indexOf(m) === -1) modelsToTry.push(m);
+                    });
+                }
+
+                let resp = null;
+                for (let i = 0; i < modelsToTry.length; i++) {
+                    resp = await safeFetch(endpointUrl, {
+                        method: 'POST',
+                        headers: reqHeaders,
+                        body: JSON.stringify({
+                            model: modelsToTry[i],
+                            messages: [
+                                { role: 'system', content: systemPrompt },
+                                { role: 'user', content: conversationPrompt }
+                            ],
+                            temperature: 0.9,
+                            stream: false
+                        }),
+                        signal: signal
+                    });
+                    // 404 = модель недоступна: пробуем следующую из списка
+                    if (resp.status !== 404) break;
+                }
+                if (resp.status === 404) throw new Error('MODEL_NOT_FOUND');
                 if (!resp.ok) throw new Error('API HTTP ' + resp.status);
                 const data = await resp.json();
                 return (data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '';
@@ -3655,7 +3833,10 @@
 
                 try {
                     const rawResponse = await callLlmBackend(systemPrompt, conversationPrompt, currentAbortController.signal);
-                    const cleanedJson = String(rawResponse || '')
+                    const withoutThink = String(rawResponse || '')
+                        .replace(/<think>[\s\S]*?<\/think>/gi, '')
+                        .trim();
+                    const cleanedJson = withoutThink
                         .replace(/^```json\s*/i, '')
                         .replace(/^```\s*/i, '')
                         .replace(/```\s*$/i, '')
@@ -3666,11 +3847,24 @@
                         parsed = JSON.parse(cleanedJson);
                     } catch (parseErr) {
                         const match = cleanedJson.match(/\{[\s\S]*\}/);
-                        if (match) parsed = JSON.parse(match[0]);
+                        if (match) {
+                            try {
+                                parsed = JSON.parse(match[0]);
+                            } catch (e2) {
+                                const sanitized = match[0].replace(/\r?\n/g, '\\n');
+                                try {
+                                    parsed = JSON.parse(sanitized);
+                                } catch (e3) {}
+                            }
+                        }
+                    }
+
+                    if (!parsed && withoutThink.length >= 10 && withoutThink.charAt(0) !== '{') {
+                        parsed = { reply: withoutThink };
                     }
 
                     const replyText = String((parsed && parsed.reply) || '').trim();
-                    if (!replyText || replyText.length < 10) {
+                    if (!replyText || replyText.length < 5) {
                         throw new Error('EMPTY_REPLY');
                     }
 
@@ -3811,6 +4005,7 @@
                     } else {
                         const detail = err && err.message ? err.message : String(err);
                         const hints = {
+                            MODEL_NOT_FOUND: 'все бесплатные модели недоступны, попробуй позже или смени модель в ⚙ Настройках',
                             EMPTY_REPLY: 'модель вернула ответ не в формате JSON',
                             'Failed to fetch': 'запрос не дошёл до сервера (сеть или блокировка)',
                             'The object can not be cloned': 'песочница не смогла передать запрос (исправлено, обнови страницу)'
@@ -4341,6 +4536,119 @@
                     return;
                 }
 
+                if (action === 'open-edit-char-modal') {
+                    openEditCharModal(target.dataset.id);
+                    return;
+                }
+
+                if (action === 'save-edit-character') {
+                    const c = state.characters.find(function (item) { return item.id === state.modalEditCharId; });
+                    if (!c) return;
+                    const newName = document.getElementById('editCharName').value.trim();
+                    const newStarter = document.getElementById('editCharStarter').value.trim();
+                    if (!newName || !newStarter) {
+                        showToast('Имя и стартовый пост не могут быть пустыми');
+                        return;
+                    }
+                    c.name = newName;
+                    c.age = document.getElementById('editCharAge').value.trim() || c.age;
+                    c.trope = document.getElementById('editCharTrope').value;
+                    c.pairing = document.getElementById('editCharPairing').value;
+                    c.setting = document.getElementById('editCharSetting').value.trim() || c.setting;
+                    c.bio = document.getElementById('editCharBio').value.trim() || c.bio;
+                    c.speechStyle = document.getElementById('editCharSpeech').value.trim();
+                    c.starter = newStarter;
+                    c.persona = 'Ты ' + c.name + '. ' + c.bio;
+
+                    if (state.chats[c.id]) {
+                        state.chats[c.id].sceneContext = c.setting;
+                    }
+
+                    await persistAll();
+                    closeAllModals();
+                    renderAll();
+                    showToast('Анкета «' + c.name + '» обновлена ✓');
+                    return;
+                }
+
+                if (action === 'delete-custom-character') {
+                    const cid = state.modalEditCharId;
+                    const isDefault = DEFAULT_CHARACTERS.some(function (d) { return d.id === cid; });
+                    if (isDefault) return;
+                    state.characters = state.characters.filter(function (item) { return item.id !== cid; });
+                    state.myChatIds = state.myChatIds.filter(function (id) { return id !== cid; });
+                    delete state.chats[cid];
+                    if (state.activeCharId === cid && state.characters[0]) {
+                        state.activeCharId = state.characters[0].id;
+                    }
+                    await persistAll();
+                    closeAllModals();
+                    renderAll();
+                    showToast('Персонаж удалён');
+                    return;
+                }
+
+                if (action === 'delete-player-preset') {
+                    if (state.players.length <= 1) return;
+                    const delId = state.activePlayerId;
+                    state.players = state.players.filter(function (p) { return p.id !== delId; });
+                    state.activePlayerId = state.players[0].id;
+                    await persistAll();
+                    renderPersonaView();
+                    showToast('Образ удалён');
+                    return;
+                }
+
+                if (action === 'delete-message') {
+                    const idx = Number(target.dataset.idx);
+                    const session = ensureChatSession(state.activeCharId);
+                    if (idx > 0 && idx < session.messages.length) {
+                        session.messages.splice(idx, 1);
+                        state.inlineEditIdx = null;
+                        renderFullscreenChat();
+                        await persistAll();
+                        showToast('Сообщение удалено');
+                    }
+                    return;
+                }
+
+                if (action === 'export-backup') {
+                    try {
+                        const payload = {
+                            app: 'NOIR_RP',
+                            version: 19,
+                            exportedAt: new Date().toISOString(),
+                            characters: state.characters,
+                            chats: state.chats,
+                            myChatIds: state.myChatIds,
+                            players: state.players,
+                            activePlayerId: state.activePlayerId,
+                            tone: state.tone,
+                            responseStyle: state.responseStyle,
+                            povStyle: state.povStyle,
+                            apiConfig: state.apiConfig
+                        };
+                        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = 'noir-rp-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        URL.revokeObjectURL(url);
+                        showToast('Резервная копия скачана ✓');
+                    } catch (err) {
+                        showToast('Не удалось создать файл копии');
+                    }
+                    return;
+                }
+
+                if (action === 'trigger-import-backup') {
+                    document.getElementById('backupImportInput').click();
+                    return;
+                }
+
                 if (action === 'create-character') {
                     const name = document.getElementById('newCharName').value.trim();
                     const starter = document.getElementById('newCharStarter').value.trim();
@@ -4461,6 +4769,14 @@
                     chatInputEl.style.height = Math.min(140, chatInputEl.scrollHeight) + 'px';
                 });
 
+                chatInputEl.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey || (!e.shiftKey && window.innerWidth >= 768))) {
+                        e.preventDefault();
+                        const sendBtn = document.getElementById('sendMsgBtn');
+                        if (sendBtn && !sendBtn.disabled) sendBtn.click();
+                    }
+                });
+
                 chatInputEl.addEventListener('focus', function () {
                     setTimeout(function () {
                         syncViewportHeight();
@@ -4511,6 +4827,41 @@
                 e.target.value = '';
             });
 
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    closeAllModals();
+                }
+            });
+
+            document.getElementById('backupImportInput').addEventListener('change', async function (e) {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                try {
+                    const text = await file.text();
+                    const data = JSON.parse(text);
+                    if (!data || data.app !== 'NOIR_RP') {
+                        showToast('Неверный формат файла бэкапа');
+                        return;
+                    }
+                    if (Array.isArray(data.characters) && data.characters.length > 0) state.characters = data.characters;
+                    if (data.chats && typeof data.chats === 'object') state.chats = data.chats;
+                    if (Array.isArray(data.myChatIds)) state.myChatIds = data.myChatIds;
+                    if (Array.isArray(data.players) && data.players.length > 0) state.players = data.players;
+                    if (data.activePlayerId) state.activePlayerId = data.activePlayerId;
+                    if (data.tone) state.tone = data.tone;
+                    if (data.responseStyle) state.responseStyle = data.responseStyle;
+                    if (data.povStyle) state.povStyle = data.povStyle;
+                    if (data.apiConfig) state.apiConfig = Object.assign({}, DEFAULT_API_CONFIG, data.apiConfig);
+                    await persistAll();
+                    closeAllModals();
+                    renderAll();
+                    showToast('Данные, фото и чаты восстановлены из бэкапа ✓');
+                } catch (err) {
+                    showToast('Ошибка чтения файла бэкапа');
+                }
+                e.target.value = '';
+            });
+
             document.getElementById('playerPhotoInput').addEventListener('change', async function (e) {
                 const file = e.target.files && e.target.files[0];
                 if (!file) return;
@@ -4530,8 +4881,30 @@
             // =========================================================================
             // 15. ЗАПУСК ПРИЛОЖЕНИЯ
             // =========================================================================
+            // =========================================================================
+            // 16. ИНТЕГРАЦИЯ С TELEGRAM MINI APP (вне Telegram ничего не делает)
+            // =========================================================================
+            (function initTelegramWebApp() {
+                const tg = window.Telegram && window.Telegram.WebApp;
+                if (!tg) return;
+                try {
+                    tg.ready();
+                    tg.expand();
+                    if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor('#060608');
+                    if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#060608');
+                } catch (e) {}
+            })();
+
             renderAll();
+            function fillBuiltInAvatars() {
+                state.characters.forEach(function (c) {
+                    const def = DEFAULT_CHARACTERS.find(function (d) { return d.id === c.id; });
+                    if (def && def.avatar && !c.avatar) c.avatar = def.avatar;
+                });
+            }
+
             hydrateFromStorage().then(function () {
+                fillBuiltInAvatars();
                 renderAll();
                 const hasValidKey = Boolean(state.apiConfig && state.apiConfig.apiKey && state.apiConfig.apiKey.trim().length > 5);
                 if (!hasValidKey && !state.onboardingDone) {
