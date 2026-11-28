@@ -781,16 +781,10 @@
             border-top-right-radius: 4px;
         }
 
-        .rp-action { color: #fbbf24; font-style: italic; }
-        .rp-speech { color: #67e8f9; font-weight: 600; }
-        .rp-thought { color: #c084fc; }
-        .rp-ooc {
-            color: #9ca3af;
-            font-size: 13px;
-            background: rgba(255, 255, 255, 0.05);
-            padding: 1px 6px;
-            border-radius: 6px;
-        }
+        .rp-action { color: #d1d5db; font-style: italic; }
+        .rp-speech { color: #f3f4f6; font-weight: 500; }
+        .rp-thought { color: #9ca3af; font-style: italic; }
+        .rp-ooc { color: #9ca3af; font-size: 13px; background: rgba(255, 255, 255, 0.05); padding: 1px 6px; border-radius: 6px; }
 
         .msg-controls {
             display: flex;
@@ -1375,9 +1369,26 @@
         :root[data-theme="light"] .welcome-gate .btn-primary { color: #ffffff; background: linear-gradient(135deg, #e0799c, #9b84dc); }
         :root[data-theme="light"] .welcome-gate .btn-pill:not(.btn-primary) { background: #ffffff; border-color: #d9cbe6; color: #3d3550; }
 
-        /* ===== СТРОКА «ОБИДА» ПОД СООБЩЕНИЕМ ПЕРСОНАЖА ===== */
+        /* ===== ВЕРХНЯЯ ПАНЕЛЬ: ИМЯ НЕ ПЕРЕКРЫВАЕТСЯ КНОПКАМИ ===== */
+        .fs-topbar { flex-wrap: wrap; row-gap: 8px; }
+        .fs-char-info { flex: 1 1 140px; min-width: 120px; }
+        .fs-char-name { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.2; }
+
+        /* ===== СТРОКА ЧУВСТВА ПОД СООБЩЕНИЕМ ПЕРСОНАЖА ===== */
         .obida-chip { align-self: flex-start; margin: 6px 0 2px; padding: 6px 10px; border-radius: 10px; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45); color: #d97706; font-size: 12px; font-weight: 700; }
         :root[data-theme="light"] .obida-chip { color: #b45309; background: rgba(241, 208, 138, 0.35); border-color: #e8b860; }
+
+        /* ===== ПОЛНОЭКРАННЫЙ ЧАТ: ОСНОВНОЙ ЭКРАН НЕ ВИДЕН И НЕ ПРОКРУЧИВАЕТСЯ ПОД НИМ ===== */
+        body.fs-open { position: fixed; left: 0; right: 0; top: 0; bottom: 0; width: 100%; overflow: hidden; }
+        body.fs-open .app-header,
+        body.fs-open .main-wrap { display: none !important; }
+        .fullscreen-chat, .fs-messages { overscroll-behavior: contain; }
+    
+        /* ===== РОЛЕВОЙ ТЕКСТ: НЕЙТРАЛЬНЫЙ, ЧИТАЕТСЯ В СВЕТЛОЙ ТЕМЕ ===== */
+        :root[data-theme="light"] .rp-action { color: #5f5873; font-style: italic; }
+        :root[data-theme="light"] .rp-speech { color: #2d2640; font-weight: 500; }
+        :root[data-theme="light"] .rp-thought { color: #7f7594; font-style: italic; }
+        :root[data-theme="light"] .rp-ooc { color: #6b6282; background: rgba(60, 50, 80, 0.06); }
     </style>
 </head>
 <body>
@@ -3281,6 +3292,7 @@
                 const fs = document.getElementById('fullscreenChat');
                 fs.classList.remove('hidden');
                 document.body.style.overflow = 'hidden';
+                document.body.classList.add('fs-open');
 
                 syncViewportHeight();
                 renderFullscreenChat();
@@ -3294,6 +3306,7 @@
                 const fs = document.getElementById('fullscreenChat');
                 fs.classList.add('hidden');
                 document.body.style.overflow = '';
+                document.body.classList.remove('fs-open');
                 renderAll();
                 persistAll();
             }
@@ -3398,7 +3411,7 @@
                                 lastBotControlsHtml,
                             '</div>',
                             memChipHtml,
-                            (isBot && m.obida) ? '<div class="obida-chip">⚡ Обида: ' + escapeHtml(m.obida) + '</div>' : '',
+                            (isBot && m.obida) ? '<div class="obida-chip">⚡ ' + escapeHtml(m.obida) + '</div>' : '',
                         '</div>'
                     ].join('');
                 }).join('');
@@ -3726,6 +3739,7 @@
 
                 state.isGenerating = true;
                 currentAbortController = new AbortController();
+                const myCtrl = currentAbortController;
                 let timedOut = false;
                 const timeoutId = setTimeout(function () {
                     timedOut = true;
@@ -3828,7 +3842,8 @@
                 }).join('\n\n') + '\n\nНапиши следующий живой ответ от лица ' + c.name + ' строго в формате JSON.';
 
                 try {
-                    const rawResponse = await callLlmBackend(systemPrompt, conversationPrompt, currentAbortController.signal);
+                    const rawResponse = await callLlmBackend(systemPrompt, conversationPrompt, myCtrl.signal);
+                    if (myCtrl !== currentAbortController) return;
                     const withoutThink = String(rawResponse || '')
                         .replace(/<think>[\s\S]*?<\/think>/gi, '')
                         .trim();
@@ -3920,9 +3935,7 @@
                     session.emotions = nextEmotions;
                     session.grudge = nextGrudge;
                     session.lastGrudgeReason = nextGrudgeReason;
-                    const obidaNote = (nextGrudge >= 25 || Number(nextEmotions.irritation || 0) >= 45)
-                        ? (nextGrudgeReason ? 'обиделся: «' + nextGrudgeReason + '»' : 'персонаж обижен')
-                        : '';
+                    const obidaNote = pickMoodLabel(nextGrudge, nextEmotions, nextGrudgeReason);
                     c.emotions = Object.assign({}, nextEmotions);
 
                     const nextThought = (parsed && parsed.thought)
@@ -4017,10 +4030,12 @@
                     }
                 } finally {
                     clearTimeout(timeoutId);
-                    currentAbortController = null;
-                    state.isGenerating = false;
-                    typingBar.classList.remove('show');
-                    sendBtn.disabled = false;
+                    if (myCtrl === currentAbortController) {
+                        currentAbortController = null;
+                        state.isGenerating = false;
+                        typingBar.classList.remove('show');
+                        sendBtn.disabled = false;
+                    }
                     renderFullscreenChat();
                     scrollMessagesToBottom(true);
                 }
@@ -4136,6 +4151,8 @@
                 }
 
                 if (action === 'start-roleplay') {
+
+                    if (state.isGenerating) forceStopGeneration();
                     openFullscreenChat(target.dataset.id);
                     return;
                 }
@@ -4338,14 +4355,17 @@
                 }
 
                 if (action === 'abort-generation') {
-                    if (currentAbortController) currentAbortController.abort();
+                    forceStopGeneration();
+                    renderFullscreenChat();
+                    showToast('Генерация остановлена');
                     return;
                 }
 
                 if (action === 'send-message') {
                     const ta = document.getElementById('chatInput');
                     const text = ta.value.trim();
-                    if (!text || state.isGenerating) return;
+                    if (!text) return;
+                    if (state.isGenerating) forceStopGeneration();
                     const session = ensureChatSession(state.activeCharId);
                     registerInMyChats(state.activeCharId);
                     session.messages.push({
@@ -4887,6 +4907,36 @@
                     const on = b.dataset.nsfw === 'on';
                     b.style.outline = on === !!state.nsfw ? '2px solid #e89bb4' : 'none';
                 });
+            }
+
+            function pickMoodLabel(grudge, em, reason) {
+                const cands = [];
+                const angerVal = Math.max(Number(grudge || 0), Number(em.irritation || 0));
+                if (Number(grudge || 0) >= 25 || Number(em.irritation || 0) >= 45) {
+                    cands.push({ v: angerVal, t: 'Обида' + (reason ? ': «' + reason + '»' : '') });
+                }
+                if (Number(em.fear || 0) >= 40) cands.push({ v: Number(em.fear), t: 'Тревога: персонаж напряжён и насторожен' });
+                if (Number(em.lust || 0) >= 40) cands.push({ v: Number(em.lust), t: 'Влечение: персонаж заметно тянется к тебе' });
+                if (Number(em.interest || 0) >= 50) cands.push({ v: Number(em.interest), t: 'Интерес: персонаж увлечён разговором' });
+                if (Number(em.love || 0) >= 50 || Number(em.trust || 0) >= 60) {
+                    cands.push({ v: Math.max(Number(em.love || 0), Number(em.trust || 0)), t: 'Симпатия: персонаж к тебе тепло относится' });
+                }
+                if (!cands.length) return '';
+                cands.sort(function (a, b) { return b.v - a.v; });
+                return cands[0].t;
+            }
+
+            function forceStopGeneration() {
+                if (currentAbortController) {
+                    const ctrl = currentAbortController;
+                    currentAbortController = null;
+                    try { ctrl.abort(); } catch (e) {}
+                }
+                state.isGenerating = false;
+                const tb = document.getElementById('chatTypingBar');
+                if (tb) tb.classList.remove('show');
+                const sb = document.getElementById('sendMsgBtn');
+                if (sb) sb.disabled = false;
             }
 
             function initUiSettings() {
