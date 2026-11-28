@@ -1800,16 +1800,6 @@
         </div>
     </div>
 
-    <!-- МОДАЛЬНОЕ ОКНО: ЧУВСТВА И МЫСЛИ (0% - 100%) -->
-    <div id="feelingsModal" class="modal-backdrop hidden" data-action="backdrop-close">
-        <div class="modal-card">
-            <div class="modal-header">
-                <div id="feelingsModalTitle" class="modal-title">Чувства и мысли</div>
-                <button class="modal-close" data-action="close-modals">✕</button>
-            </div>
-            <div id="feelingsModalBody" class="modal-body"></div>
-        </div>
-    </div>
 
     <!-- МОДАЛЬНОЕ ОКНО: ПАМЯТЬ СЮЖЕТА -->
     <div id="memoryModal" class="modal-backdrop hidden" data-action="backdrop-close">
@@ -3419,68 +3409,6 @@
             // =========================================================================
             // 9. МОДАЛЬНЫЕ ОКНА: ЧУВСТВА (0-100%), ПАМЯТЬ, ФОТО URL, НАСТРОЙКИ API
             // =========================================================================
-            function openFeelingsModal(charId) {
-                const c = state.characters.find(function (item) { return item.id === charId; });
-                if (!c) return;
-                const session = ensureChatSession(charId);
-                state.modalFeelingsCharId = charId;
-                const evalState = evaluateEmotionalTriggers(charId, session);
-
-                const triggersHtml = evalState.triggers.length > 0
-                    ? evalState.triggers.map(function (t) {
-                        return [
-                            '<div class="trigger-pill-item ' + t.severity + '-border">',
-                                '<div style="font-weight:800;color:#fff;margin-bottom:2px;">⚡ ' + escapeHtml(t.title) + '</div>',
-                                '<div style="color:#d1d5db;">' + escapeHtml(t.desc) + '</div>',
-                            '</div>'
-                        ].join('');
-                    }).join('')
-                    : '<div style="font-size:12px;color:var(--text-muted);">Активных пороговых срывов или обиды сейчас нет — персонаж реагирует ровно.</div>';
-
-                const grudgeReasonHtml = evalState.lastGrudgeReason
-                    ? [
-                        '<div class="grudge-meter-wrap">',
-                            '<span>Помнит обиду: «' + escapeHtml(evalState.lastGrudgeReason) + '»</span>',
-                            '<button class="ctrl-btn" style="padding:3px 7px;" data-action="clear-grudge">Снять</button>',
-                        '</div>'
-                    ].join('')
-                    : '';
-
-                const slidersHtml = EMOTION_DEFS.map(function (def) {
-                    const val = Math.max(0, Math.min(100, Number(session.emotions[def.key] || 0)));
-                    return [
-                        '<div class="emotion-row">',
-                            '<div class="emotion-top">',
-                                '<span>' + escapeHtml(def.label) + '</span>',
-                                '<span id="emoVal-' + def.key + '" style="color:' + def.color + ';">' + val + '%</span>',
-                            '</div>',
-                            '<input type="range" min="0" max="100" value="' + val + '" class="emotion-slider" data-emo-key="' + def.key + '">',
-                        '</div>'
-                    ].join('');
-                }).join('');
-
-                document.getElementById('feelingsModalTitle').textContent = 'Чувства и мысли: ' + c.name;
-                document.getElementById('feelingsModalBody').innerHTML = [
-                    '<div class="thought-box">',
-                        '<div style="font-size:11px;font-weight:800;text-transform:uppercase;color:#ddd6fe;margin-bottom:4px;">💭 О чём сейчас думает ' + escapeHtml(c.name) + ':</div>',
-                        '<div>' + escapeHtml(session.thought || c.thought || 'Присматривается к тебе.') + '</div>',
-                    '</div>',
-                    '<div class="triggers-box">',
-                        '<div style="display:flex;justify-content:space-between;align-items:center;">',
-                            '<span style="font-size:11px;font-weight:800;text-transform:uppercase;color:#fde68a;">⚡ Пороги чувств и инерция</span>',
-                            '<span style="font-size:11px;font-weight:800;color:#fda4af;">Шлейф обиды: ' + evalState.grudge + '%</span>',
-                        '</div>',
-                        grudgeReasonHtml,
-                        triggersHtml,
-                    '</div>',
-                    '<div style="display:flex;flex-direction:column;gap:8px;">',
-                        slidersHtml,
-                    '</div>',
-                    '<div style="font-size:12px;color:var(--text-muted);text-align:center;">Чувства обладают инерцией: если нагрубить, обида не сотрётся мгновенно от одних объятий.</div>'
-                ].join('');
-                document.getElementById('feelingsModal').classList.remove('hidden');
-            }
-
             function openMemoryModal(charId) {
                 const c = state.characters.find(function (item) { return item.id === charId; });
                 if (!c) return;
@@ -3647,7 +3575,7 @@
 
             function closeAllModals() {
                 state.editingMemoryId = null;
-                ['feelingsModal', 'memoryModal', 'chatSettingsModal', 'photoUrlModal', 'createCharModal', 'editCharModal'].forEach(function (id) {
+                ['memoryModal', 'chatSettingsModal', 'photoUrlModal', 'createCharModal', 'editCharModal'].forEach(function (id) {
                     const el = document.getElementById(id);
                     if (el) el.classList.add('hidden');
                 });
@@ -3691,16 +3619,6 @@
                 const userKey = String((state.apiConfig && state.apiConfig.apiKey) || '').trim();
                 const userModel = String((state.apiConfig && state.apiConfig.model) || '').trim();
                 const customUrl = String((state.apiConfig && state.apiConfig.customUrl) || '').trim();
-
-                const hasBridge = window.__GEMINI_API__ && typeof window.__GEMINI_API__.generate === 'function';
-                if (provider === 'auto' && !userKey && hasBridge) {
-                    const res = await window.__GEMINI_API__.generate({
-                        systemInstruction: systemPrompt,
-                        prompt: conversationPrompt,
-                        responseMimeType: 'application/json'
-                    });
-                    return typeof res === 'string' ? res : ((res && res.text) ? res.text : JSON.stringify(res));
-                }
 
                 if (!userKey) throw new Error('NO_API_KEY');
 
@@ -4233,24 +4151,14 @@
                     return;
                 }
 
-                if (action === 'open-feelings-card') {
-                    openFeelingsModal(target.dataset.id);
-                    return;
-                }
-
-                if (action === 'open-feelings-modal') {
-                    openFeelingsModal(state.activeCharId);
-                    return;
-                }
-
                 if (action === 'clear-grudge') {
-                    const cid = state.modalFeelingsCharId;
+                    const cid = state.modalMemoryCharId;
                     if (cid) {
                         const sess = ensureChatSession(cid);
                         sess.grudge = 0;
                         sess.lastGrudgeReason = '';
                         await persistAll();
-                        openFeelingsModal(cid);
+                        openMemoryModal(cid);
                         if (state.isFullscreenOpen) renderFullscreenChat();
                         showToast('Шлейф обиды снят вручную ✓');
                     }
@@ -4779,27 +4687,6 @@
                 }
             });
 
-            // Ручное изменение ползунков чувств в модальном окне
-            document.addEventListener('input', async function (e) {
-                if (e.target.matches('[data-emo-key]')) {
-                    const key = e.target.dataset.emoKey;
-                    const val = Number(e.target.value || 0);
-                    const labelEl = document.getElementById('emoVal-' + key);
-                    if (labelEl) labelEl.textContent = val + '%';
-
-                    const charId = state.modalFeelingsCharId;
-                    if (charId) {
-                        const sess = ensureChatSession(charId);
-                        sess.emotions[key] = val;
-                        const c = state.characters.find(function (item) { return item.id === charId; });
-                        if (c) c.emotions = Object.assign({}, sess.emotions);
-                        if (state.isFullscreenOpen && state.activeCharId === charId) {
-                            document.getElementById('fsLoveBadge').textContent = sess.emotions.love + '%';
-                        }
-                        await persistAll();
-                    }
-                }
-            });
 
             // =========================================================================
             // 14. ОБРАБОТЧИКИ ПОИСКА, АВТООПРЕДЕЛЕНИЯ КЛЮЧА, ФАЙЛОВ И КЛАВИАТУРЫ iOS
