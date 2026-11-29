@@ -1882,14 +1882,7 @@
                 <div class="grid-2">
                     <div class="field-group">
                         <label class="field-label">Троп / Тема</label>
-                        <select id="newCharTrope" class="select-field">
-                            <option value="Сосед по комнате">Сосед по комнате (Общага)</option>
-                            <option value="Сводный брат">Сводный брат</option>
-                            <option value="Психклиника">Психклиника</option>
-                            <option value="Заклятые враги">Заклятые враги</option>
-                            <option value="Лагерь">Летний лагерь</option>
-                            <option value="Зомби-апокалипсис">Зомби-апокалипсис</option>
-                        </select>
+                        <input id="newCharTrope" class="select-field" list="tropeList" maxlength="40" placeholder="Например: Сосед по комнате. Можно свой или оставить пустым"><datalist id="tropeList"><option value="Сосед по комнате"></option><option value="Сводный брат"></option><option value="Психклиника"></option><option value="Заклятые враги"></option><option value="Лагерь"></option><option value="Зомби-апокалипсис"></option></datalist>
                     </div>
                     <div class="field-group">
                         <label class="field-label">Пейринг</label>
@@ -1946,14 +1939,7 @@
                 <div class="grid-2">
                     <div class="field-group">
                         <label class="field-label">Троп / Тема</label>
-                        <select id="editCharTrope" class="select-field">
-                            <option value="Сосед по комнате">Сосед по комнате (Общага)</option>
-                            <option value="Сводный брат">Сводный брат</option>
-                            <option value="Психклиника">Психклиника</option>
-                            <option value="Заклятые враги">Заклятые враги</option>
-                            <option value="Лагерь">Летний лагерь</option>
-                            <option value="Зомби-апокалипсис">Зомби-апокалипсис</option>
-                        </select>
+                        <input id="editCharTrope" class="select-field" list="tropeList" maxlength="40" placeholder="Например: Сосед по комнате. Можно свой или оставить пустым">
                     </div>
                     <div class="field-group">
                         <label class="field-label">Пейринг</label>
@@ -2541,7 +2527,7 @@
                 } catch (e) {}
 
                 try {
-                    localStorage.setItem(STORAGE_KEYS.CHARS, JSON.stringify(state.characters));
+                    localStorage.setItem(STORAGE_KEYS.CHARS, JSON.stringify(state.characters.filter(function (c) { return !c.remote; })));
                 } catch (quotaErr) {
                     try {
                         const slimChars = state.characters.map(function (c) {
@@ -2567,7 +2553,7 @@
                 }
 
                 await Promise.all([
-                    dbWrite('characters', state.characters),
+                    dbWrite('characters', state.characters.filter(function (c) { return !c.remote; })),
                     dbWrite('chats', state.chats),
                     dbWrite('myChatIds', state.myChatIds),
                     dbWrite('players', state.players),
@@ -2989,7 +2975,7 @@
                     '<article class="char-card" data-char-card="' + escapeHtml(c.id) + '">',
                         '<div class="char-photo-box" data-action="upload-char-photo" data-id="' + escapeHtml(c.id) + '">',
                             '<div class="char-badges">',
-                                '<span class="badge">' + escapeHtml(c.trope) + '</span>',
+                                (c.trope ? '<span class="badge">' + escapeHtml(c.trope) + '</span>' : ''),
                                 topRightBadge,
                             '</div>',
                             photoHtml,
@@ -3011,8 +2997,9 @@
                             '<div class="char-actions">',
                                 '<button class="btn-roleplay" data-action="start-roleplay" data-id="' + escapeHtml(c.id) + '">💬 ' + (isInMyChats ? 'Продолжить' : 'Ролить') + '</button>',
                                 '<button class="btn-icon" data-action="open-char-profile" data-id="' + escapeHtml(c.id) + '" title="Профиль персонажа">👁</button>',
-                                isBuiltInChar ? null : '<button class="btn-icon" data-action="open-photo-url-modal" data-id="' + escapeHtml(c.id) + '" title="Загрузить фото / URL">📷</button>',
-                                isBuiltInChar ? null : '<button class="btn-icon" data-action="open-edit-char-modal" data-id="' + escapeHtml(c.id) + '" title="Редактировать анкету">✎</button>',
+                                (isBuiltInChar || c.remote) ? null : '<button class="btn-icon" data-action="open-photo-url-modal" data-id="' + escapeHtml(c.id) + '" title="Загрузить фото / URL">📷</button>',
+                                (isBuiltInChar || c.remote) ? null : '<button class="btn-icon" data-action="open-edit-char-modal" data-id="' + escapeHtml(c.id) + '" title="Редактировать анкету">✎</button>',
+                                (!isBuiltInChar && !c.remote) ? ('<button class="btn-icon" data-action="publish-char" data-id="' + escapeHtml(c.id) + '" title="' + (c.serverId ? 'Опубликовано: обновить на сайте' : 'Опубликовать для всех') + '">' + (c.serverId ? '☁' : '🌍') + '</button>') : null,
                                 '<button class="btn-icon" data-action="open-memory-card" data-id="' + escapeHtml(c.id) + '" title="Память сюжета">🧠</button>',
                             '</div>',
                         '</div>',
@@ -3091,7 +3078,7 @@
                 const countEl = document.getElementById('searchResultCount');
                 if (!tropeChipsEl || !pairingChipsEl || !searchGrid) return;
 
-                const tropes = ['all', 'Сосед по комнате', 'Психклиника', 'Заклятые враги', 'Сводный брат', 'Лагерь', 'Зомби-апокалипсис'];
+                const tropes = ['all'].concat(Array.from(new Set(state.characters.map(function (c) { return c.trope; }).filter(Boolean))));
                 tropeChipsEl.innerHTML = tropes.map(function (t) {
                     const label = t === 'all' ? 'Все темы' : t;
                     const active = state.tropeFilter === t ? ' active' : '';
@@ -3534,7 +3521,7 @@
                 state.modalEditCharId = charId;
                 document.getElementById('editCharName').value = c.name || '';
                 document.getElementById('editCharAge').value = c.age || '';
-                document.getElementById('editCharTrope').value = c.trope || 'Сосед по комнате';
+                document.getElementById('editCharTrope').value = c.trope || '';
                 document.getElementById('editCharPairing').value = c.pairing || 'Любой';
                 document.getElementById('editCharSetting').value = c.setting || '';
                 document.getElementById('editCharBio').value = c.bio || '';
@@ -3817,7 +3804,7 @@
                 const systemPrompt = [
                     'ГЛАВНОЕ ТРЕБОВАНИЕ К ПОДАЧЕ ОТВЕТА: ' + (responseStyleRules[state.responseStyle] || responseStyleRules.cinematic) + ' ' + (toneRules[state.tone] || toneRules.realistic),
                     'Ты отыгрываешь персонажа ' + c.name + ' в текстовой ролевой игре.',
-                    'Сеттинг и вселенная: ' + (session.sceneContext || c.setting) + ' (Троп: ' + c.trope + ', Пейринг: ' + c.pairing + ').',
+                    'Сеттинг и вселенная: ' + (session.sceneContext || c.setting) + (c.trope ? ' (Троп: ' + c.trope + ', Пейринг: ' + c.pairing + ')' : ' (Пейринг: ' + c.pairing + ')') + '.',
                     'Личность и психологический портрет: ' + (c.persona || c.bio),
                     c.speechStyle ? ('Индивидуальная манера речи этого персонажа: ' + c.speechStyle) : '',
                     '--- АНКЕТА ИГРОКА ---',
@@ -4087,6 +4074,11 @@
                 if (!target) return;
 
                 const action = target.dataset.action;
+
+                if (action === 'publish-char') {
+                    publishCharacter(target.dataset.id);
+                    return;
+                }
 
                 if (action === 'open-char-profile') {
                     openCharProfile(target.dataset.id);
@@ -4624,7 +4616,7 @@
                     }
                     c.name = newName;
                     c.age = document.getElementById('editCharAge').value.trim() || c.age;
-                    c.trope = document.getElementById('editCharTrope').value;
+                    c.trope = document.getElementById('editCharTrope').value.trim();
                     c.pairing = document.getElementById('editCharPairing').value;
                     c.setting = document.getElementById('editCharSetting').value.trim() || c.setting;
                     c.bio = document.getElementById('editCharBio').value.trim() || c.bio;
@@ -4637,6 +4629,7 @@
                     }
 
                     await persistAll();
+                    syncUpdatedCharacter(c);
                     closeAllModals();
                     renderAll();
                     showToast('Анкета «' + c.name + '» обновлена ✓');
@@ -4647,6 +4640,8 @@
                     const cid = state.modalEditCharId;
                     const isDefault = DEFAULT_CHARACTERS.some(function (d) { return d.id === cid; });
                     if (isDefault) return;
+                    const delChar = state.characters.find(function (x) { return x.id === cid; });
+                    if (delChar && delChar.serverId) removeFromServer(delChar);
                     state.characters = state.characters.filter(function (item) { return item.id !== cid; });
                     state.myChatIds = state.myChatIds.filter(function (id) { return id !== cid; });
                     delete state.chats[cid];
@@ -4733,7 +4728,7 @@
                         id: 'char-' + Date.now(),
                         name: name,
                         age: document.getElementById('newCharAge').value.trim() || '20 лет',
-                        trope: document.getElementById('newCharTrope').value,
+                        trope: document.getElementById('newCharTrope').value.trim(),
                         pairing: document.getElementById('newCharPairing').value,
                         photoHint: 'Нажми, чтобы загрузить фото',
                         setting: document.getElementById('newCharSetting').value.trim() || 'Свободный сеттинг',
@@ -4995,6 +4990,129 @@
                 if (m) m.classList.add('hidden');
             }
 
+            // =========================================================================
+            // ПУБЛИЧНЫЕ ПЕРСОНАЖИ (сервер noir-api)
+            // =========================================================================
+            const SERVER_URL = 'https://noir-api.2vtmk6vh6w.workers.dev';
+
+            function getOwnerToken() {
+                let t = '';
+                try { t = localStorage.getItem('noir_rp_owner_token') || ''; } catch (e) {}
+                if (!/^[A-Za-z0-9_-]{20,100}$/.test(t)) {
+                    const bytes = new Uint8Array(32);
+                    crypto.getRandomValues(bytes);
+                    t = Array.from(bytes, function (b) { return b.toString(36); }).join('').slice(0, 40);
+                    try { localStorage.setItem('noir_rp_owner_token', t); } catch (e) {}
+                }
+                return t;
+            }
+
+            function shrinkImageDataUrl(dataUrl, maxSide) {
+                return new Promise(function (resolve) {
+                    const img = new Image();
+                    img.onload = function () {
+                        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+                        const w = Math.max(1, Math.round(img.width * scale));
+                        const h = Math.max(1, Math.round(img.height * scale));
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL('image/jpeg', 0.82));
+                    };
+                    img.onerror = function () { resolve(''); };
+                    img.src = dataUrl;
+                });
+            }
+
+            async function serverAvatar(avatar) {
+                // Только ссылки на картинку (https). Картинки с телефона на сервер не отправляются.
+                if (avatar && /^https:\/\//.test(avatar) && avatar.length <= 500) return avatar;
+                return '';
+            }
+
+            async function serverCharPayload(c) {
+                return {
+                    name: c.name,
+                    age: c.age,
+                    setting: c.setting,
+                    trope: c.trope || '',
+                    pairing: c.pairing,
+                    bio: c.bio,
+                    persona: c.persona,
+                    speechStyle: c.speechStyle,
+                    starter: c.starter,
+                    thought: c.thought,
+                    photoHint: c.photoHint,
+                    avatar: await serverAvatar(c.avatar),
+                    adultConfirmed: true
+                };
+            }
+
+            async function serverRequest(method, path, body) {
+                const res = await fetch(SERVER_URL + path, {
+                    method: method,
+                    headers: { 'Content-Type': 'application/json', 'X-Owner-Token': getOwnerToken() },
+                    body: body ? JSON.stringify(body) : undefined
+                });
+                let data = {};
+                try { data = await res.json(); } catch (e) {}
+                return { ok: res.ok, status: res.status, data: data };
+            }
+
+            async function loadRemoteCharacters() {
+                try {
+                    const res = await fetch(SERVER_URL + '/api/characters');
+                    const data = await res.json();
+                    const list = Array.isArray(data.characters) ? data.characters : [];
+                    state.characters = state.characters.filter(function (c) { return !c.remote; });
+                    list.forEach(function (item) {
+                        if (state.characters.some(function (c) { return c.serverId === item.id; })) return;
+                        const d = item.data || {};
+                        state.characters.push(Object.assign({
+                            id: 'srv_' + item.id,
+                            serverId: item.id,
+                            remote: true,
+                            mine: !!item.mine,
+                            emotions: zeroEmotions(),
+                            thought: d.thought || ''
+                        }, d));
+                    });
+                    renderAll();
+                } catch (e) {
+                    // Сервер недоступен: показываем только своих персонажей
+                }
+            }
+
+            async function publishCharacter(charId) {
+                const c = state.characters.find(function (x) { return x.id === charId; });
+                if (!c || c.remote) return;
+                const wasNew = !c.serverId;
+                if (wasNew && !window.confirm('Опубликовать «' + c.name + '» для всех? Персонаж будет виден всем пользователям. Подтвердите, что вам 18+ и персонаж не нарушает правила.')) return;
+                const r = wasNew
+                    ? await serverRequest('POST', '/api/characters', { character: await serverCharPayload(c) })
+                    : await serverRequest('PUT', '/api/characters/' + c.serverId, { character: await serverCharPayload(c) });
+                if (!r.ok) {
+                    showToast('Не получилось: ' + (r.data.error || ('ошибка ' + r.status)));
+                    return;
+                }
+                if (wasNew) c.serverId = r.data.id;
+                await persistAll();
+                await loadRemoteCharacters();
+                showToast(wasNew ? 'Опубликовано для всех ✓' : 'Обновлено на сайте ✓');
+            }
+
+            async function syncUpdatedCharacter(c) {
+                if (!c || !c.serverId) return;
+                const r = await serverRequest('PUT', '/api/characters/' + c.serverId, { character: await serverCharPayload(c) });
+                if (!r.ok) showToast('На сайте не обновилось: ' + (r.data.error || ('ошибка ' + r.status)));
+            }
+
+            async function removeFromServer(c) {
+                if (!c || !c.serverId) return;
+                await serverRequest('DELETE', '/api/characters/' + c.serverId);
+            }
+
             function pickMoodLabel(grudge, em, reason) {
                 const cands = [];
                 const angerVal = Math.max(Number(grudge || 0), Number(em.irritation || 0));
@@ -5077,6 +5195,7 @@
             initUiSettings();
             hydrateFromStorage().then(function () {
                 fillBuiltInAvatars();
+                loadRemoteCharacters();
                 renderAll();
                 const hasValidKey = Boolean(state.apiConfig && state.apiConfig.apiKey && state.apiConfig.apiKey.trim().length > 5);
                 if (!hasValidKey && !state.onboardingDone) {
