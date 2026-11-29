@@ -3877,19 +3877,38 @@
                     } catch (parseErr) {
                         const match = cleanedJson.match(/\{[\s\S]*\}/);
                         if (match) {
-                            try {
-                                parsed = JSON.parse(match[0]);
-                            } catch (e2) {
-                                const sanitized = match[0].replace(/\r?\n/g, '\\n');
-                                try {
-                                    parsed = JSON.parse(sanitized);
-                                } catch (e3) {}
-                            }
+                            try { parsed = JSON.parse(match[0]); } catch (e2) { parsed = null; }
                         }
                     }
 
-                    if (!parsed && withoutThink.length >= 10 && withoutThink.charAt(0) !== '{') {
-                        parsed = { reply: withoutThink };
+                    if (!parsed) {
+                        // Запасной разбор: модель часто ставит кавычки внутрь текста, и JSON ломается
+                        const rep = cleanedJson.match(/"reply"\s*:\s*"([\s\S]*?)"\s*,\s*"(?:thought|memory_note|memory_tag|offense_detected|offense_reason|deltas)"/);
+                        if (rep) {
+                            parsed = { reply: rep[1].replace(/\\n/g, '\n').replace(/\\"/g, '"') };
+                            const th = cleanedJson.match(/"thought"\s*:\s*"([^"]*)"/);
+                            if (th) parsed.thought = th[1];
+                            const dm = cleanedJson.match(/"deltas"\s*:\s*(\{[^{}]*\})/);
+                            if (dm) { try { parsed.deltas = JSON.parse(dm[1]); } catch (e4) {} }
+                            const om = cleanedJson.match(/"offense_detected"\s*:\s*(true|false)/);
+                            if (om) parsed.offense_detected = om[1] === 'true';
+                            const orr = cleanedJson.match(/"offense_reason"\s*:\s*"([^"]*)"/);
+                            if (orr) parsed.offense_reason = orr[1];
+                            const mn = cleanedJson.match(/"memory_note"\s*:\s*"([^"]*)"/);
+                            if (mn) parsed.memory_note = mn[1];
+                            const mt = cleanedJson.match(/"memory_tag"\s*:\s*"([^"]*)"/);
+                            if (mt) parsed.memory_tag = mt[1];
+                        }
+                    }
+
+                    // Сырой JSON никогда не показываем как текст ответа
+                    if (!parsed && withoutThink.length >= 10 && !/"reply"\s*:/.test(cleanedJson) && cleanedJson.charAt(0) !== '{') {
+                        parsed = { reply: cleanedJson };
+                    }
+
+                    // Убираем случайные иероглифы, которые иногда вставляет модель
+                    if (parsed && typeof parsed.reply === 'string') {
+                        parsed.reply = parsed.reply.replace(/[\u3000-\u9fff\uac00-\ud7af\uff00-\uffef]+/g, '');
                     }
 
                     const replyText = String((parsed && parsed.reply) || '').trim();
