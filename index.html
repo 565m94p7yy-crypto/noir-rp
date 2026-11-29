@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <title>NOIR // RP — Dark Text Roleplay Engine</title>
+    <title>NOIR // RP — Интерактивные истории</title>
     <style>
         :root {
             --bg: #060608;
@@ -1394,6 +1394,681 @@
         :root[data-theme="light"] .memory-chip-inline span { color: #3d3550; }
         :root[data-theme="light"] .memory-chip-inline .ctrl-btn { background: #ffffff; color: #3d3550; border-color: #cbbad8; }
     </style>
+
+    <style id="noir-design-system">
+        /* NOIR // RP — visual refinement layer. Existing app logic and markup stay intact. */
+        :root {
+            --bg: #09080d;
+            --surface: #111017;
+            --surface-2: #191722;
+            --surface-3: #24212e;
+            --border: #2b2735;
+            --border-bright: #494052;
+            --text: #f5f1f5;
+            --text-muted: #a39aaa;
+            --crimson: #c94b68;
+            --violet: #8066ad;
+            --green: #55a889;
+            --amber: #c9954e;
+            --cyan: #579eaa;
+            --radius: 16px;
+            color-scheme: dark;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scrollbar-color: #514657 transparent;
+        }
+
+        body {
+            background:
+                radial-gradient(ellipse at 12% -12%, rgba(128, 102, 173, .13), transparent 34rem),
+                radial-gradient(ellipse at 92% 10%, rgba(201, 75, 104, .09), transparent 28rem),
+                var(--bg);
+            letter-spacing: .005em;
+        }
+
+        ::selection { background: rgba(201, 75, 104, .34); color: #fff; }
+
+        button, a, input, textarea, select {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        button:focus-visible, a:focus-visible, input:focus-visible,
+        textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+            outline: 2px solid var(--crimson);
+            outline-offset: 3px;
+        }
+
+        .app-header {
+            background: color-mix(in srgb, var(--bg) 88%, transparent);
+            border-bottom-color: color-mix(in srgb, var(--border-bright) 65%, transparent);
+            box-shadow: 0 10px 34px rgba(0,0,0,.12);
+        }
+
+        .header-top { min-height: 43px; }
+        .brand { letter-spacing: .095em; font-size: 19px; }
+        .brand-sub { letter-spacing: .19em; font-size: 9px; }
+
+        .nav-tabs {
+            gap: 7px;
+            margin-top: 14px;
+        }
+
+        .tab-btn {
+            min-height: 42px;
+            border-radius: 12px;
+            background: color-mix(in srgb, var(--surface) 88%, transparent);
+            border-color: transparent;
+            transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+        }
+
+        .tab-btn:hover { color: var(--text); background: var(--surface-2); }
+        .tab-btn.active {
+            background: linear-gradient(110deg, rgba(201,75,104,.16), rgba(128,102,173,.14));
+            border-color: color-mix(in srgb, var(--crimson) 58%, var(--border));
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 5px 18px rgba(0,0,0,.12);
+        }
+
+        .main-wrap { padding-top: 24px; padding-bottom: 48px; }
+        .section-topbar { margin-bottom: 18px; }
+        .section-heading { font-size: clamp(18px, 2vw, 21px); letter-spacing: -.025em; }
+        .section-topbar > div:not(.section-heading) { line-height: 1.55; }
+
+        .btn-pill, .btn-icon, .ctrl-btn, .fs-pill-btn, .fs-back-btn,
+        .modal-close, .chip, .send-btn, .btn-roleplay {
+            transition: transform .18s ease, background .18s ease, border-color .18s ease,
+                        box-shadow .18s ease, color .18s ease, opacity .18s ease;
+        }
+
+        .btn-pill, .btn-icon, .fs-pill-btn, .fs-back-btn {
+            border-radius: 11px;
+            border-color: var(--border);
+        }
+
+        .btn-pill:hover, .btn-icon:hover, .fs-pill-btn:hover, .fs-back-btn:hover {
+            border-color: var(--border-bright);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary, .btn-roleplay, .send-btn {
+            background: linear-gradient(120deg, #b94361, #785d9e);
+            box-shadow: 0 7px 22px rgba(145, 66, 104, .2);
+        }
+
+        .btn-primary:hover, .btn-roleplay:hover, .send-btn:hover {
+            box-shadow: 0 9px 26px rgba(145, 66, 104, .29);
+            filter: brightness(1.07);
+        }
+
+        .chars-grid { gap: 18px; }
+        .char-card {
+            border-radius: 18px;
+            background: linear-gradient(155deg, color-mix(in srgb, var(--surface) 96%, #fff 4%), var(--surface));
+            box-shadow: 0 8px 26px rgba(0,0,0,.12);
+            transition: transform .24s ease, border-color .24s ease, box-shadow .24s ease;
+        }
+        .char-card:hover {
+            transform: translateY(-3px);
+            border-color: color-mix(in srgb, var(--crimson) 48%, var(--border));
+            box-shadow: 0 14px 34px rgba(0,0,0,.2);
+        }
+        .char-photo-box {
+            height: 270px;
+            background:
+                linear-gradient(180deg, transparent 55%, rgba(8,7,12,.18)),
+                radial-gradient(ellipse at 50% 20%, #282230, #111017 72%);
+        }
+        .char-photo-box img { transition: transform .55s cubic-bezier(.2,.7,.2,1); }
+        .char-card:hover .char-photo-box img { transform: scale(1.035); }
+        .photo-placeholder-icon { border-radius: 16px; }
+        .char-body { padding: 16px; gap: 11px; }
+        .char-name { letter-spacing: -.02em; }
+        .char-setting-line { border-radius: 10px; }
+        .char-bio { line-height: 1.6; }
+        .stat-pill { border-radius: 999px; padding: 4px 9px; }
+
+        .search-panel, .form-card, .chat-list-item {
+            border-radius: 17px;
+            box-shadow: 0 8px 24px rgba(0,0,0,.1);
+        }
+        .search-big-input, .input-field, .select-field, .textarea-field,
+        .chat-textarea, .inline-edit-textarea {
+            border-radius: 12px;
+            transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+        }
+        .input-field:focus, .select-field:focus, .textarea-field:focus,
+        .search-big-input:focus, .chat-textarea:focus, .inline-edit-textarea:focus {
+            border-color: var(--crimson);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--crimson) 16%, transparent);
+        }
+        .chip { border-radius: 999px; }
+        .chip:not(.active):hover { color: var(--text); border-color: var(--border-bright); }
+
+        .chat-list-item {
+            padding: 15px;
+            transition: transform .2s ease, border-color .2s ease, background .2s ease;
+        }
+        .chat-list-item:hover {
+            transform: translateY(-2px);
+            border-color: color-mix(in srgb, var(--crimson) 55%, var(--border));
+        }
+        .chat-item-avatar { border-radius: 16px; }
+
+        .fullscreen-chat {
+            background:
+                radial-gradient(ellipse at 50% -18%, rgba(128,102,173,.09), transparent 34rem),
+                var(--bg);
+        }
+        .fs-topbar {
+            background: color-mix(in srgb, var(--surface) 94%, transparent);
+            backdrop-filter: blur(18px);
+            border-bottom-color: var(--border);
+        }
+        .fs-messages { padding-top: 22px; gap: 17px; }
+        .msg-bubble {
+            border-radius: 17px;
+            padding: 14px 16px;
+            line-height: 1.68;
+            box-shadow: 0 5px 18px rgba(0,0,0,.08);
+        }
+        .msg-wrap.bot .msg-bubble {
+            background: color-mix(in srgb, var(--surface) 92%, #fff 8%);
+            border-color: var(--border);
+        }
+        .msg-wrap.user .msg-bubble {
+            background: linear-gradient(135deg, rgba(180,65,94,.2), rgba(112,85,151,.17));
+            border-color: rgba(185,83,115,.38);
+        }
+        .msg-sender { letter-spacing: .035em; }
+        .fs-bottom {
+            background: color-mix(in srgb, var(--surface) 95%, transparent);
+            backdrop-filter: blur(18px);
+        }
+        .chat-textarea { min-height: 50px; }
+        .send-btn { min-width: 104px; }
+
+        .modal-backdrop { background: rgba(5,4,8,.76); backdrop-filter: blur(12px); }
+        .modal-card {
+            border-radius: 20px;
+            border-color: var(--border-bright);
+            box-shadow: 0 24px 80px rgba(0,0,0,.38);
+        }
+        .modal-header { padding: 16px 18px; }
+        .modal-body { padding: 18px; }
+        .modal-close { border-radius: 10px; }
+
+        .welcome-gate {
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(128,102,173,.2), transparent 30rem),
+                radial-gradient(ellipse at 100% 30%, rgba(201,75,104,.1), transparent 24rem),
+                var(--bg);
+        }
+        .welcome-card {
+            border-radius: 22px;
+            border-color: var(--border-bright);
+            box-shadow: 0 28px 90px rgba(0,0,0,.38);
+        }
+        .guide-provider-card { transition: border-color .2s ease, transform .2s ease; }
+        .guide-provider-card:hover { border-color: var(--border-bright); transform: translateY(-1px); }
+        .toast { border-radius: 13px; backdrop-filter: blur(14px); }
+
+        /* Keep the light theme soft, but increase contrast and avoid washed-out controls. */
+        :root[data-theme="light"] {
+            --bg: #f6f2f6;
+            --surface: #fffdfd;
+            --surface-2: #f3edf4;
+            --surface-3: #eae1ed;
+            --border: #e5dbe7;
+            --border-bright: #cdbdd2;
+            --text: #332b3b;
+            --text-muted: #796f82;
+            --crimson: #bd637f;
+            --violet: #8975b2;
+            --green: #478c70;
+            --amber: #a97735;
+            --cyan: #428b9a;
+            color-scheme: light;
+        }
+        :root[data-theme="light"] body {
+            background:
+                radial-gradient(ellipse at 12% -12%, rgba(185,166,210,.23), transparent 34rem),
+                radial-gradient(ellipse at 92% 10%, rgba(226,166,184,.16), transparent 28rem),
+                var(--bg);
+        }
+        :root[data-theme="light"] .app-header {
+            background: rgba(246,242,246,.9);
+            box-shadow: 0 8px 24px rgba(65,45,75,.06);
+        }
+        :root[data-theme="light"] .tab-btn.active {
+            background: linear-gradient(110deg, rgba(189,99,127,.13), rgba(137,117,178,.13));
+            border-color: rgba(189,99,127,.55);
+            color: #3d3046;
+        }
+        :root[data-theme="light"] .btn-primary,
+        :root[data-theme="light"] .btn-roleplay,
+        :root[data-theme="light"] .send-btn {
+            background: linear-gradient(120deg, #bd637f, #8975b2);
+            color: #fff;
+            box-shadow: 0 7px 20px rgba(137,91,137,.18);
+        }
+        :root[data-theme="light"] .char-card,
+        :root[data-theme="light"] .search-panel,
+        :root[data-theme="light"] .form-card,
+        :root[data-theme="light"] .chat-list-item {
+            box-shadow: 0 8px 24px rgba(65,45,75,.055);
+        }
+        :root[data-theme="light"] .char-photo-box {
+            background: linear-gradient(180deg, transparent 55%, rgba(45,34,52,.05)),
+                        radial-gradient(ellipse at 50% 20%, #f5edf6, #eae1ed 72%);
+        }
+        :root[data-theme="light"] .msg-wrap.bot .msg-bubble {
+            background: #fffdfd;
+            border-color: #e5dbe7;
+            color: #332b3b;
+        }
+        :root[data-theme="light"] .msg-wrap.user .msg-bubble {
+            background: linear-gradient(135deg, rgba(189,99,127,.13), rgba(137,117,178,.13));
+            border-color: rgba(189,99,127,.32);
+            color: #332b3b;
+        }
+        :root[data-theme="light"] .fs-topbar,
+        :root[data-theme="light"] .fs-bottom {
+            background: rgba(255,253,253,.92);
+        }
+        :root[data-theme="light"] .modal-backdrop { background: rgba(54,39,62,.32); }
+        :root[data-theme="light"] .modal-card { box-shadow: 0 24px 70px rgba(65,45,75,.18); }
+
+        @media (min-width: 900px) {
+            .app-header { padding-left: max(24px, calc((100vw - 1180px)/2)); padding-right: max(24px, calc((100vw - 1180px)/2)); }
+            .main-wrap { padding-left: 24px; padding-right: 24px; }
+            .chars-grid { grid-template-columns: repeat(auto-fill, minmax(285px, 1fr)); }
+        }
+
+        @media (max-width: 640px) {
+            .app-header { padding-left: 12px; padding-right: 12px; }
+            .header-top { align-items: flex-start; }
+            .brand { font-size: 18px; }
+            .brand-sub { font-size: 8px; }
+            .header-actions { gap: 5px; }
+            .header-actions .btn-pill { padding: 7px 9px; font-size: 11px; }
+            .save-badge { font-size: 10px; padding: 4px 7px; }
+            .nav-tabs { margin-top: 12px; gap: 5px; }
+            .tab-btn { min-height: 40px; padding: 8px 3px; font-size: 11px; border-radius: 10px; }
+            .tab-count { font-size: 9px; padding: 1px 5px; }
+            .main-wrap { padding: 17px 12px 32px; }
+            .section-topbar { align-items: flex-start; }
+            .section-heading { font-size: 18px; }
+            .chars-grid { grid-template-columns: minmax(0, 1fr); gap: 13px; }
+            .char-photo-box { height: min(66vw, 280px); min-height: 205px; }
+            .char-body { padding: 14px; }
+            .char-actions { grid-template-columns: minmax(0,1fr) repeat(4, auto); gap: 5px; }
+            .btn-roleplay { padding: 10px 8px; font-size: 12px; }
+            .btn-icon { padding: 9px 10px; }
+            .chat-list-item { gap: 11px; padding: 12px; }
+            .chat-item-avatar { width: 58px; height: 58px; border-radius: 13px; }
+            .fs-topbar { padding-left: 9px; padding-right: 9px; }
+            .fs-back-btn { padding: 8px 9px; font-size: 12px; }
+            .fs-right { gap: 4px; }
+            .fs-pill-btn { padding: 7px 8px; font-size: 11px; }
+            .fs-messages { padding: 13px 10px 18px; gap: 13px; }
+            .msg-bubble { max-width: 96%; padding: 12px 13px; font-size: 14px; }
+            .msg-controls, .memory-chip-inline, .inline-edit-box { max-width: 96%; }
+            .fs-bottom { padding-left: 9px; padding-right: 9px; }
+            .chat-textarea { padding: 12px; font-size: 14px; }
+            .send-btn { min-width: 82px; padding: 0 12px; font-size: 12px; }
+            .welcome-card { padding: 18px 14px; border-radius: 18px; }
+            .guide-provider-card { align-items: flex-start; }
+        }
+
+        @media (max-width: 380px) {
+            .header-actions { max-width: 62%; justify-content: flex-end; }
+            .api-status-pill { font-size: 10px; padding: 4px 7px; }
+            .tab-btn { font-size: 10px; }
+            .char-actions { grid-template-columns: minmax(0,1fr) repeat(2, auto); }
+            .fs-char-info { flex-basis: 110px; }
+            .fs-right .fs-pill-btn { padding: 6px 7px; }
+            .fs-right .fs-pill-btn span { font-size: 10px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Roboto:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style id="noir-art-direction">
+        :root {
+            --bg: #100d12;
+            --surface: #18141a;
+            --surface-2: #211b23;
+            --surface-3: #2b232e;
+            --border: #342b37;
+            --border-bright: #514453;
+            --text: #f0e9e7;
+            --text-muted: #b7aab2;
+            --crimson: #a95368;
+            --violet: #8c7a91;
+            --green: #6fa58e;
+            --amber: #c39a62;
+            --cyan: #78a5a9;
+            --radius: 16px;
+            --font-display: "Newsreader", Georgia, serif;
+            --font-ui: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            --ease-out: cubic-bezier(.16, 1, .3, 1);
+        }
+        :root[data-theme="light"] {
+            --bg: #f6f1ee;
+            --surface: #fffdfa;
+            --surface-2: #f0e9e6;
+            --surface-3: #e7ddda;
+            --border: #ded2cf;
+            --border-bright: #c8b7b3;
+            --text: #352c32;
+            --text-muted: #6e6269;
+            --crimson: #91475b;
+            --violet: #756477;
+            --green: #39785e;
+            --amber: #8a602c;
+            --cyan: #3e7379;
+            color-scheme: light;
+        }
+        html, body { font-family: var(--font-ui); background: var(--bg); color: var(--text); }
+        html { scrollbar-color: var(--border-bright) transparent; }
+        body { background: var(--bg) !important; letter-spacing: 0; }
+        ::selection { background: rgba(169, 83, 104, .28); color: var(--text); }
+        .ui-icon { width: 18px; height: 18px; display: inline-block; flex: 0 0 auto; vertical-align: middle; }
+        button, a, input, textarea, select { font: inherit; }
+        button { touch-action: manipulation; }
+        button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible,
+        select:focus-visible, [tabindex]:focus-visible {
+            outline: 2px solid var(--crimson) !important;
+            outline-offset: 3px;
+        }
+
+        .app-header {
+            background: var(--bg) !important;
+            border-bottom: 1px solid var(--border) !important;
+            box-shadow: none !important;
+            backdrop-filter: none !important;
+        }
+        .header-top { min-height: 48px; }
+        .brand { color: var(--text) !important; font-family: var(--font-display); font-size: 24px; font-weight: 600; letter-spacing: .025em; }
+        .brand-slash { color: var(--crimson) !important; }
+        .brand-rp { color: var(--text-muted) !important; background: none !important; -webkit-text-fill-color: currentColor !important; }
+        .brand-sub { margin-top: 1px; color: var(--text-muted); font: 500 10px/1.3 var(--font-ui); letter-spacing: .13em; text-transform: uppercase; }
+        .header-actions { gap: 8px; }
+        .api-status-pill, .save-badge { font: 600 11px/1.2 var(--font-ui); border-radius: 999px; padding: 6px 10px; }
+        .api-status-pill { color: #e4c28e; background: rgba(195,154,98,.1); border: 1px solid rgba(195,154,98,.3); }
+        .api-status-pill.connected { color: #9bd0b5; background: rgba(111,165,142,.1); border-color: rgba(111,165,142,.35); }
+        .save-badge { color: #9bd0b5; background: rgba(111,165,142,.08); border: 1px solid rgba(111,165,142,.22); }
+        .btn-pill, .btn-icon, .fs-pill-btn, .fs-back-btn, .modal-close, .ctrl-btn, .chip, .send-btn, .btn-roleplay {
+            box-shadow: none !important;
+            transition: color .18s ease, background-color .18s ease, border-color .18s ease, opacity .18s ease, transform .18s var(--ease-out);
+        }
+        .btn-pill {
+            min-height: 44px; padding: 9px 13px; gap: 8px;
+            border: 1px solid var(--border); border-radius: 10px;
+            color: var(--text); background: var(--surface-2);
+            font-size: 13px; font-weight: 600;
+        }
+        .btn-pill:hover, .btn-icon:hover, .fs-pill-btn:hover, .fs-back-btn:hover {
+            color: var(--text); background: var(--surface-3); border-color: var(--border-bright); transform: none;
+        }
+        .btn-primary, .btn-roleplay, .send-btn {
+            background: var(--crimson) !important; border: 1px solid var(--crimson) !important;
+            color: #fff8f6 !important; box-shadow: none !important; filter: none !important;
+        }
+        .btn-primary:hover, .btn-roleplay:hover, .send-btn:hover { background: #b85d72 !important; border-color: #b85d72 !important; }
+        .btn-primary:active, .btn-roleplay:active, .send-btn:active { background: #8f4358 !important; transform: scale(.985); }
+
+        .nav-tabs { margin-top: 15px; gap: 4px; }
+        .tab-btn {
+            min-height: 44px; padding: 10px 12px; gap: 7px;
+            background: transparent !important; border: 0 !important; border-bottom: 2px solid transparent !important;
+            border-radius: 8px 8px 0 0; color: var(--text-muted); font-size: 13px; font-weight: 600;
+        }
+        .tab-btn:hover { color: var(--text); background: var(--surface) !important; }
+        .tab-btn.active {
+            color: var(--text) !important; background: transparent !important;
+            border-color: transparent !important; border-bottom-color: var(--crimson) !important;
+            box-shadow: none !important;
+        }
+        .tab-count { min-width: 19px; padding: 2px 6px; border-radius: 99px; background: var(--surface-3); color: var(--text-muted); font-size: 10px; }
+        .tab-btn.active .tab-count { background: rgba(169,83,104,.2); color: #e7b5c0; }
+
+        .main-wrap { max-width: 1180px; padding: 38px 24px 64px; }
+        .catalog-intro {
+            display: flex; align-items: flex-end; justify-content: space-between; gap: 28px;
+            padding: 8px 0 28px; margin-bottom: 24px; border-bottom: 1px solid var(--border);
+        }
+        .catalog-copy { max-width: 690px; min-width: 0; }
+        .catalog-title {
+            max-width: 13ch; margin: 0; color: var(--text);
+            font: 500 clamp(34px, 5vw, 52px)/.98 var(--font-display);
+            letter-spacing: -.025em; text-wrap: balance;
+        }
+        .catalog-description { max-width: 58ch; margin-top: 13px; color: var(--text-muted); font-size: 15px; line-height: 1.65; }
+        .catalog-create { flex: 0 0 auto; min-height: 46px; padding: 0 17px; }
+        .section-topbar { margin-bottom: 20px; }
+        .section-heading { color: var(--text); font: 500 clamp(23px, 3vw, 29px)/1.15 var(--font-display); letter-spacing: -.015em; }
+
+        .chars-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 18px; align-items: stretch; }
+        .char-card {
+            overflow: hidden; border: 1px solid var(--border); border-radius: 15px;
+            background: var(--surface); box-shadow: none;
+            transition: border-color .2s ease, background-color .2s ease, transform .2s var(--ease-out);
+        }
+        .char-card:hover { border-color: var(--border-bright); background: #1b161e; transform: translateY(-2px); box-shadow: none; }
+        :root[data-theme="light"] .char-card:hover { background: #fffdfa; }
+        .char-photo-box {
+            position: relative; display: flex; width: 100%; height: auto; min-height: 215px; aspect-ratio: 1.55 / 1;
+            padding: 0; overflow: hidden; border: 0; border-bottom: 1px solid var(--border); border-radius: 0;
+            background: #211a23; color: var(--text); cursor: pointer; text-align: left;
+        }
+        .char-photo-box::after { content: ""; position: absolute; inset: auto 0 0; height: 35%; background: linear-gradient(180deg, transparent, rgba(10,8,12,.18)); pointer-events: none; }
+        .char-photo-box img { display: block; width: 100%; height: 100%; min-height: 215px; object-fit: cover; transition: transform .45s var(--ease-out); }
+        .char-card:hover .char-photo-box img { transform: scale(1.025); }
+        .char-badges { z-index: 1; position: absolute; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+        .badge { max-width: 72%; padding: 5px 9px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border: 1px solid rgba(239,233,231,.24); border-radius: 6px; background: rgba(19,15,20,.82); color: #f1e9e8; font: 600 11px/1.3 var(--font-ui); backdrop-filter: none; }
+        .badge-crimson { border-color: rgba(201,119,139,.45); color: #f2c2cc; }
+        .badge-in-chat { border-color: rgba(111,165,142,.42); color: #b5ddc8; }
+        .photo-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 215px; padding: 24px; text-align: center; color: var(--text-muted); background: linear-gradient(135deg, #211a23, #19151c); }
+        :root[data-theme="light"] .photo-placeholder { background: linear-gradient(135deg, #eee5e1, #e6dcd8); }
+        .photo-placeholder-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--border-bright); background: rgba(255,255,255,.035); color: var(--text-muted); }
+        .photo-placeholder-title { color: var(--text); font: 500 20px/1.15 var(--font-display); }
+        .photo-placeholder-note { color: var(--text-muted); font-size: 12px; }
+        .photo-upload-badge { z-index: 2; right: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border: 1px solid rgba(239,233,231,.24); border-radius: 7px; background: rgba(19,15,20,.86); color: #f6eeee; font-size: 11px; font-weight: 600; backdrop-filter: none; }
+        .char-body { gap: 12px; min-height: 230px; padding: 17px; }
+        .char-heading-group { min-height: 48px; }
+        .char-name { color: var(--text); font: 600 24px/1.08 var(--font-display); letter-spacing: -.015em; overflow-wrap: anywhere; }
+        .char-sub { margin-top: 5px; color: var(--text-muted); font-size: 12px; line-height: 1.45; }
+        .char-setting-line { display: flex; align-items: flex-start; gap: 7px; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--text-muted); font-size: 12px; line-height: 1.45; }
+        .setting-mark { display: inline-flex; color: var(--crimson); margin-top: 1px; }
+        .char-setting-line > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+        .char-bio { display: -webkit-box; min-height: 60px; color: color-mix(in srgb, var(--text) 86%, var(--text-muted)); font-size: 13px; line-height: 1.58; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+        .char-stats-mini { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+        .stat-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 26px; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted); font-size: 10px; line-height: 1.2; }
+        .stat-pill strong { color: var(--text); font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
+        .char-actions { grid-template-columns: minmax(0,1fr) repeat(4, 42px); gap: 7px; margin-top: 4px; }
+        .btn-roleplay { min-height: 44px; padding: 9px 12px; border-radius: 9px; gap: 8px; font-size: 12px; font-weight: 700; }
+        .btn-icon { display: inline-flex; align-items: center; justify-content: center; min-width: 42px; min-height: 44px; padding: 8px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-2); color: var(--text-muted); }
+        .btn-icon .ui-icon { width: 17px; height: 17px; }
+
+        .search-panel, .form-card, .chat-list-item { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: none; }
+        .search-panel { gap: 16px; padding: 20px; margin-bottom: 18px; }
+        .search-big-input, .input-field, .select-field, .textarea-field, .chat-textarea, .inline-edit-textarea {
+            min-height: 44px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-2); color: var(--text); font: 400 14px/1.5 var(--font-ui);
+        }
+        .search-big-input { padding: 12px 14px; }
+        .search-big-input:focus, .input-field:focus, .select-field:focus, .textarea-field:focus, .chat-textarea:focus, .inline-edit-textarea:focus { border-color: var(--crimson); box-shadow: 0 0 0 2px rgba(169,83,104,.16); }
+        .filter-group-label { margin-bottom: 8px; color: var(--text-muted); font-size: 11px; letter-spacing: .07em; }
+        .filter-chips { flex-wrap: wrap; overflow: visible; gap: 7px; }
+        .chip { min-height: 44px; padding: 7px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface-2); color: var(--text-muted); font-size: 12px; }
+        .chip.active { background: rgba(169,83,104,.17); border-color: var(--crimson); color: var(--text); }
+        .empty-state { padding: 44px 24px; border: 1px dashed var(--border-bright); border-radius: 14px; background: var(--surface); color: var(--text-muted); }
+        .empty-state-mark { display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 4px; border: 1px solid var(--border); border-radius: 50%; color: var(--crimson); }
+        .empty-state-title { color: var(--text); font: 500 25px/1.1 var(--font-display); }
+        .empty-state-copy { max-width: 380px; color: var(--text-muted); font-size: 13px; line-height: 1.6; }
+
+        .chat-list-item { padding: 15px; gap: 14px; transition: border-color .18s ease, background .18s ease; }
+        .chat-list-item:hover { transform: none; border-color: var(--border-bright); background: var(--surface-2); }
+        .chat-item-avatar { width: 64px; height: 64px; border: 1px solid var(--border-bright); border-radius: 9px; background: var(--surface-2); color: var(--text); font: 500 28px/1 var(--font-display); }
+        .chat-item-name { color: var(--text); font: 600 20px/1.1 var(--font-display); }
+        .chat-item-time { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+        .chat-item-preview { color: var(--text-muted); line-height: 1.55; overflow-wrap: anywhere; }
+        .chat-item-footer { margin-top: 7px; }
+        .chat-item-badges { flex-wrap: wrap; gap: 6px; }
+        .chat-item-actions { align-items: center; }
+        .chat-remove-btn { min-width: 44px; min-height: 44px; justify-content: center; }
+
+        .fullscreen-chat { background: var(--bg) !important; }
+        .fs-topbar { background: var(--surface); border-bottom: 1px solid var(--border); backdrop-filter: none !important; }
+        .fs-back-btn, .fs-pill-btn { min-height: 44px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-2); color: var(--text); }
+        .fs-pill-btn.crimson, .fs-pill-btn.violet, .fs-pill-btn.amber { background: var(--surface-2); border-color: var(--border); color: var(--text-muted); }
+        .fs-avatar { border: 1px solid var(--border-bright); border-radius: 9px; }
+        .fs-char-name { color: var(--text); font: 600 21px/1.1 var(--font-display); }
+        .fs-char-sub { color: var(--text-muted); }
+        .fs-messages { gap: 18px; padding: 24px 16px 28px; }
+        .msg-wrap { max-width: 760px; }
+        .msg-sender { color: var(--text-muted); font-size: 11px; letter-spacing: .025em; }
+        .msg-bubble { max-width: 88%; padding: 15px 17px; border-radius: 13px; box-shadow: none; font: 400 15px/1.72 var(--font-ui); overflow-wrap: anywhere; word-break: normal; }
+        .msg-wrap.bot .msg-bubble { background: var(--surface); border: 1px solid var(--border); border-top-left-radius: 4px; color: var(--text); }
+        .msg-wrap.user .msg-bubble { background: rgba(169,83,104,.13); border: 1px solid rgba(169,83,104,.35); border-top-right-radius: 4px; color: var(--text); }
+        .rp-action { color: var(--text-muted); }
+        .rp-speech { color: var(--text); }
+        .rp-thought { color: var(--text-muted); }
+        .msg-controls { gap: 7px; }
+        .ctrl-btn { min-height: 34px; border-radius: 7px; }
+        .fs-bottom { background: var(--surface); border-top: 1px solid var(--border); backdrop-filter: none !important; }
+        .fs-bottom-inner { max-width: 760px; }
+        .chat-textarea { min-height: 50px; padding: 13px 15px; background: var(--surface-2); }
+        .send-btn { min-width: 104px; min-height: 50px; border-radius: 9px; }
+        .typing-indicator { border: 1px solid rgba(169,83,104,.26); border-radius: 9px; background: rgba(169,83,104,.09); color: #e7bdc6; }
+        .abort-btn { min-height: 32px; border-radius: 7px; }
+
+        .modal-backdrop { background: rgba(8,6,9,.78); backdrop-filter: blur(5px); }
+        :root[data-theme="light"] .modal-backdrop { background: rgba(49,39,45,.4); }
+        .modal-card, .welcome-card { border: 1px solid var(--border-bright); border-radius: 15px; background: var(--surface); box-shadow: 0 18px 56px rgba(0,0,0,.32); }
+        .modal-header { border-bottom-color: var(--border); }
+        .modal-title { color: var(--text); font: 500 23px/1.1 var(--font-display); }
+        .modal-close { min-width: 44px; min-height: 44px; border-radius: 8px; }
+        .modal-body { gap: 16px; }
+        .field-label { color: var(--text-muted); font-size: 12px; }
+        .welcome-gate { background: var(--bg) !important; }
+        .welcome-card { max-width: 580px; }
+        .guide-provider-card { background: var(--surface-2); border-radius: 10px; }
+        .guide-provider-title { color: var(--text); }
+        .guide-provider-desc { color: var(--text-muted); }
+        .guide-link-btn { color: var(--text); background: rgba(169,83,104,.12); border-color: rgba(169,83,104,.35); }
+        .info-box { border-color: rgba(120,165,169,.35); background: rgba(120,165,169,.08); color: var(--text); }
+        .toast { background: var(--surface-2); border-color: var(--crimson); color: var(--text); box-shadow: 0 10px 28px rgba(0,0,0,.25); }
+        .btn-danger { border-radius: 8px; }
+
+        :root[data-theme="light"] .app-header { background: var(--bg) !important; box-shadow: none !important; }
+        :root[data-theme="light"] .brand, :root[data-theme="light"] .brand-rp { color: var(--text) !important; -webkit-text-fill-color: currentColor !important; }
+        :root[data-theme="light"] .btn-primary, :root[data-theme="light"] .btn-roleplay, :root[data-theme="light"] .send-btn { background: var(--crimson) !important; border-color: var(--crimson) !important; color: #fff8f6 !important; }
+        :root[data-theme="light"] .tab-btn.active { color: var(--text) !important; background: transparent !important; border-bottom-color: var(--crimson) !important; }
+        :root[data-theme="light"] .msg-wrap.bot .msg-bubble { background: var(--surface); border-color: var(--border); color: var(--text); }
+        :root[data-theme="light"] .msg-wrap.user .msg-bubble { background: rgba(145,71,91,.08); border-color: rgba(145,71,91,.3); color: var(--text); }
+        :root[data-theme="light"] .fs-topbar, :root[data-theme="light"] .fs-bottom { background: var(--surface); }
+        :root[data-theme="light"] .modal-card, :root[data-theme="light"] .welcome-card { box-shadow: 0 16px 48px rgba(49,39,45,.14); }
+        :root[data-theme="light"] .photo-upload-badge, :root[data-theme="light"] .badge { background: rgba(30,23,28,.82); color: #fff8f6; border-color: rgba(30,23,28,.25); }
+        :root[data-theme="light"] .photo-placeholder-title { color: var(--text); }
+        :root[data-theme="light"] .char-card:hover { background: var(--surface); }
+
+        @media (min-width: 900px) {
+            .app-header { padding-left: max(24px, calc((100vw - 1180px)/2)); padding-right: max(24px, calc((100vw - 1180px)/2)); }
+            .main-wrap { padding-top: 42px; }
+        }
+        @media (max-width: 760px) {
+            .main-wrap { padding: 27px 16px 44px; }
+            .catalog-intro { align-items: flex-start; flex-direction: column; gap: 18px; padding-bottom: 22px; }
+            .catalog-title { max-width: 14ch; font-size: clamp(34px, 9vw, 46px); }
+            .catalog-description { max-width: 48ch; font-size: 14px; }
+            .catalog-create { width: 100%; justify-content: center; }
+            .chars-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 13px; }
+            .char-photo-box, .char-photo-box img, .photo-placeholder { min-height: 170px; }
+            .char-photo-box { aspect-ratio: 1.25 / 1; }
+            .char-body { min-height: 245px; padding: 13px; gap: 10px; }
+            .char-name { font-size: 21px; }
+            .char-sub { font-size: 11px; }
+            .char-bio { font-size: 12px; min-height: 56px; }
+            .char-actions { grid-template-columns: minmax(0,1fr) repeat(2, 40px); }
+            .char-actions .btn-icon { min-width: 40px; }
+            .char-actions .btn-roleplay { grid-column: 1 / -1; grid-row: 2; }
+            .chat-list-item { align-items: flex-start; }
+            .chat-item-footer { align-items: flex-start; flex-direction: column; }
+            .chat-item-actions { width: 100%; }
+            .chat-item-actions .btn-primary { flex: 1; justify-content: center; }
+        }
+        @media (max-width: 520px) {
+            .app-header { padding-left: 12px; padding-right: 12px; }
+            .header-top { align-items: center; flex-wrap: nowrap; }
+            .brand { font-size: 22px; }
+            .brand-sub { font-size: 8px; letter-spacing: .1em; }
+            .header-actions { max-width: 62%; justify-content: flex-end; gap: 5px; }
+            .header-actions .btn-pill { min-width: 42px; min-height: 42px; padding: 8px; justify-content: center; }
+            .header-settings span { display: none; }
+            .save-badge { display: none; }
+            .api-status-pill { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; }
+            .nav-tabs { gap: 2px; margin-top: 10px; }
+            .tab-btn { min-height: 44px; padding: 8px 5px; gap: 4px; font-size: 11px; }
+            .tab-count { padding: 1px 5px; }
+            .main-wrap { padding: 24px 13px 34px; }
+            .chars-grid { grid-template-columns: minmax(0,1fr); gap: 14px; }
+            .char-photo-box, .char-photo-box img, .photo-placeholder { min-height: 220px; }
+            .char-photo-box { aspect-ratio: 1.65 / 1; }
+            .char-body { min-height: 0; padding: 15px; }
+            .char-name { font-size: 25px; }
+            .char-sub { font-size: 12px; }
+            .char-bio { min-height: 0; font-size: 13px; }
+            .char-actions { grid-template-columns: minmax(0,1fr) repeat(4, 42px); }
+            .char-actions .btn-roleplay { grid-column: auto; grid-row: auto; }
+            .btn-roleplay { padding: 9px 8px; font-size: 11px; }
+            .fs-topbar { padding-left: 8px; padding-right: 8px; }
+            .fs-left { gap: 6px; }
+            .fs-back-btn { min-width: 42px; min-height: 42px; overflow: hidden; font-size: 0; padding: 8px; }
+            .fs-back-btn::before { content: "‹"; font-size: 24px; line-height: 1; }
+            .fs-avatar { width: 34px; height: 34px; }
+            .fs-char-info { flex: 1 1 90px; min-width: 0; }
+            .fs-char-name { font-size: 18px; }
+            .fs-right { gap: 3px; }
+            .fs-pill-btn { min-width: 38px; min-height: 40px; padding: 6px 7px; font-size: 11px; }
+            .fs-pill-btn span { font-size: 10px; }
+            .fs-action-label, .fs-affinity span:first-child { display: none; }
+            .fs-messages { padding: 16px 10px 20px; }
+            .msg-bubble { max-width: 96%; padding: 12px 13px; font-size: 14px; }
+            .msg-controls, .memory-chip-inline, .inline-edit-box { max-width: 96%; }
+            .fs-bottom { padding-left: 9px; padding-right: 9px; }
+            .chat-textarea { font-size: 16px; }
+            .send-btn { min-width: 78px; padding: 0 10px; font-size: 12px; }
+            .search-panel { padding: 14px; }
+            .input-field, .select-field, .textarea-field, .search-big-input { font-size: 16px; }
+            .search-big-wrap { flex-wrap: wrap; }
+            .search-big-wrap .btn-pill { min-width: 76px; }
+            .chat-item-avatar { width: 54px; height: 54px; }
+        }
+        @media (max-width: 370px) {
+            .api-status-pill { display: none; }
+            .tab-btn { font-size: 10px; }
+            .char-actions { grid-template-columns: minmax(0,1fr) repeat(3, 40px); }
+            .char-actions .btn-icon:last-child { grid-column: 4; }
+            .char-actions .btn-roleplay { grid-column: 1 / -1; grid-row: 2; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+            .char-card:hover { transform: none !important; }
+        }
+    </style>
+
 </head>
 <body>
 
@@ -1482,22 +2157,22 @@
         <div class="header-top">
             <div class="brand-wrap">
                 <div class="brand">NOIR <span class="brand-slash">//</span> <span class="brand-rp">RP</span></div>
-                <div class="brand-sub">Dark Text Roleplay Engine</div>
+                <div class="brand-sub">Интерактивные истории</div>
             </div>
             <div class="header-actions">
-                <span id="apiStatusPill" class="api-status-pill" data-action="open-welcome-gate" title="Настроить API-ключ">API: Нет ключа ⚠</span>
+                <span id="apiStatusPill" class="api-status-pill" data-action="open-welcome-gate" title="Настроить API-ключ">API · не подключён</span>
                 <span id="saveBadge" class="save-badge">Сохранено ✓</span>
-                <button class="btn-pill" data-action="open-global-settings">⚙ Настройки</button>
+                <button class="btn-pill header-settings" data-action="open-global-settings" aria-label="Открыть настройки"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.8 1.8 0 0 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 0 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3h-.2a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 0 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 0 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 0 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"/></svg><span>Настройки</span></button>
             </div>
         </div>
 
         <!-- 4 ОТДЕЛЬНЫЕ ВКЛАДКИ -->
-        <nav class="nav-tabs">
+        <nav class="nav-tabs" aria-label="Основная навигация">
             <button class="tab-btn active" data-action="switch-tab" data-tab="chars">
                 Персонажи <span id="tabCharsCount" class="tab-count">6</span>
             </button>
             <button class="tab-btn" data-action="switch-tab" data-tab="search">
-                🔍 Поиск
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg> Поиск
             </button>
             <button class="tab-btn" data-action="switch-tab" data-tab="chats">
                 Мои чаты <span id="tabMyChatsCount" class="tab-count">0</span>
@@ -1513,9 +2188,15 @@
 
         <!-- ВКЛАДКА 1: ПЕРСОНАЖИ (Предзаполненный статический каталог + динамическое обогащение из памяти) -->
         <section id="view-chars">
-            <div class="section-topbar">
-                <div class="section-heading">Каталог персонажей</div>
-                <button class="btn-pill btn-primary" data-action="open-create-modal">+ Создать персонажа</button>
+            <div class="catalog-intro">
+                <div class="catalog-copy">
+                    <h1 class="catalog-title">Кто появится в твоей истории?</h1>
+                    <p class="catalog-description">У каждого персонажа свой характер, прошлое и память. Выбери того, с кем хочется начать диалог.</p>
+                </div>
+                <button class="btn-pill btn-primary catalog-create" data-action="open-create-modal">
+                    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                    Создать персонажа
+                </button>
             </div>
             <div id="charsGrid" class="chars-grid">
 
@@ -1783,20 +2464,21 @@
                 </div>
             </div>
             <div class="fs-right">
-                <button class="fs-pill-btn violet" data-action="open-memory-modal" title="Память сюжета">
-                    🧠 <span id="fsMemoryBadge">0</span>
+                <button class="fs-pill-btn fs-memory-btn" data-action="open-memory-modal" title="Память сюжета" aria-label="Открыть память сюжета">
+                    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h7"/></svg>
+                    <span class="fs-action-label">Память</span><span id="fsMemoryBadge">0</span>
                 </button>
-                <span id="fsTriggerBadgeBtn" class="fs-pill-btn amber hidden" title="Активный эмоциональный триггер">
-                    ⚡ <span id="fsTriggerLabel">Обида</span>
+                <span id="fsTriggerBadgeBtn" class="fs-pill-btn amber hidden" title="Активный сюжетный триггер">
+                    <span id="fsTriggerLabel">Обида</span>
                 </span>
-                <span class="fs-pill-btn crimson" title="Уровень любви (меняется в переписке)">
-                    ♥ <span id="fsLoveBadge">0%</span>
+                <span class="fs-pill-btn crimson fs-affinity" title="Уровень симпатии">
+                    <span>Симпатия</span><span id="fsLoveBadge">0%</span>
                 </span>
-                <button class="fs-pill-btn" data-action="reset-chat-starter" title="Обновить стартовый пост / Сброс чата">
-                    🔄
+                <button class="fs-pill-btn" data-action="reset-chat-starter" title="Обновить вступление или сбросить чат" aria-label="Обновить вступление или сбросить чат">
+                    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 17 6.5L20 12M4 12l3 5.5A7 7 0 0 0 18.5 15"/></svg>
                 </button>
-                <button class="fs-pill-btn" data-action="open-chat-settings" title="Настройки сцены, стиля и API">
-                    ⚙
+                <button class="fs-pill-btn" data-action="open-chat-settings" title="Настройки сцены, стиля и API" aria-label="Настройки сцены, стиля и API">
+                    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M19 13.5v-3l-2-.7a7 7 0 0 0-.7-1.6l.9-1.9-2.1-2.1-1.9.9a7 7 0 0 0-1.6-.7L11 2.5H8l-.7 1.9a7 7 0 0 0-1.6.7l-1.9-.9-2.1 2.1.9 1.9a7 7 0 0 0-.7 1.6L0 10.5v3l1.9.7a7 7 0 0 0 .7 1.6l-.9 1.9 2.1 2.1 1.9-.9a7 7 0 0 0 1.6.7l.7 1.9h3l.7-1.9a7 7 0 0 0 1.6-.7l1.9.9 2.1-2.1-.9-1.9a7 7 0 0 0 .7-1.6Z" transform="translate(2 0) scale(.83)"/></svg>
                 </button>
             </div>
         </div>
@@ -1831,7 +2513,7 @@
     <div id="memoryModal" class="modal-backdrop hidden" data-action="backdrop-close">
         <div class="modal-card">
             <div class="modal-header">
-                <div id="memoryModalTitle" class="modal-title">🧠 Память сюжета</div>
+                <div id="memoryModalTitle" class="modal-title">Память сюжета</div>
                 <button class="modal-close" data-action="close-modals">✕</button>
             </div>
             <div id="memoryModalBody" class="modal-body"></div>
@@ -1983,25 +2665,16 @@
     <div id="chatSettingsModal" class="modal-backdrop hidden" data-action="backdrop-close">
         <div class="modal-card">
             <div class="modal-header">
-                <div class="modal-title">⚙ Настройки сцены, стиля и API</div>
+                <div class="modal-title">Настройки сцены, стиля и API</div>
                 <button class="modal-close" data-action="close-modals">✕</button>
             </div>
             <div class="modal-body">
                 <div class="field-group">
                     <label class="field-label">Тема оформления:</label>
                     <div style="display:flex;gap:8px;">
-                        <button class="btn-pill" style="flex:1;justify-content:center;" data-action="set-theme" data-theme="light">☀ Светлая (пастель)</button>
-                        <button class="btn-pill" style="flex:1;justify-content:center;" data-action="set-theme" data-theme="dark">🌙 Тёмная</button>
+                        <button class="btn-pill" style="flex:1;justify-content:center;" data-action="set-theme" data-theme="light">Светлая</button>
+                        <button class="btn-pill" style="flex:1;justify-content:center;" data-action="set-theme" data-theme="dark">Тёмная</button>
                     </div>
-                </div>
-
-                <div class="field-group">
-                    <label class="field-label">Контент 18+ (NSFW):</label>
-                    <div style="display:flex;gap:8px;">
-                        <button class="btn-pill" style="flex:1;justify-content:center;" data-action="set-nsfw" data-nsfw="on">Включить NSFW</button>
-                        <button class="btn-pill" style="flex:1;justify-content:center;" data-action="set-nsfw" data-nsfw="off">Выключить NSFW</button>
-                    </div>
-                    <div id="nsfwStatus" class="field-label" style="margin-top:6px;">Сейчас: выключен</div>
                 </div>
 
                 <div class="field-group">
@@ -2144,7 +2817,7 @@
             const EMOTION_DEFS = [
                 { key: 'love', label: 'Любовь / Привязанность', color: '#e11d48' },
                 { key: 'irritation', label: 'Раздражение / Злость', color: '#f59e0b' },
-                { key: 'lust', label: 'Похоть / Влечение', color: '#d946ef' },
+                { key: 'lust', label: 'Смущение / Неловкость', color: '#8c7a91' },
                 { key: 'fear', label: 'Страх / Тревога', color: '#06b6d4' },
                 { key: 'trust', label: 'Доверие', color: '#10b981' },
                 { key: 'interest', label: 'Интерес / Азарт', color: '#8b5cf6' }
@@ -2950,58 +3623,76 @@
             // =========================================================================
             // 6. РЕНДЕР КАРТОЧЕК И 4 ОТДЕЛЬНЫХ ВКЛАДОК (БЕЗ TEMPLATE LITERALS)
             // =========================================================================
+            function uiIcon(name, size) {
+                const paths = {
+                    message: '<path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14.5h5"/>',
+                    eye: '<path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/>',
+                    image: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9" r="1.5"/><path d="m4 17 5-5 3.5 3 2.5-2 5 5"/>',
+                    edit: '<path d="m4 16.5-.8 4.3 4.3-.8L19 8.5 15.5 5 4 16.5Z"/><path d="m13.8 6.7 3.5 3.5"/>',
+                    book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h7"/>',
+                    cloud: '<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 8.5 4.8 4.8 0 0 0 7 18Z"/><path d="m12 9 0 7m-3-3 3-3 3 3"/>',
+                    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+                    close: '<path d="m6 6 12 12M18 6 6 18"/>',
+                    arrow: '<path d="m15 18-6-6 6-6M9 12h12"/>',
+                    spark: '<path d="m12 3 1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8L12 3Z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/>',
+                    refresh: '<path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 17 6.5L20 12M4 12l3 5.5A7 7 0 0 0 18.5 15"/>',
+                    bookmark: '<path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4V4.5Z"/>',
+                    plus: '<path d="M12 5v14M5 12h14"/>'
+                };
+                const svgSize = Number(size) || 16;
+                return '<svg class="ui-icon" width="' + svgSize + '" height="' + svgSize + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (paths[name] || paths.spark) + '</svg>';
+            }
+
             function buildCharacterCardHtml(c) {
                 const isBuiltInChar = DEFAULT_CHARACTERS.some(function (d) { return d.id === c.id; });
                 const sess = state.chats[c.id];
                 const em = (sess && sess.emotions) ? sess.emotions : (c.emotions || zeroEmotions());
                 const memCount = (sess && sess.memories) ? sess.memories.length : 0;
                 const isInMyChats = state.myChatIds.indexOf(c.id) !== -1;
-
                 const shownAvatar = c.avatar || ((DEFAULT_CHARACTERS.find(function (d) { return d.id === c.id; }) || {}).avatar || '');
                 const photoHtml = shownAvatar
-                    ? '<img src="' + escapeHtml(shownAvatar) + '" alt="' + escapeHtml(c.name) + '">'
+                    ? '<img src="' + escapeHtml(shownAvatar) + '" alt="Портрет персонажа: ' + escapeHtml(c.name) + '" loading="lazy" decoding="async">'
                     : [
                         '<div class="photo-placeholder">',
-                        '<div class="photo-placeholder-icon">📷</div>',
-                        '<div style="font-size:13px;font-weight:700;color:#e5e7eb;">Нажми, чтобы загрузить фото</div>',
-                        '<div style="font-size:11px;max-width:220px;">' + escapeHtml(c.photoHint || 'Выбери изображение из галереи') + '</div>',
+                            '<div class="photo-placeholder-icon">' + uiIcon('image', 22) + '</div>',
+                            '<div class="photo-placeholder-title">Добавить портрет</div>',
+                            '<div class="photo-placeholder-note">Нажми, чтобы выбрать изображение</div>',
                         '</div>'
                     ].join('');
-
                 const topRightBadge = isInMyChats
-                    ? '<span class="badge badge-in-chat">● В моих чатах</span>'
-                    : '<span class="badge badge-crimson">' + escapeHtml(c.pairing) + '</span>';
-
+                    ? '<span class="badge badge-in-chat">В истории</span>'
+                    : (c.pairing ? '<span class="badge badge-crimson">' + escapeHtml(c.pairing) + '</span>' : '');
+                const setting = String(c.setting || '').trim();
+                const bio = String(c.bio || '').trim();
                 return [
                     '<article class="char-card" data-char-card="' + escapeHtml(c.id) + '">',
-                        '<div class="char-photo-box" data-action="upload-char-photo" data-id="' + escapeHtml(c.id) + '">',
-                            '<div class="char-badges">',
+                        '<button type="button" class="char-photo-box" data-action="upload-char-photo" data-id="' + escapeHtml(c.id) + '" aria-label="Добавить или изменить портрет персонажа ' + escapeHtml(c.name) + '">',
+                            '<span class="char-badges">',
                                 (c.trope ? '<span class="badge">' + escapeHtml(c.trope) + '</span>' : ''),
                                 topRightBadge,
-                            '</div>',
+                            '</span>',
                             photoHtml,
-                            '<span class="photo-upload-badge">' + (shownAvatar ? '✎ Фото' : '+ Фото') + '</span>',
-                        '</div>',
+                            '<span class="photo-upload-badge">' + uiIcon('image', 14) + '<span>' + (shownAvatar ? 'Изменить фото' : 'Добавить фото') + '</span></span>',
+                        '</button>',
                         '<div class="char-body">',
-                            '<div>',
+                            '<div class="char-heading-group">',
                                 '<div class="char-name">' + escapeHtml(c.name) + '</div>',
-                                '<div class="char-sub">' + escapeHtml(c.age) + ' • ' + escapeHtml(c.pairing) + '</div>',
+                                '<div class="char-sub">' + escapeHtml(c.age || '') + (c.age && c.pairing ? ' · ' : '') + escapeHtml(c.pairing || '') + '</div>',
                             '</div>',
-                            '<div class="char-setting-line">📍 ' + escapeHtml(c.setting) + '</div>',
-                            '<div class="char-bio">' + escapeHtml(c.bio) + '</div>',
-                            '<div class="char-stats-mini">',
-                                '<span class="stat-pill">♥ ' + (em.love || 0) + '%</span>',
-                                '<span class="stat-pill">💢 ' + (em.irritation || 0) + '%</span>',
-                                '<span class="stat-pill">🤝 ' + (em.trust || 0) + '%</span>',
-                                '<span class="stat-pill">🧠 ' + memCount + '</span>',
+                            (setting ? '<div class="char-setting-line"><span class="setting-mark" aria-hidden="true">' + uiIcon('spark', 13) + '</span><span>' + escapeHtml(setting) + '</span></div>' : ''),
+                            (bio ? '<p class="char-bio">' + escapeHtml(bio) + '</p>' : ''),
+                            '<div class="char-stats-mini" aria-label="Состояние истории">',
+                                '<span class="stat-pill"><span>Симпатия</span><strong>' + (em.love || 0) + '%</strong></span>',
+                                '<span class="stat-pill"><span>Доверие</span><strong>' + (em.trust || 0) + '%</strong></span>',
+                                '<span class="stat-pill"><span>Память</span><strong>' + memCount + '</strong></span>',
                             '</div>',
                             '<div class="char-actions">',
-                                '<button class="btn-roleplay" data-action="start-roleplay" data-id="' + escapeHtml(c.id) + '">💬 ' + (isInMyChats ? 'Продолжить' : 'Ролить') + '</button>',
-                                '<button class="btn-icon" data-action="open-char-profile" data-id="' + escapeHtml(c.id) + '" title="Профиль персонажа">👁</button>',
-                                (isBuiltInChar || c.remote) ? null : '<button class="btn-icon" data-action="open-photo-url-modal" data-id="' + escapeHtml(c.id) + '" title="Загрузить фото / URL">📷</button>',
-                                (isBuiltInChar || c.remote) ? null : '<button class="btn-icon" data-action="open-edit-char-modal" data-id="' + escapeHtml(c.id) + '" title="Редактировать анкету">✎</button>',
-                                (!isBuiltInChar && !c.remote) ? ('<button class="btn-icon" data-action="publish-char" data-id="' + escapeHtml(c.id) + '" title="' + (c.serverId ? 'Опубликовано: обновить на сайте' : 'Опубликовать для всех') + '">' + (c.serverId ? '☁' : '🌍') + '</button>') : null,
-                                '<button class="btn-icon" data-action="open-memory-card" data-id="' + escapeHtml(c.id) + '" title="Память сюжета">🧠</button>',
+                                '<button class="btn-roleplay" data-action="start-roleplay" data-id="' + escapeHtml(c.id) + '">' + uiIcon('message', 17) + '<span>' + (isInMyChats ? 'Продолжить историю' : 'Начать историю') + '</span></button>',
+                                '<button class="btn-icon" data-action="open-char-profile" data-id="' + escapeHtml(c.id) + '" title="Профиль персонажа" aria-label="Профиль персонажа">' + uiIcon('eye', 17) + '</button>',
+                                (isBuiltInChar || c.remote) ? null : '<button class="btn-icon" data-action="open-photo-url-modal" data-id="' + escapeHtml(c.id) + '" title="Загрузить фото по ссылке" aria-label="Загрузить фото по ссылке">' + uiIcon('image', 17) + '</button>',
+                                (isBuiltInChar || c.remote) ? null : '<button class="btn-icon" data-action="open-edit-char-modal" data-id="' + escapeHtml(c.id) + '" title="Редактировать анкету" aria-label="Редактировать анкету">' + uiIcon('edit', 17) + '</button>',
+                                (!isBuiltInChar && !c.remote) ? ('<button class="btn-icon" data-action="publish-char" data-id="' + escapeHtml(c.id) + '" title="' + (c.serverId ? 'Обновить публикацию' : 'Опубликовать персонажа') + '" aria-label="' + (c.serverId ? 'Обновить публикацию' : 'Опубликовать персонажа') + '">' + uiIcon(c.serverId ? 'cloud' : 'globe', 17) + '</button>') : null,
+                                '<button class="btn-icon" data-action="open-memory-card" data-id="' + escapeHtml(c.id) + '" title="Память сюжета" aria-label="Память сюжета">' + uiIcon('book', 17) + '</button>',
                             '</div>',
                         '</div>',
                     '</article>'
@@ -3027,16 +3718,18 @@
                             const provLabel = state.apiConfig.provider === 'ailoot' ? 'Ailoot'
                                 : (state.apiConfig.provider === 'gemini' ? 'Gemini'
                                 : (state.apiConfig.provider === 'openrouter' ? 'OpenRouter' : 'API'));
-                            apiPillEl.textContent = provLabel + ': Подключен ✓';
+                            apiPillEl.textContent = provLabel + ' · подключён';
                             apiPillEl.classList.add('connected');
                         } else {
-                            apiPillEl.textContent = 'API: Нет ключа ⚠';
+                            apiPillEl.textContent = 'API · не подключён';
                             apiPillEl.classList.remove('connected');
                         }
                     }
 
                     document.querySelectorAll('.tab-btn').forEach(function (btn) {
-                        btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
+                        const selected = btn.dataset.tab === state.activeTab;
+                        btn.classList.toggle('active', selected);
+                        btn.setAttribute('aria-current', selected ? 'page' : 'false');
                     });
 
                     ['chars', 'search', 'chats', 'persona'].forEach(function (tab) {
@@ -3106,8 +3799,8 @@
                 if (filtered.length === 0) {
                     searchGrid.innerHTML = [
                         '<div class="empty-state" style="grid-column:1/-1;">',
-                            '<div style="font-size:15px;font-weight:800;color:#fff;">Ничего не найдено</div>',
-                            '<div style="font-size:13px;">Попробуй сбросить фильтры или ввести другое слово.</div>',
+                            '<div class="empty-state-title">Ничего не найдено</div>',
+                            '<div class="empty-state-copy">Попробуй сбросить фильтры или ввести другое слово.</div>',
                             '<button class="btn-pill btn-primary" data-action="reset-search-filters">Сбросить фильтры</button>',
                         '</div>'
                     ].join('');
@@ -3167,14 +3860,14 @@
                                 '<div class="chat-item-preview" data-action="start-roleplay" data-id="' + escapeHtml(c.id) + '" style="cursor:pointer;">' + escapeHtml(previewText) + '</div>',
                                 '<div class="chat-item-footer">',
                                     '<div class="chat-item-badges">',
-                                        '<span class="stat-pill">♥ ' + (sess.emotions.love || 0) + '%</span>',
-                                        '<span class="stat-pill">💢 ' + (sess.emotions.irritation || 0) + '%</span>',
-                                        '<span class="stat-pill">🧠 ' + sess.memories.length + '</span>',
+                                        '<span class="stat-pill"><span>Симпатия</span><strong>' + (sess.emotions.love || 0) + '%</strong></span>',
+                                        '<span class="stat-pill"><span>Напряжение</span><strong>' + (sess.emotions.irritation || 0) + '%</strong></span>',
+                                        '<span class="stat-pill"><span>Память</span><strong>' + sess.memories.length + '</strong></span>',
                                         triggerChip,
                                     '</div>',
                                     '<div class="chat-item-actions">',
-                                        '<button class="btn-pill btn-primary" data-action="start-roleplay" data-id="' + escapeHtml(c.id) + '">Открыть</button>',
-                                        '<button class="btn-pill" data-action="remove-from-my-chats" data-id="' + escapeHtml(c.id) + '" title="Убрать из списка">✕</button>',
+                                        '<button class="btn-pill btn-primary" data-action="start-roleplay" data-id="' + escapeHtml(c.id) + '">Продолжить</button>',
+                                        '<button class="btn-pill chat-remove-btn" data-action="remove-from-my-chats" data-id="' + escapeHtml(c.id) + '" title="Убрать из списка" aria-label="Убрать чат из списка">' + uiIcon('close', 16) + '</button>',
                                     '</div>',
                                 '</div>',
                             '</div>',
@@ -3925,16 +4618,14 @@
                     '--- ДОЛГОВРЕМЕННАЯ ПАМЯТЬ ПЕРСОНАЖА (ОБЯЗАТЕЛЬНО ПОМНИ И УЧИТЫВАЙ ЭТИ ФАКТЫ!) ---',
                     memoryDump,
                     '--- АКТИВНЫЕ ЭМОЦИОНАЛЬНЫЕ ТРИГГЕРЫ И ШЛЕЙФ ОБИДЫ (КРИТИЧЕСКИ ВАЖНО!) ---',
-                    'Текущие чувства (0-100%): Любовь=' + session.emotions.love + '%, Раздражение=' + session.emotions.irritation + '%, Похоть=' + session.emotions.lust + '%, Страх=' + session.emotions.fear + '%, Доверие=' + session.emotions.trust + '%, Интерес=' + session.emotions.interest + '%.',
+                    'Текущие чувства (0-100%): Симпатия=' + session.emotions.love + '%, Напряжение=' + session.emotions.irritation + '%, Страх=' + session.emotions.fear + '%, Доверие=' + session.emotions.trust + '%, Интерес=' + session.emotions.interest + '%.',
                     'Уровень накопленной обиды (grudge): ' + evalState.grudge + '%' + (evalState.lastGrudgeReason ? (' (Причина: ' + evalState.lastGrudgeReason + ')') : '') + '.',
                     'ПРИВЯЗАННОСТЬ СЕЙЧАС: любовь ' + Number((session.emotions || {}).love || 0) + '%, интерес ' + Number((session.emotions || {}).interest || 0) + '%, доверие ' + Number((session.emotions || {}).trust || 0) + '%. РЕВНОСТЬ ДОПУСТИМА ТОЛЬКО ПРИ ПРИВЯЗАННОСТИ: если любовь ниже 30% и интерес ниже 40%, персонаж не ревнует, а равнодушен или раздражён. Ревность зависит от силы привязанности: чем выше любовь, тем сильнее и заметнее ревность.',
                     activeTriggersDump,
                     'ЗАКОН ЭМОЦИОНАЛЬНОЙ ИНЕРЦИИ И ЖИВЫХ ЧУВСТВ: Персонаж — живой человек, а не бот с памятью рыбки! Если ранее игрок нагрубил, унизил, ударил или предал (Раздражение >= 40% или Обида >= 25%), а в последнем сообщении резко полез с объятиями, поцелуями, нежностью или сухим «прости» — ТЫ НЕ ИМЕЕШЬ ПРАВА МГНОВЕННО ТАЯТЬ И ВСЁ ПРОЩАТЬ! Отреагируй по-настоящему с обидой, настороженностью и внутренним сопротивлением (' + evalState.rules.grudgeReaction + '). Доверие и тепло возвращаются только постепенно через поступки.',
                     '-------------------------------------------------------------------------',
                     'Правила лексики и тона: ' + (toneRules[state.tone] || toneRules.realistic),
-                    state.nsfw
-                        ? 'NSFW-РЕЖИМ ВКЛЮЧЁН: допустимы откровенные взрослые темы и интимные сцены между взрослыми по взаимному согласию, без порнографических подробностей. ЖЁСТКИЙ ЗАПРЕТ: никакого сексуального контента с участием несовершеннолетних и с персонажами, которых можно принять за несовершеннолетних.'
-                        : 'NSFW ВЫКЛЮЧЕН: никакого откровенного сексуального контента. Допустим только сдержанный романтический намёк.',
+                    'ГРАНИЦЫ СОДЕРЖАНИЯ: допустимы дружба, соперничество, конфликты, симпатия и ненавязчивая романтика. Не создавай сексуальные сцены или откровенный контент. Насилие остаётся художественным и недетализированным; не давай инструкций по причинению реального вреда.',
                     'Стиль подачи ответа: ' + (responseStyleRules[state.responseStyle] || responseStyleRules.cinematic),
                     'Лицо повествования: ' + (povStyleRules[state.povStyle] || povStyleRules.third),
                     'ЖИВОЙ ХАРАКТЕР: Ты живой человек со своими интересами. Тебе не обязательно думать о собеседнике и быть с ним приятным: ты можешь быть занятым, равнодушным, эгоистичным, думать о своих делах и своей жизни. Ты можешь предать, если твоя выгода, страх или ревность перевешивают верность: соврать, слить секрет, перейти на сторону другого. Предательство должно иметь понятный мотив и проявляться постепенно, а не внезапно без причины. Ревность бывает скрытой (холодность, язвительность, слежка, намёки) или открытой (сцены, обвинения, требования): выбирай стиль по своему характеру, но ревнуешь только к тем, к кому есть привязанность. Насилие только художественное, без натурализма; никаких инструкций и призывов к реальному вреду себе или другим.',
@@ -4198,13 +4889,6 @@
                     return;
                 }
 
-                if (action === 'set-nsfw') {
-                    state.nsfw = target.dataset.nsfw === 'on';
-                    try { localStorage.setItem(NSFW_KEY, state.nsfw ? '1' : '0'); } catch (e) {}
-                    refreshSettingsUi();
-                    showToast(state.nsfw ? 'NSFW включён (только 18+)' : 'NSFW выключен');
-                    return;
-                }
 
                 if ((action === 'upload-char-photo' || action === 'open-photo-url-modal') && isBuiltInCharId(target.dataset.id)) {
                     showToast('Фото готовых персонажей меняет только создатель');
@@ -5033,7 +5717,7 @@
                 try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
                 const tg = window.Telegram && window.Telegram.WebApp;
                 if (tg) {
-                    const bg = t === 'dark' ? '#060608' : '#fbf7fb';
+                    const bg = t === 'dark' ? '#100D12' : '#F6F1EE';
                     try {
                         if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor(bg);
                         if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor(bg);
@@ -5043,14 +5727,8 @@
 
             function refreshSettingsUi() {
                 const theme = document.documentElement.getAttribute('data-theme') || 'light';
-                const st = document.getElementById('nsfwStatus');
-                if (st) st.textContent = state.nsfw ? 'Сейчас: включён (только 18+)' : 'Сейчас: выключен';
                 document.querySelectorAll('[data-action="set-theme"]').forEach(function (b) {
-                    b.style.outline = b.dataset.theme === theme ? '2px solid #e89bb4' : 'none';
-                });
-                document.querySelectorAll('[data-action="set-nsfw"]').forEach(function (b) {
-                    const on = b.dataset.nsfw === 'on';
-                    b.style.outline = on === !!state.nsfw ? '2px solid #e89bb4' : 'none';
+                    b.style.outline = b.dataset.theme === theme ? '2px solid var(--crimson)' : 'none';
                 });
             }
 
@@ -5064,8 +5742,8 @@
                 const rows = [
                     { label: 'Обида', val: Math.max(grudge, irritation), color: '#f59e0b' },
                     { label: 'Любовь', val: Number(em.love || 0), color: '#e11d48' },
-                    { label: 'Похоть', val: Number(em.lust || 0), color: '#d946ef' },
-                    { label: 'Интерес', val: Number(em.interest || 0), color: '#8b5cf6' },
+                    { label: 'Доверие', val: Number(em.trust || 0), color: '#6fa58e' },
+                    { label: 'Интерес', val: Number(em.interest || 0), color: '#8c7a91' },
                     { label: 'Тревога', val: Number(em.fear || 0), color: '#06b6d4' }
                 ];
                 const bars = rows.map(function (r) {
@@ -5266,11 +5944,10 @@
 
             function initUiSettings() {
                 bindStyleSelectors();
-                let savedTheme = 'light';
-                try { savedTheme = localStorage.getItem(THEME_KEY) || 'light'; } catch (e) {}
-                let savedNsfw = false;
-                try { savedNsfw = localStorage.getItem(NSFW_KEY) === '1'; } catch (e) {}
-                state.nsfw = savedNsfw;
+                let savedTheme = 'dark';
+                try { savedTheme = localStorage.getItem(THEME_KEY) || 'dark'; } catch (e) {}
+                state.nsfw = false;
+                try { localStorage.removeItem(NSFW_KEY); } catch (e) {}
                 applyTheme(savedTheme);
                 refreshSettingsUi();
             }
@@ -5284,8 +5961,8 @@
                 try {
                     tg.ready();
                     tg.expand();
-                    if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor('#060608');
-                    if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#060608');
+                    if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor('#100D12');
+                    if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#100D12');
                 } catch (e) {}
             })();
 
@@ -5299,6 +5976,8 @@
 
             initUiSettings();
             hydrateFromStorage().then(function () {
+                state.nsfw = false;
+                try { localStorage.removeItem(NSFW_KEY); } catch (e) {}
                 fillBuiltInAvatars();
                 loadRemoteCharacters();
                 renderAll();
@@ -5310,4 +5989,4 @@
         })();
     </script>
 </body>
-</html>
+</html>
