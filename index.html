@@ -1420,8 +1420,8 @@
                 <div class="guide-steps">
                     <div class="guide-provider-card">
                         <div class="guide-provider-info">
-                            <div class="guide-provider-title">1. Ailoot (не работает в браузере, не выбирайте)</div>
-                            <div class="guide-provider-desc">Зайди в кабинет → скопируй ключ вида <code>sk-...</code> (модель <code>nemotron-lightning</code>).</div>
+                            <div class="guide-provider-title">Ailoot (не работает в браузере, не выбирайте)</div>
+                            <div class="guide-provider-desc">Зайди в кабинет → сервис не разрешает запросы из браузера, поэтому в этом приложении не работает.</div>
                         </div>
                         <a href="https://ailoot.ai" target="_blank" rel="noopener noreferrer" class="guide-link-btn">Открыть ↗</a>
                     </div>
@@ -1448,7 +1448,7 @@
                     <label class="field-label">Провайдер (определяется автоматически по ключу):</label>
                     <select id="welcomeProviderSelect" class="select-field">
                         <option value="auto">Автоопределение по ключу (Рекомендуется)</option>
-                        <option value="ailoot">Ailoot (ailoot.ai • nemotron-lightning)</option>
+                        <option value="ailoot">Ailoot (не работает в браузере)</option>
                         <option value="gemini">Google Gemini (aistudio.google.com)</option>
                         <option value="openrouter">OpenRouter (openrouter.ai)</option>
                         <option value="custom">Свой OpenAI-совместимый URL</option>
@@ -1460,11 +1460,11 @@
                 </div>
                 <div id="welcomeCustomUrlGroup" class="field-group hidden">
                     <label class="field-label">URL сервера (v1/chat/completions):</label>
-                    <input type="text" id="welcomeCustomUrlInput" class="input-field" placeholder="https://ailoot.ai/v1/chat/completions">
+                    <input type="text" id="welcomeCustomUrlInput" class="input-field" placeholder="https://api.example.com/v1/chat/completions">
                 </div>
                 <div class="field-group">
                     <label class="field-label">Модель:</label>
-                    <input type="text" id="welcomeModelInput" class="input-field" value="nemotron-lightning" placeholder="nemotron-lightning или gemini-2.5-flash">
+                    <input type="text" id="welcomeModelInput" class="input-field" value="openrouter/free" placeholder="openrouter/free или gemini-2.5-flash">
                 </div>
                 <button id="welcomeEnterBtn" class="btn-pill btn-primary" style="justify-content:center;padding:13px;font-size:14px;" data-action="welcome-connect-key">
                     Проверить ключ и войти в NOIR // RP
@@ -2040,16 +2040,16 @@
 
                 <div class="info-box">
                     <strong>Где взять API-ключ за 30 секунд:</strong><br>
-                    • <strong>Ailoot:</strong> <a href="https://ailoot.ai" target="_blank" rel="noopener noreferrer" style="color:#67e8f9;text-decoration:underline;">ailoot.ai</a> (ключ <code>sk-...</code>, модель <code>nemotron-lightning</code>)<br>
+                    • <strong>Ailoot:</strong> <a href="https://ailoot.ai" target="_blank" rel="noopener noreferrer" style="color:#67e8f9;text-decoration:underline;">ailoot.ai</a> (не работает в браузере, не используй)<br>
                     • <strong>Google Gemini (бесплатно):</strong> <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" style="color:#67e8f9;text-decoration:underline;">aistudio.google.com</a> (ключ <code>AIza...</code>)<br>
-                    • <strong>OpenRouter (бесплатно):</strong> <a href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer" style="color:#67e8f9;text-decoration:underline;">openrouter.ai</a> (ключ <code>sk-or-...</code>)
+                    • <strong>OpenRouter (есть бесплатные модели):</strong> <a href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer" style="color:#67e8f9;text-decoration:underline;">openrouter.ai</a> (ключ <code>sk-or-...</code>)
                 </div>
 
                 <div class="field-group">
                     <label class="field-label">Провайдер нейросети:</label>
                     <select id="apiProviderSelect" class="select-field">
                         <option value="auto">Автоопределение по ключу (Ailoot / Gemini / OpenRouter)</option>
-                        <option value="ailoot">Ailoot (ailoot.ai • nemotron-lightning)</option>
+                        <option value="ailoot">Ailoot (не работает в браузере)</option>
                         <option value="gemini">Google Gemini API (aistudio.google.com)</option>
                         <option value="openrouter">OpenRouter API (openrouter.ai)</option>
                         <option value="custom">Свой OpenAI-совместимый URL</option>
@@ -2058,7 +2058,7 @@
 
                 <div id="settingsCustomUrlGroup" class="field-group hidden">
                     <label class="field-label">Свой URL (OpenAI Chat Completions):</label>
-                    <input type="text" id="apiCustomUrlInput" class="input-field" placeholder="https://ailoot.ai/v1/chat/completions">
+                    <input type="text" id="apiCustomUrlInput" class="input-field" placeholder="https://api.example.com/v1/chat/completions">
                 </div>
 
                 <div class="field-group">
@@ -2068,7 +2068,7 @@
 
                 <div class="field-group">
                     <label class="field-label">Модель (для внешнего API):</label>
-                    <input type="text" id="apiModelInput" class="input-field" placeholder="nemotron-lightning или gemini-2.5-flash">
+                    <input type="text" id="apiModelInput" class="input-field" placeholder="openrouter/free или gemini-2.5-flash">
                 </div>
 
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -2290,22 +2290,23 @@
             const DEFAULT_API_CONFIG = {
                 provider: 'auto',
                 apiKey: '',
-                model: 'nemotron-lightning',
-                customUrl: 'https://ailoot.ai/v1/chat/completions'
+                model: 'openrouter/free',
+                customUrl: ''
             };
 
             function detectProviderFromKey(key) {
-                const k = String(key || '').trim();
+                // убираем пробелы, кавычки и случайно скопированное слово Bearer
+                const k = String(key || '').trim().replace(/^bearer\s+/i, '').replace(/^["'`]+|["'`]+$/g, '');
                 if (!k) return null;
-                if (k.indexOf('AIza') === 0) {
+                if (k.indexOf('AIza') === 0 || k.indexOf('AQ.') === 0) {
                     return { provider: 'gemini', model: 'gemini-2.5-flash' };
                 }
-                if (k.indexOf('sk-or-') === 0) {
-                    return { provider: 'openrouter', model: 'deepseek/deepseek-chat-v3-0324:free' };
+                // OpenRouter: sk-or-v1-... — проверяем ДО общего sk-, чтобы ключ не ушёл не в тот сервис
+                if (/^sk-or-/i.test(k)) {
+                    return { provider: 'openrouter', model: 'openrouter/free' };
                 }
-                if (k.indexOf('sk-') === 0) {
-                    return { provider: 'ailoot', model: 'nemotron-lightning' };
-                }
+                // Прочие sk-... (Ailoot, OpenAI и т.д.) автоматически не определяем: Ailoot не работает из браузера.
+                // Для таких ключей пользователь выбирает провайдера вручную («Свой URL»).
                 return null;
             }
 
@@ -2774,13 +2775,13 @@
                 }
             }
 
-            function showToast(msg) {
+            function showToast(msg, ms) {
                 const el = document.getElementById('toast');
                 if (!el) return;
                 el.textContent = msg;
                 el.classList.add('show');
                 clearTimeout(el._t);
-                el._t = setTimeout(function () { el.classList.remove('show'); }, 2800);
+                el._t = setTimeout(function () { el.classList.remove('show'); }, ms || 2800);
             }
 
             function compressImageFile(file, maxSide, quality) {
@@ -3491,8 +3492,8 @@
                 const prov = state.apiConfig.provider || 'auto';
                 document.getElementById('apiProviderSelect').value = prov;
                 document.getElementById('apiKeyInput').value = state.apiConfig.apiKey || '';
-                document.getElementById('apiModelInput').value = state.apiConfig.model || 'nemotron-lightning';
-                document.getElementById('apiCustomUrlInput').value = state.apiConfig.customUrl || 'https://ailoot.ai/v1/chat/completions';
+                document.getElementById('apiModelInput').value = state.apiConfig.model || 'openrouter/free';
+                document.getElementById('apiCustomUrlInput').value = state.apiConfig.customUrl || '';
                 document.getElementById('settingsCustomUrlGroup').classList.toggle('hidden', prov !== 'custom');
 
                 document.getElementById('chatSettingsModal').classList.remove('hidden');
@@ -3504,8 +3505,8 @@
                 const prov = state.apiConfig.provider || 'auto';
                 document.getElementById('welcomeProviderSelect').value = prov;
                 document.getElementById('welcomeApiKeyInput').value = state.apiConfig.apiKey || '';
-                document.getElementById('welcomeModelInput').value = state.apiConfig.model || 'nemotron-lightning';
-                document.getElementById('welcomeCustomUrlInput').value = state.apiConfig.customUrl || 'https://ailoot.ai/v1/chat/completions';
+                document.getElementById('welcomeModelInput').value = state.apiConfig.model || 'openrouter/free';
+                document.getElementById('welcomeCustomUrlInput').value = state.apiConfig.customUrl || '';
                 document.getElementById('welcomeCustomUrlGroup').classList.toggle('hidden', prov !== 'custom');
                 gate.classList.remove('hidden');
             }
@@ -3619,12 +3620,120 @@
                 });
             }
 
+            // Актуальные модели OpenRouter (проверено по https://openrouter.ai/api/v1/models).
+            // Старые :free-модели (deepseek-chat-v3-0324:free, llama-3.3-70b:free, mistral-small-3.1:free) удалены с OpenRouter.
+            const OPENROUTER_DEFAULT_MODEL = 'openrouter/free';
             const OPENROUTER_FALLBACK_MODELS = [
                 'google/gemma-4-26b-a4b-it:free',
-                'meta-llama/llama-3.3-70b-instruct:free',
+                'google/gemma-4-31b-it:free',
+                'nvidia/nemotron-3-ultra-550b-a55b:free'
+            ];
+            // Модели, которые могли сохраниться у пользователей в localStorage, но больше не работают
+            const LEGACY_MODELS = [
+                'nemotron-lightning',
                 'deepseek/deepseek-chat-v3-0324:free',
+                'meta-llama/llama-3.3-70b-instruct:free',
                 'mistralai/mistral-small-3.1-24b-instruct:free'
             ];
+
+            function providerLabel(p) {
+                return p === 'gemini' ? 'Gemini' : p === 'openrouter' ? 'OpenRouter' : p === 'ailoot' ? 'Ailoot' : 'сервер нейросети';
+            }
+
+            // Создаёт ошибку с кодом и деталями. message = код, чтобы старые проверки (NO_API_KEY и т.п.) продолжали работать.
+            function makeApiError(code, provider, status, detail) {
+                const e = new Error(code);
+                e.code = code;
+                e.provider = provider || '';
+                e.status = status || 0;
+                e.detail = detail || '';
+                return e;
+            }
+
+            // Достаёт короткий текст ошибки из тела ответа провайдера (если он есть)
+            async function readApiErrorDetail(resp) {
+                try {
+                    const raw = await resp.text();
+                    if (!raw) return '';
+                    try {
+                        const j = JSON.parse(raw);
+                        const m = (j && j.error && (j.error.message || (j.error.metadata && j.error.metadata.raw))) || j.message || '';
+                        return String(m || raw).replace(/\s+/g, ' ').slice(0, 160);
+                    } catch (e) {
+                        return raw.replace(/\s+/g, ' ').slice(0, 160);
+                    }
+                } catch (e) {
+                    return '';
+                }
+            }
+
+            // Превращает HTTP-статус в понятный код ошибки
+            function codeFromStatus(status, detail, provider) {
+                const d = String(detail || '').toLowerCase();
+                if (status === 401) return 'BAD_KEY';
+                if (provider === 'gemini' && status === 400 && (d.indexOf('api key') !== -1 || d.indexOf('api_key') !== -1)) return 'BAD_KEY';
+                if (status === 402) return 'NO_CREDITS';
+                if (status === 403) {
+                    if (d.indexOf('location') !== -1 || d.indexOf('region') !== -1 || d.indexOf('country') !== -1 || d.indexOf('territor') !== -1) return 'REGION_BLOCKED';
+                    if (d.indexOf('api key') !== -1 || d.indexOf('api_key') !== -1 || d.indexOf('permission') !== -1 || d.indexOf('denied') !== -1) return 'FORBIDDEN';
+                    return 'REGION_BLOCKED';
+                }
+                if (status === 404) return 'MODEL_NOT_FOUND';
+                if (status === 429) return 'RATE_LIMIT';
+                if (status >= 500) return 'SERVER_DOWN';
+                return 'HTTP_ERROR';
+            }
+
+            // Единая функция: любая ошибка нейросети -> понятный текст для пользователя
+            function describeApiError(err) {
+                if (!err) return 'неизвестная ошибка';
+                const code = err.code || err.message || '';
+                const prov = providerLabel(err.provider);
+                const tail = err.detail ? ' (' + err.detail + ')' : '';
+                switch (code) {
+                    case 'NO_INTERNET':
+                        return 'нет интернета на устройстве. Проверь подключение к сети и попробуй ещё раз';
+                    case 'CORS_BLOCKED':
+                        return prov + ' не принимает запросы напрямую из браузера (блокировка CORS). Выбери в ⚙ Настройках Gemini или OpenRouter';
+                    case 'NETWORK':
+                        return 'браузер не смог достучаться до ' + prov + '. Возможные причины: блокировщик рекламы или расширение, VPN или фильтр провайдера, либо сервис сейчас недоступен. Отключи расширения/VPN или попробуй другую сеть (Wi-Fi или мобильный интернет)';
+                    case 'BAD_KEY':
+                        return prov + ' не принял ключ (401). Проверь, что ключ скопирован целиком, без пробелов, и что выбран правильный провайдер. Ключи OpenRouter начинаются с sk-or-, ключи Gemini с AIza' + tail;
+                    case 'NO_CREDITS':
+                        return 'на счёте ' + prov + ' нет средств (402). Пополни баланс или выбери бесплатную модель' + tail;
+                    case 'REGION_BLOCKED':
+                        return prov + ' недоступен из твоего региона (403). Включи VPN или выбери другого провайдера в ⚙ Настройках' + tail;
+                    case 'FORBIDDEN':
+                        return prov + ' отказал в доступе (403): у ключа нет прав на эту модель или API не включён' + tail;
+                    case 'RATE_LIMIT':
+                        return 'лимит запросов ' + prov + ' исчерпан (429). Подожди 1–2 минуты и попробуй снова либо смени модель' + tail;
+                    case 'MODEL_NOT_FOUND':
+                        return 'модель не найдена или недоступна у ' + prov + ' (404). Смени модель в ⚙ Настройках (для OpenRouter подойдёт openrouter/free)' + tail;
+                    case 'SERVER_DOWN':
+                        return prov + ' временно не отвечает (ошибка сервера ' + (err.status || '5xx') + '). Попробуй позже' + tail;
+                    case 'NO_CUSTOM_URL':
+                        return 'для режима «Свой URL» укажи адрес API в ⚙ Настройках';
+                    case 'EMPTY_REPLY':
+                        return 'модель вернула ответ не в формате JSON. Попробуй ещё раз или смени модель';
+                    case 'HTTP_ERROR':
+                        return prov + ' вернул ошибку ' + (err.status || '') + tail;
+                    default:
+                        return String(err.message || err);
+                }
+            }
+
+            // fetch с разбором сетевых ошибок: отличаем «нет интернета» от блокировки/CORS
+            async function providerFetch(provider, url, init, signal) {
+                try {
+                    return await safeFetch(url, init, signal);
+                } catch (e) {
+                    if (e && e.name === 'AbortError') throw e;
+                    if (typeof navigator !== 'undefined' && navigator.onLine === false) throw makeApiError('NO_INTERNET', provider);
+                    // Ailoot не отвечает на CORS preflight (проверено), поэтому из браузера он не работает никогда
+                    if (provider === 'ailoot') throw makeApiError('CORS_BLOCKED', provider);
+                    throw makeApiError('NETWORK', provider);
+                }
+            }
 
             async function callLlmBackend(systemPrompt, conversationPrompt, signal) {
                 const provider = (state.apiConfig && state.apiConfig.provider) ? state.apiConfig.provider : 'auto';
@@ -3647,7 +3756,7 @@
                     const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(geminiModel) + ':generateContent' + (isAuthKey ? '' : '?key=' + encodeURIComponent(userKey));
                     const geminiHeaders = { 'Content-Type': 'application/json' };
                     if (isAuthKey) geminiHeaders['Authorization'] = 'Bearer ' + userKey;
-                    const resp = await safeFetch(url, {
+                    const resp = await providerFetch('gemini', url, {
                         method: 'POST',
                         headers: geminiHeaders,
                         body: JSON.stringify({
@@ -3657,10 +3766,12 @@
                                 responseMimeType: 'application/json',
                                 temperature: 0.9
                             }
-                        }),
-                        signal: signal
-                    });
-                    if (!resp.ok) throw new Error('Gemini HTTP ' + resp.status);
+                        })
+                    }, signal);
+                    if (!resp.ok) {
+                        const detail = await readApiErrorDetail(resp);
+                        throw makeApiError(codeFromStatus(resp.status, detail, 'gemini'), 'gemini', resp.status, detail);
+                    }
                     const data = await resp.json();
                     return (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text) || '';
                 }
@@ -3674,16 +3785,18 @@
 
                 if (resolvedProvider === 'openrouter') {
                     endpointUrl = 'https://openrouter.ai/api/v1/chat/completions';
-                    defaultModel = 'deepseek/deepseek-chat-v3-0324:free';
+                    defaultModel = OPENROUTER_DEFAULT_MODEL;
                     reqHeaders['HTTP-Referer'] = window.location.origin || 'https://noir-rp.local';
                     reqHeaders['X-Title'] = 'NOIR // RP';
-                } else if (resolvedProvider === 'custom' && customUrl) {
+                } else if (resolvedProvider === 'custom') {
+                    if (!customUrl) throw makeApiError('NO_CUSTOM_URL', 'custom');
                     endpointUrl = customUrl;
-                    defaultModel = 'nemotron-lightning';
+                    defaultModel = userModel || 'gpt-4o-mini';
                 }
 
                 let finalModel = userModel || defaultModel;
-                if (resolvedProvider === 'openrouter' && finalModel === 'nemotron-lightning') {
+                // Устаревшие/чужие модели из прежних настроек заменяем на рабочие
+                if (resolvedProvider === 'openrouter' && (LEGACY_MODELS.indexOf(finalModel) !== -1 || finalModel.indexOf('gemini-') === 0)) {
                     finalModel = defaultModel;
                 }
                 if (resolvedProvider === 'ailoot' && (finalModel.indexOf('gemini-') === 0 || finalModel.indexOf('/') !== -1)) {
@@ -3699,7 +3812,7 @@
 
                 let resp = null;
                 for (let i = 0; i < modelsToTry.length; i++) {
-                    resp = await safeFetch(endpointUrl, {
+                    resp = await providerFetch(resolvedProvider, endpointUrl, {
                         method: 'POST',
                         headers: reqHeaders,
                         body: JSON.stringify({
@@ -3710,15 +3823,15 @@
                             ],
                             temperature: 0.9,
                             stream: false
-                        }),
-                        signal: signal
-                    });
+                        })
+                    }, signal);
                     // 404 = модель недоступна, 429/503 = перегружена или лимит: пробуем следующую из списка
                     if (resp.status !== 404 && resp.status !== 429 && resp.status !== 503) break;
                 }
-                if (resp.status === 404) throw new Error('MODEL_NOT_FOUND');
-                if (resp.status === 429) throw new Error('RATE_LIMIT');
-                if (!resp.ok) throw new Error('API HTTP ' + resp.status);
+                if (!resp.ok) {
+                    const detail = await readApiErrorDetail(resp);
+                    throw makeApiError(codeFromStatus(resp.status, detail, resolvedProvider), resolvedProvider, resp.status, detail);
+                }
                 const data = await resp.json();
                 return (data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || '';
             }
@@ -4042,19 +4155,7 @@
                         showToast('Вставь API-ключ в ⚙ Настройках для работы вне предпросмотра');
                         openChatSettingsModal();
                     } else {
-                        const detail = err && err.message ? err.message : String(err);
-                        const hints = {
-                            MODEL_NOT_FOUND: 'все бесплатные модели недоступны, попробуй позже или смени модель в ⚙ Настройках',
-                            RATE_LIMIT: 'все бесплатные модели перегружены, подожди 1–2 минуты и попробуй снова',
-                            EMPTY_REPLY: 'модель вернула ответ не в формате JSON',
-                            'Failed to fetch': 'нет связи с нейросетью. Проверьте интернет и VPN, попробуйте другой Wi-Fi или мобильный интернет, или выберите другого провайдера в ⚙ Настройках',
-                            'The object can not be cloned': 'песочница не смогла передать запрос (исправлено, обнови страницу)'
-                        };
-                        if (detail === 'Failed to fetch' && state.apiConfig && state.apiConfig.provider === 'ailoot') {
-                            showToast('Ailoot не разрешает запросы из браузера. Выберите Gemini или OpenRouter в ⚙ Настройках');
-                        } else {
-                            showToast('Ошибка: ' + (hints[detail] || detail));
-                        }
+                        showToast('Ошибка: ' + describeApiError(err), 7000);
                         console.error('[NOIR] generation failed:', err);
                     }
                 } finally {
@@ -4251,7 +4352,7 @@
                     const keyVal = document.getElementById('welcomeApiKeyInput').value.trim();
                     let provVal = document.getElementById('welcomeProviderSelect').value;
                     let modelVal = document.getElementById('welcomeModelInput').value.trim();
-                    const customUrlVal = document.getElementById('welcomeCustomUrlInput').value.trim() || 'https://ailoot.ai/v1/chat/completions';
+                    const customUrlVal = document.getElementById('welcomeCustomUrlInput').value.trim();
 
                     if (!keyVal || keyVal.length < 8) {
                         showToast('Вставь корректный API-ключ (например, sk-... или AIza...)');
@@ -4271,7 +4372,7 @@
                     state.apiConfig = {
                         provider: provVal,
                         apiKey: keyVal,
-                        model: modelVal || 'nemotron-lightning',
+                        model: modelVal || (provVal === 'gemini' ? 'gemini-2.5-flash' : 'openrouter/free'),
                         customUrl: customUrlVal
                     };
                     state.onboardingDone = true;
@@ -4292,7 +4393,7 @@
                         await persistAll();
                         closeWelcomeGate();
                         renderAll();
-                        showToast('Ключ сохранён (' + err.message + ') — можно проверить в ⚙ Настройках');
+                        showToast('Ключ сохранён, но проверка не прошла: ' + describeApiError(err), 8000);
                     } finally {
                         if (btn) {
                             btn.disabled = false;
@@ -4339,8 +4440,8 @@
                     state.apiConfig = {
                         provider: rawProv,
                         apiKey: rawKey,
-                        model: rawModel || 'nemotron-lightning',
-                        customUrl: document.getElementById('apiCustomUrlInput').value.trim() || 'https://ailoot.ai/v1/chat/completions'
+                        model: rawModel || (rawProv === 'gemini' ? 'gemini-2.5-flash' : 'openrouter/free'),
+                        customUrl: document.getElementById('apiCustomUrlInput').value.trim()
                     };
                     if (rawKey) state.onboardingDone = true;
 
@@ -4365,8 +4466,8 @@
                     state.apiConfig = {
                         provider: rawProv,
                         apiKey: rawKey,
-                        model: rawModel || 'nemotron-lightning',
-                        customUrl: document.getElementById('apiCustomUrlInput').value.trim() || 'https://ailoot.ai/v1/chat/completions'
+                        model: rawModel || (rawProv === 'gemini' ? 'gemini-2.5-flash' : 'openrouter/free'),
+                        customUrl: document.getElementById('apiCustomUrlInput').value.trim()
                     };
                     await persistAll();
                     renderAll();
@@ -4385,7 +4486,7 @@
                     } catch (err) {
                         showToast(err.message === 'NO_API_KEY'
                             ? 'Вставь API-ключ в поле выше'
-                            : ('Ошибка подключения: ' + err.message));
+                            : ('Ошибка подключения: ' + describeApiError(err)), 8000);
                     }
                     return;
                 }
@@ -4777,7 +4878,7 @@
                     document.getElementById('welcomeCustomUrlGroup').classList.toggle('hidden', v !== 'custom');
                     if (v === 'ailoot') document.getElementById('welcomeModelInput').value = 'nemotron-lightning';
                     if (v === 'gemini') document.getElementById('welcomeModelInput').value = 'gemini-2.5-flash';
-                    if (v === 'openrouter') document.getElementById('welcomeModelInput').value = 'deepseek/deepseek-chat-v3-0324:free';
+                    if (v === 'openrouter') document.getElementById('welcomeModelInput').value = 'openrouter/free';
                 });
             }
 
@@ -4800,7 +4901,7 @@
                     document.getElementById('settingsCustomUrlGroup').classList.toggle('hidden', v !== 'custom');
                     if (v === 'ailoot') document.getElementById('apiModelInput').value = 'nemotron-lightning';
                     if (v === 'gemini') document.getElementById('apiModelInput').value = 'gemini-2.5-flash';
-                    if (v === 'openrouter') document.getElementById('apiModelInput').value = 'deepseek/deepseek-chat-v3-0324:free';
+                    if (v === 'openrouter') document.getElementById('apiModelInput').value = 'openrouter/free';
                 });
             }
 
@@ -5209,4 +5310,4 @@
         })();
     </script>
 </body>
-</html>
+</html>
