@@ -1420,7 +1420,7 @@
                 <div class="guide-steps">
                     <div class="guide-provider-card">
                         <div class="guide-provider-info">
-                            <div class="guide-provider-title">1. Ailoot (Быстрый доступ)</div>
+                            <div class="guide-provider-title">1. Ailoot (не работает в браузере, не выбирайте)</div>
                             <div class="guide-provider-desc">Зайди в кабинет → скопируй ключ вида <code>sk-...</code> (модель <code>nemotron-lightning</code>).</div>
                         </div>
                         <a href="https://ailoot.ai" target="_blank" rel="noopener noreferrer" class="guide-link-btn">Открыть ↗</a>
@@ -3637,7 +3637,7 @@
                 let resolvedProvider = provider;
                 if (resolvedProvider === 'auto') {
                     const detected = detectProviderFromKey(userKey);
-                    resolvedProvider = detected ? detected.provider : 'ailoot';
+                    resolvedProvider = detected ? detected.provider : 'openrouter';
                 }
 
                 if (resolvedProvider === 'gemini') {
@@ -4050,7 +4050,11 @@
                             'Failed to fetch': 'нет связи с нейросетью. Проверьте интернет и VPN, попробуйте другой Wi-Fi или мобильный интернет, или выберите другого провайдера в ⚙ Настройках',
                             'The object can not be cloned': 'песочница не смогла передать запрос (исправлено, обнови страницу)'
                         };
-                        showToast('Ошибка: ' + (hints[detail] || detail));
+                        if (detail === 'Failed to fetch' && state.apiConfig && state.apiConfig.provider === 'ailoot') {
+                            showToast('Ailoot не разрешает запросы из браузера. Выберите Gemini или OpenRouter в ⚙ Настройках');
+                        } else {
+                            showToast('Ошибка: ' + (hints[detail] || detail));
+                        }
                         console.error('[NOIR] generation failed:', err);
                     }
                 } finally {
@@ -4260,7 +4264,7 @@
                             provVal = detected.provider;
                             if (!modelVal) modelVal = detected.model;
                         } else {
-                            provVal = 'ailoot';
+                            provVal = 'openrouter';
                         }
                     }
 
