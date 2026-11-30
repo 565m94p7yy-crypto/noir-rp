@@ -1301,6 +1301,19 @@
             flex-shrink: 0;
         }
 
+        .powered-by-igseek {
+            display: block;
+            text-align: center;
+            margin-top: 2px;
+            font-size: 10px;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            opacity: 0.65;
+            text-decoration: none;
+            transition: opacity .2s ease;
+        }
+        .powered-by-igseek:hover, .powered-by-igseek:focus-visible { opacity: 1; }
+        .powered-by-igseek b { font-weight: 700; letter-spacing: 0.08em; }
         .api-status-pill {
             font-size: 11px;
             font-weight: 700;
@@ -2077,80 +2090,6 @@
     <input type="file" id="playerPhotoInput" accept="image/*" style="position:fixed;left:-9999px;top:0;opacity:0;width:1px;height:1px;">
     <input type="file" id="backupImportInput" accept=".json,application/json" class="hidden">
 
-    <!-- ОБЯЗАТЕЛЬНЫЙ СТАРТОВЫЙ ЭКРАН ПОДКЛЮЧЕНИЯ API-КЛЮЧА -->
-    <div id="welcomeGate" class="welcome-gate hidden">
-        <div class="welcome-card">
-            <div class="welcome-top-pad">
-                <div class="brand" style="font-size:22px;">NOIR <span class="brand-slash">//</span> <span class="brand-rp">RP</span></div>
-                <div style="font-size:17px;font-weight:800;color:#fff;margin-top:4px;">Добро пожаловать в NOIR // RP</div>
-                <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Чтобы персонажи ожили, запоминали сюжет и отвечали в реальном времени, подключи свой бесплатный API-ключ за 30 секунд.</div>
-            </div>
-
-            <div class="info-box">
-                <strong>Что такое API-ключ?</strong> Это твой личный бесплатный пропуск к нейросети (без привязки банковской карты). Ключ сохраняется <strong>только в памяти твоего браузера</strong> — один раз вставил и сразу ролишь.
-            </div>
-
-            <div>
-                <div class="filter-group-label" style="margin-bottom:7px;">Шаг 1. Выбери любой сервис и скопируй ключ:</div>
-                <div class="guide-steps">
-                    <div class="guide-provider-card">
-                        <div class="guide-provider-info">
-                            <div class="guide-provider-title">Ailoot (не работает в браузере, не выбирайте)</div>
-                            <div class="guide-provider-desc">Зайди в кабинет → сервис не разрешает запросы из браузера, поэтому в этом приложении не работает.</div>
-                        </div>
-                        <a href="https://ailoot.ai" target="_blank" rel="noopener noreferrer" class="guide-link-btn">Открыть ↗</a>
-                    </div>
-                    <div class="guide-provider-card">
-                        <div class="guide-provider-info">
-                            <div class="guide-provider-title">2. Google AI Studio (Gemini — бесплатно)</div>
-                            <div class="guide-provider-desc">Вход через Google → <em>Get API key</em> → <em>Create API key</em> (ключ <code>AIza...</code>).</div>
-                        </div>
-                        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="guide-link-btn">Получить ↗</a>
-                    </div>
-                    <div class="guide-provider-card">
-                        <div class="guide-provider-info">
-                            <div class="guide-provider-title">3. OpenRouter (Бесплатные модели :free)</div>
-                            <div class="guide-provider-desc">Вход через Google → <em>Keys</em> → <em>Create Key</em> (ключ <code>sk-or-...</code>).</div>
-                        </div>
-                        <a href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer" class="guide-link-btn">Получить ↗</a>
-                    </div>
-                </div>
-            </div>
-
-            <div style="display:flex;flex-direction:column;gap:10px;background:var(--surface-2);padding:12px;border-radius:14px;border:1px solid var(--border);">
-                <div class="filter-group-label" style="margin-bottom:0;">Шаг 2. Вставь скопированный ключ сюда:</div>
-                <div class="field-group">
-                    <label class="field-label">Провайдер (определяется автоматически по ключу):</label>
-                    <select id="welcomeProviderSelect" class="select-field">
-                        <option value="auto">Автоопределение по ключу (Рекомендуется)</option>
-                        <option value="ailoot">Ailoot (не работает в браузере)</option>
-                        <option value="gemini">Google Gemini (aistudio.google.com)</option>
-                        <option value="openrouter">OpenRouter (openrouter.ai)</option>
-                        <option value="custom">Свой OpenAI-совместимый URL</option>
-                    </select>
-                </div>
-                <div class="field-group">
-                    <label class="field-label">Твой API-ключ *</label>
-                    <input type="text" id="welcomeApiKeyInput" class="input-field" placeholder="Вставь сюда sk-... или AIzaSy...">
-                </div>
-                <div id="welcomeCustomUrlGroup" class="field-group hidden">
-                    <label class="field-label">URL сервера (v1/chat/completions):</label>
-                    <input type="text" id="welcomeCustomUrlInput" class="input-field" placeholder="https://api.example.com/v1/chat/completions">
-                </div>
-                <div class="field-group">
-                    <label class="field-label">Модель:</label>
-                    <input type="text" id="welcomeModelInput" class="input-field" value="openrouter/free" placeholder="openrouter/free или gemini-2.5-flash">
-                </div>
-                <button id="welcomeEnterBtn" class="btn-pill btn-primary" style="justify-content:center;padding:13px;font-size:14px;" data-action="welcome-connect-key">
-                    Проверить ключ и войти в NOIR // RP
-                </button>
-            </div>
-
-            <button class="btn-pill" style="justify-content:center;color:var(--text-muted);font-size:12px;" data-action="welcome-skip-key">
-                Войти без ключа (только просмотр анкет и локальный режим)
-            </button>
-        </div>
-    </div>
 
     <!-- ШАПКА -->
     <header class="app-header">
@@ -2160,7 +2099,6 @@
                 <div class="brand-sub">Интерактивные истории</div>
             </div>
             <div class="header-actions">
-                <span id="apiStatusPill" class="api-status-pill" data-action="open-welcome-gate" title="Настроить API-ключ">API · не подключён</span>
                 <span id="saveBadge" class="save-badge">Сохранено ✓</span>
                 <button class="btn-pill header-settings" data-action="open-global-settings" aria-label="Открыть настройки"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.8 1.8 0 0 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 0 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3h-.2a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 0 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 0 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 0 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"/></svg><span>Настройки</span></button>
             </div>
@@ -2190,6 +2128,7 @@
         <section id="view-chars">
             <div class="catalog-intro">
                 <div class="catalog-copy">
+                    <p class="greeting-line" style="font-size:16px;font-weight:700;margin:0 0 10px;">Добро пожаловать в NOIR.</p>
                     <h1 class="catalog-title">Кто появится в твоей истории?</h1>
                     <p class="catalog-description">У каждого персонажа свой характер, прошлое и память. Выбери того, с кем хочется начать диалог.</p>
                 </div>
@@ -2229,7 +2168,7 @@
                         </div>
                         <div class="char-actions">
                             <button class="btn-roleplay" data-action="start-roleplay" data-id="char-leo">💬 Ролить</button>
-                            <button class="btn-icon" data-action="open-photo-url-modal" data-id="char-leo" title="Загрузить фото / URL">📷</button>
+                            <button class="btn-icon" data-action="upload-char-photo" data-id="char-leo" title="Загрузить фото из галереи">📷</button>
                             <button class="btn-icon" data-action="open-memory-card" data-id="char-leo" title="Память сюжета">🧠</button>
                         </div>
                     </div>
@@ -2264,7 +2203,7 @@
                         </div>
                         <div class="char-actions">
                             <button class="btn-roleplay" data-action="start-roleplay" data-id="char-kai">💬 Ролить</button>
-                            <button class="btn-icon" data-action="open-photo-url-modal" data-id="char-kai" title="Загрузить фото / URL">📷</button>
+                            <button class="btn-icon" data-action="upload-char-photo" data-id="char-kai" title="Загрузить фото из галереи">📷</button>
                             <button class="btn-icon" data-action="open-memory-card" data-id="char-kai" title="Память сюжета">🧠</button>
                         </div>
                     </div>
@@ -2299,7 +2238,7 @@
                         </div>
                         <div class="char-actions">
                             <button class="btn-roleplay" data-action="start-roleplay" data-id="char-cypher">💬 Ролить</button>
-                            <button class="btn-icon" data-action="open-photo-url-modal" data-id="char-cypher" title="Загрузить фото / URL">📷</button>
+                            <button class="btn-icon" data-action="upload-char-photo" data-id="char-cypher" title="Загрузить фото из галереи">📷</button>
                             <button class="btn-icon" data-action="open-memory-card" data-id="char-cypher" title="Память сюжета">🧠</button>
                         </div>
                     </div>
@@ -2334,7 +2273,7 @@
                         </div>
                         <div class="char-actions">
                             <button class="btn-roleplay" data-action="start-roleplay" data-id="char-naruto">💬 Ролить</button>
-                            <button class="btn-icon" data-action="open-photo-url-modal" data-id="char-naruto" title="Загрузить фото / URL">📷</button>
+                            <button class="btn-icon" data-action="upload-char-photo" data-id="char-naruto" title="Загрузить фото из галереи">📷</button>
                             <button class="btn-icon" data-action="open-memory-card" data-id="char-naruto" title="Память сюжета">🧠</button>
                         </div>
                     </div>
@@ -2369,7 +2308,7 @@
                         </div>
                         <div class="char-actions">
                             <button class="btn-roleplay" data-action="start-roleplay" data-id="char-dan-camp">💬 Ролить</button>
-                            <button class="btn-icon" data-action="open-photo-url-modal" data-id="char-dan-camp" title="Загрузить фото / URL">📷</button>
+                            <button class="btn-icon" data-action="upload-char-photo" data-id="char-dan-camp" title="Загрузить фото из галереи">📷</button>
                             <button class="btn-icon" data-action="open-memory-card" data-id="char-dan-camp" title="Память сюжета">🧠</button>
                         </div>
                     </div>
@@ -2404,7 +2343,7 @@
                         </div>
                         <div class="char-actions">
                             <button class="btn-roleplay" data-action="start-roleplay" data-id="char-mark-zombie">💬 Ролить</button>
-                            <button class="btn-icon" data-action="open-photo-url-modal" data-id="char-mark-zombie" title="Загрузить фото / URL">📷</button>
+                            <button class="btn-icon" data-action="upload-char-photo" data-id="char-mark-zombie" title="Загрузить фото из галереи">📷</button>
                             <button class="btn-icon" data-action="open-memory-card" data-id="char-mark-zombie" title="Память сюжета">🧠</button>
                         </div>
                     </div>
@@ -2477,7 +2416,7 @@
                 <button class="fs-pill-btn" data-action="reset-chat-starter" title="Обновить вступление или сбросить чат" aria-label="Обновить вступление или сбросить чат">
                     <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9A7 7 0 0 1 17 6.5L20 12M4 12l3 5.5A7 7 0 0 0 18.5 15"/></svg>
                 </button>
-                <button class="fs-pill-btn" data-action="open-chat-settings" title="Настройки сцены, стиля и API" aria-label="Настройки сцены, стиля и API">
+                <button class="fs-pill-btn" data-action="open-chat-settings" title="Настройки сцены и стиля" aria-label="Настройки сцены и стиля">
                     <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M19 13.5v-3l-2-.7a7 7 0 0 0-.7-1.6l.9-1.9-2.1-2.1-1.9.9a7 7 0 0 0-1.6-.7L11 2.5H8l-.7 1.9a7 7 0 0 0-1.6.7l-1.9-.9-2.1 2.1.9 1.9a7 7 0 0 0-.7 1.6L0 10.5v3l1.9.7a7 7 0 0 0 .7 1.6l-.9 1.9 2.1 2.1 1.9-.9a7 7 0 0 0 1.6.7l.7 1.9h3l.7-1.9a7 7 0 0 0 1.6-.7l1.9.9 2.1-2.1-.9-1.9a7 7 0 0 0 .7-1.6Z" transform="translate(2 0) scale(.83)"/></svg>
                 </button>
             </div>
@@ -2517,29 +2456,6 @@
                 <button class="modal-close" data-action="close-modals">✕</button>
             </div>
             <div id="memoryModalBody" class="modal-body"></div>
-        </div>
-    </div>
-
-    <!-- МОДАЛЬНОЕ ОКНО: ССЫЛКА НА ФОТО ПЕРСОНАЖА -->
-    <div id="photoUrlModal" class="modal-backdrop hidden" data-action="backdrop-close">
-        <div class="modal-card">
-            <div class="modal-header">
-                <div id="photoUrlModalTitle" class="modal-title">Фото персонажа</div>
-                <button class="modal-close" data-action="close-modals">✕</button>
-            </div>
-            <div class="modal-body">
-                <button class="btn-pill btn-primary" style="justify-content:center;padding:12px;" data-action="choose-local-photo-from-modal">
-                    📁 Выбрать фото из галереи телефона / ПК
-                </button>
-                <div style="text-align:center;font-size:12px;color:var(--text-muted);">— или вставь прямую ссылку (URL) —</div>
-                <div class="field-group">
-                    <label class="field-label">Прямая ссылка на картинку (https://...jpg / png):</label>
-                    <input type="text" id="photoUrlInput" class="input-field" placeholder="https://i.ibb.co/...">
-                </div>
-                <button class="btn-pill" style="justify-content:center;padding:11px;" data-action="save-photo-url">
-                    Сохранить ссылку на фото
-                </button>
-            </div>
         </div>
     </div>
 
@@ -2709,52 +2625,6 @@
                     </select>
                 </div>
 
-                <hr style="border:none;border-top:1px solid var(--border);margin:2px 0;">
-
-                <div class="info-box">
-                    <strong>Где взять API-ключ за 30 секунд:</strong><br>
-                    • <strong>Ailoot:</strong> <a href="https://ailoot.ai" target="_blank" rel="noopener noreferrer" style="color:#67e8f9;text-decoration:underline;">ailoot.ai</a> (не работает в браузере, не используй)<br>
-                    • <strong>Google Gemini (бесплатно):</strong> <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" style="color:#67e8f9;text-decoration:underline;">aistudio.google.com</a> (ключ <code>AIza...</code>)<br>
-                    • <strong>OpenRouter (есть бесплатные модели):</strong> <a href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer" style="color:#67e8f9;text-decoration:underline;">openrouter.ai</a> (ключ <code>sk-or-...</code>)
-                </div>
-
-                <div class="field-group">
-                    <label class="field-label">Провайдер нейросети:</label>
-                    <select id="apiProviderSelect" class="select-field">
-                        <option value="auto">Автоопределение по ключу (Ailoot / Gemini / OpenRouter)</option>
-                        <option value="ailoot">Ailoot (не работает в браузере)</option>
-                        <option value="gemini">Google Gemini API (aistudio.google.com)</option>
-                        <option value="openrouter">OpenRouter API (openrouter.ai)</option>
-                        <option value="custom">Свой OpenAI-совместимый URL</option>
-                    </select>
-                </div>
-
-                <div id="settingsCustomUrlGroup" class="field-group hidden">
-                    <label class="field-label">Свой URL (OpenAI Chat Completions):</label>
-                    <input type="text" id="apiCustomUrlInput" class="input-field" placeholder="https://api.example.com/v1/chat/completions">
-                </div>
-
-                <div class="field-group">
-                    <label class="field-label">Ваш API-ключ (сохраняется только у вас):</label>
-                    <input type="password" id="apiKeyInput" class="input-field" placeholder="sk-... или AIzaSy... или sk-or-v1-...">
-                </div>
-
-                <div class="field-group">
-                    <label class="field-label">Модель (для внешнего API):</label>
-                    <input type="text" id="apiModelInput" class="input-field" placeholder="openrouter/free или gemini-2.5-flash">
-                </div>
-
-                <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                    <button class="btn-pill btn-primary" style="flex:1;justify-content:center;" data-action="save-chat-settings">
-                        Сохранить настройки
-                    </button>
-                    <button class="btn-pill" data-action="test-api-key">
-                        Проверить ключ
-                    </button>
-                    <button class="btn-pill" data-action="open-welcome-gate">
-                        Экран входа
-                    </button>
-                </div>
 
                                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
                     <button class="btn-pill" style="flex:1;justify-content:center;" data-action="export-backup">
@@ -2960,8 +2830,12 @@
                 };
             }
 
+            // Модель по умолчанию работает без ключа: запрос идёт в наш воркер,
+            // а он пересылает его на сервер IGseek (как приложение IGseek)
+            const IGSEEK_PROXY_URL = 'https://noir-api.2vtmk6vh6w.workers.dev/api/ai';
+
             const DEFAULT_API_CONFIG = {
-                provider: 'auto',
+                provider: 'igseek',
                 apiKey: '',
                 model: 'openrouter/free',
                 customUrl: ''
@@ -3689,7 +3563,7 @@
                             '<div class="char-actions">',
                                 '<button class="btn-roleplay" data-action="start-roleplay" data-id="' + escapeHtml(c.id) + '">' + uiIcon('message', 17) + '<span>' + (isInMyChats ? 'Продолжить историю' : 'Начать историю') + '</span></button>',
                                 '<button class="btn-icon" data-action="open-char-profile" data-id="' + escapeHtml(c.id) + '" title="Профиль персонажа" aria-label="Профиль персонажа">' + uiIcon('eye', 17) + '</button>',
-                                (isBuiltInChar || c.remote) ? null : '<button class="btn-icon" data-action="open-photo-url-modal" data-id="' + escapeHtml(c.id) + '" title="Загрузить фото по ссылке" aria-label="Загрузить фото по ссылке">' + uiIcon('image', 17) + '</button>',
+                                (isBuiltInChar || c.remote) ? null : '<button class="btn-icon" data-action="upload-char-photo" data-id="' + escapeHtml(c.id) + '" title="Загрузить фото из галереи" aria-label="Загрузить фото из галереи">' + uiIcon('image', 17) + '</button>',
                                 (isBuiltInChar || c.remote) ? null : '<button class="btn-icon" data-action="open-edit-char-modal" data-id="' + escapeHtml(c.id) + '" title="Редактировать анкету" aria-label="Редактировать анкету">' + uiIcon('edit', 17) + '</button>',
                                 (!isBuiltInChar && !c.remote) ? ('<button class="btn-icon" data-action="publish-char" data-id="' + escapeHtml(c.id) + '" title="' + (c.serverId ? 'Обновить публикацию' : 'Опубликовать персонажа') + '" aria-label="' + (c.serverId ? 'Обновить публикацию' : 'Опубликовать персонажа') + '">' + uiIcon(c.serverId ? 'cloud' : 'globe', 17) + '</button>') : null,
                                 '<button class="btn-icon" data-action="open-memory-card" data-id="' + escapeHtml(c.id) + '" title="Память сюжета" aria-label="Память сюжета">' + uiIcon('book', 17) + '</button>',
@@ -3708,23 +3582,9 @@
 
                     const tabCharsCountEl = document.getElementById('tabCharsCount');
                     const tabMyChatsCountEl = document.getElementById('tabMyChatsCount');
-                    const apiPillEl = document.getElementById('apiStatusPill');
                     if (tabCharsCountEl) tabCharsCountEl.textContent = String(state.characters.length);
                     if (tabMyChatsCountEl) tabMyChatsCountEl.textContent = String(validMyChats.length);
 
-                    if (apiPillEl) {
-                        const hasKey = Boolean(state.apiConfig && state.apiConfig.apiKey && state.apiConfig.apiKey.trim().length > 5);
-                        if (hasKey) {
-                            const provLabel = state.apiConfig.provider === 'ailoot' ? 'Ailoot'
-                                : (state.apiConfig.provider === 'gemini' ? 'Gemini'
-                                : (state.apiConfig.provider === 'openrouter' ? 'OpenRouter' : 'API'));
-                            apiPillEl.textContent = provLabel + ' · подключён';
-                            apiPillEl.classList.add('connected');
-                        } else {
-                            apiPillEl.textContent = 'API · не подключён';
-                            apiPillEl.classList.remove('connected');
-                        }
-                    }
 
                     document.querySelectorAll('.tab-btn').forEach(function (btn) {
                         const selected = btn.dataset.tab === state.activeTab;
@@ -4164,14 +4024,6 @@
                 document.getElementById('memoryModal').classList.remove('hidden');
             }
 
-            function openPhotoUrlModal(charId) {
-                const c = state.characters.find(function (item) { return item.id === charId; });
-                if (!c) return;
-                state.modalPhotoCharId = charId;
-                document.getElementById('photoUrlModalTitle').textContent = 'Фото: ' + c.name;
-                document.getElementById('photoUrlInput').value = (c.avatar && c.avatar.indexOf('http') === 0) ? c.avatar : '';
-                document.getElementById('photoUrlModal').classList.remove('hidden');
-            }
 
             function openChatSettingsModal() {
                 const c = state.characters.find(function (item) { return item.id === state.activeCharId; }) || state.characters[0];
@@ -4182,31 +4034,7 @@
                 document.getElementById('fsPovStyleSelector').value = ['third', 'first'].indexOf(state.povStyle) !== -1 ? state.povStyle : 'third';
                 document.getElementById('fsToneSelector').value = ['realistic', 'literary', 'crisis'].indexOf(state.tone) !== -1 ? state.tone : 'realistic';
 
-                const prov = state.apiConfig.provider || 'auto';
-                document.getElementById('apiProviderSelect').value = prov;
-                document.getElementById('apiKeyInput').value = state.apiConfig.apiKey || '';
-                document.getElementById('apiModelInput').value = state.apiConfig.model || 'openrouter/free';
-                document.getElementById('apiCustomUrlInput').value = state.apiConfig.customUrl || '';
-                document.getElementById('settingsCustomUrlGroup').classList.toggle('hidden', prov !== 'custom');
-
                 document.getElementById('chatSettingsModal').classList.remove('hidden');
-            }
-
-            function openWelcomeGate() {
-                const gate = document.getElementById('welcomeGate');
-                if (!gate) return;
-                const prov = state.apiConfig.provider || 'auto';
-                document.getElementById('welcomeProviderSelect').value = prov;
-                document.getElementById('welcomeApiKeyInput').value = state.apiConfig.apiKey || '';
-                document.getElementById('welcomeModelInput').value = state.apiConfig.model || 'openrouter/free';
-                document.getElementById('welcomeCustomUrlInput').value = state.apiConfig.customUrl || '';
-                document.getElementById('welcomeCustomUrlGroup').classList.toggle('hidden', prov !== 'custom');
-                gate.classList.remove('hidden');
-            }
-
-            function closeWelcomeGate() {
-                const gate = document.getElementById('welcomeGate');
-                if (gate) gate.classList.add('hidden');
             }
 
             function openEditCharModal(charId) {
@@ -4281,7 +4109,7 @@
 
             function closeAllModals() {
                 state.editingMemoryId = null;
-                ['charProfileModal', 'memoryModal', 'chatSettingsModal', 'photoUrlModal', 'createCharModal', 'editCharModal'].forEach(function (id) {
+                ['charProfileModal', 'memoryModal', 'chatSettingsModal', 'createCharModal', 'editCharModal'].forEach(function (id) {
                     const el = document.getElementById(id);
                     if (el) el.classList.add('hidden');
                 });
@@ -4330,6 +4158,7 @@
             ];
 
             function providerLabel(p) {
+                if (p === 'igseek') return 'IGseek';
                 return p === 'gemini' ? 'Gemini' : p === 'openrouter' ? 'OpenRouter' : p === 'ailoot' ? 'Ailoot' : 'сервер нейросети';
             }
 
@@ -4428,13 +4257,120 @@
                 }
             }
 
+            // Режим «модель по умолчанию»: выбран явно или ключ не указан
+            function isDefaultModelMode() {
+                return true; // ключ не используется: всегда модель IGseek
+            }
+
+            // Запрос к модели по умолчанию (без ключа). Ответ приходит потоком SSE: event: delta / error / done
+            async function callIgseekBackend(systemPrompt, conversationPrompt, signal) {
+                let resp;
+                try {
+                    resp = await fetch(IGSEEK_PROXY_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'text/event-stream' },
+                        body: JSON.stringify({
+                            // Инструкции персонажа и история идут одним сообщением, как в приложении IGseek
+                            messages: [
+                                {
+                                    role: 'user',
+                                    content: 'ИНСТРУКЦИИ РОЛЕВОЙ ИГРЫ (соблюдай строго, включая формат ответа):\n' +
+                                        systemPrompt + '\n\n--- ДИАЛОГ ---\n' + conversationPrompt
+                                }
+                            ]
+                        }),
+                        signal: signal || undefined
+                    });
+                } catch (e) {
+                    if (e && e.name === 'AbortError') throw e;
+                    if (typeof navigator !== 'undefined' && navigator.onLine === false) throw makeApiError('NO_INTERNET', 'igseek');
+                    throw makeApiError('NETWORK', 'igseek');
+                }
+                if (!resp.ok) {
+                    const detail = await readApiErrorDetail(resp);
+                    throw makeApiError(codeFromStatus(resp.status, detail, 'igseek'), 'igseek', resp.status, detail);
+                }
+                const ctype = String(resp.headers.get('content-type') || '').toLowerCase();
+                if (ctype.indexOf('text/event-stream') === -1) {
+                    const raw = await resp.text();
+                    try {
+                        const j = JSON.parse(raw);
+                        if (j && j.error) throw makeApiError('HTTP_ERROR', 'igseek', resp.status, String(j.error).slice(0, 160));
+                        return String((j && (j.reply || j.content || j.text)) || raw);
+                    } catch (e) {
+                        if (e && e.code) throw e;
+                        return raw;
+                    }
+                }
+
+                let text = '';
+                let serverError = '';
+                let finished = false;
+                const decoder = new TextDecoder();
+                let buffer = '';
+
+                function handleEvent(block) {
+                    let ev = 'message';
+                    const dataLines = [];
+                    block.split('\n').forEach(function (line) {
+                        if (line.indexOf('event:') === 0) ev = line.slice(6).trim();
+                        else if (line.indexOf('data:') === 0) dataLines.push(line.slice(5).replace(/^ /, ''));
+                    });
+                    const data = dataLines.join('\n');
+                    if (ev === 'delta') {
+                        try {
+                            const v = JSON.parse(data);
+                            if (typeof v === 'string') text += v;
+                        } catch (e) {
+                            text += data;
+                        }
+                    } else if (ev === 'error') {
+                        try {
+                            const v = JSON.parse(data);
+                            serverError = typeof v === 'string' ? v : ((v && (v.error || v.message)) || data);
+                        } catch (e) {
+                            serverError = data;
+                        }
+                    } else if (ev === 'done') {
+                        finished = true;
+                    }
+                }
+
+                if (!resp.body || !resp.body.getReader) {
+                    String(await resp.text()).replace(/\r/g, '').split('\n\n').forEach(handleEvent);
+                } else {
+                    const reader = resp.body.getReader();
+                    while (!finished) {
+                        const chunk = await reader.read();
+                        if (chunk.done) break;
+                        buffer += decoder.decode(chunk.value, { stream: true }).replace(/\r/g, '');
+                        let idx;
+                        while ((idx = buffer.indexOf('\n\n')) !== -1) {
+                            const block = buffer.slice(0, idx);
+                            buffer = buffer.slice(idx + 2);
+                            if (block.trim()) handleEvent(block);
+                        }
+                    }
+                    if (buffer.trim()) handleEvent(buffer);
+                    try { reader.cancel(); } catch (e) {}
+                }
+
+                if (!text.trim() && serverError) {
+                    throw makeApiError('HTTP_ERROR', 'igseek', 0, String(serverError).slice(0, 160));
+                }
+                return text;
+            }
+
             async function callLlmBackend(systemPrompt, conversationPrompt, signal) {
                 const provider = (state.apiConfig && state.apiConfig.provider) ? state.apiConfig.provider : 'auto';
                 const userKey = String((state.apiConfig && state.apiConfig.apiKey) || '').trim();
                 const userModel = String((state.apiConfig && state.apiConfig.model) || '').trim();
                 const customUrl = String((state.apiConfig && state.apiConfig.customUrl) || '').trim();
 
-                if (!userKey) throw new Error('NO_API_KEY');
+                // Без ключа или при явном выборе — модель по умолчанию через сервер IGseek
+                if (isDefaultModelMode()) {
+                    return await callIgseekBackend(systemPrompt, conversationPrompt, signal);
+                }
 
                 let resolvedProvider = provider;
                 if (resolvedProvider === 'auto') {
@@ -4551,7 +4487,7 @@
                 const timeoutId = setTimeout(function () {
                     timedOut = true;
                     if (currentAbortController) currentAbortController.abort();
-                }, 28000);
+                }, isDefaultModelMode() ? 60000 : 28000);
 
                 const typingBar = document.getElementById('chatTypingBar');
                 const typingText = document.getElementById('typingText');
@@ -4840,7 +4776,7 @@
                 } catch (err) {
                     if (err && err.name === 'AbortError') {
                         showToast(timedOut
-                            ? 'Модель не ответила за 28 секунд — попробуй ещё раз'
+                            ? 'Модель не ответила вовремя — попробуй ещё раз'
                             : 'Генерация отменена — свайп не повреждён');
                     } else if (err && err.message === 'NO_API_KEY') {
                         showToast('Вставь API-ключ в ⚙ Настройках для работы вне предпросмотра');
@@ -4890,7 +4826,7 @@
                 }
 
 
-                if ((action === 'upload-char-photo' || action === 'open-photo-url-modal') && isBuiltInCharId(target.dataset.id)) {
+                if (action === 'upload-char-photo' && isBuiltInCharId(target.dataset.id)) {
                     showToast('Фото готовых персонажей меняет только создатель');
                     return;
                 }
@@ -4940,30 +4876,8 @@
                     return;
                 }
 
-                if (action === 'open-photo-url-modal') {
-                    openPhotoUrlModal(target.dataset.id);
-                    return;
-                }
 
-                if (action === 'choose-local-photo-from-modal') {
-                    pendingPhotoCharId = state.modalPhotoCharId;
-                    closeAllModals();
-                    document.getElementById('singlePhotoInput').click();
-                    return;
-                }
 
-                if (action === 'save-photo-url') {
-                    const url = document.getElementById('photoUrlInput').value.trim();
-                    const c = state.characters.find(function (item) { return item.id === state.modalPhotoCharId; });
-                    if (c && url) {
-                        c.avatar = url;
-                        await persistAll();
-                        closeAllModals();
-                        renderAll();
-                        showToast('Ссылка на фото для «' + c.name + '» сохранена ✓');
-                    }
-                    return;
-                }
 
 
                 if (action === 'trigger-player-photo') {
@@ -5026,154 +4940,9 @@
                     return;
                 }
 
-                if (action === 'open-welcome-gate') {
-                    closeAllModals();
-                    openWelcomeGate();
-                    return;
-                }
 
-                if (action === 'welcome-connect-key') {
-                    const keyVal = document.getElementById('welcomeApiKeyInput').value.trim();
-                    let provVal = document.getElementById('welcomeProviderSelect').value;
-                    let modelVal = document.getElementById('welcomeModelInput').value.trim();
-                    const customUrlVal = document.getElementById('welcomeCustomUrlInput').value.trim();
 
-                    if (!keyVal || keyVal.length < 8) {
-                        showToast('Вставь корректный API-ключ (например, sk-... или AIza...)');
-                        return;
-                    }
 
-                    if (provVal === 'auto') {
-                        const detected = detectProviderFromKey(keyVal);
-                        if (detected) {
-                            provVal = detected.provider;
-                            if (!modelVal) modelVal = detected.model;
-                        } else {
-                            provVal = 'openrouter';
-                        }
-                    }
-
-                    state.apiConfig = {
-                        provider: provVal,
-                        apiKey: keyVal,
-                        model: modelVal || (provVal === 'gemini' ? 'gemini-2.5-flash' : 'openrouter/free'),
-                        customUrl: customUrlVal
-                    };
-                    state.onboardingDone = true;
-
-                    const btn = document.getElementById('welcomeEnterBtn');
-                    if (btn) {
-                        btn.disabled = true;
-                        btn.textContent = 'Проверяем ключ...';
-                    }
-
-                    try {
-                        await callLlmBackend('Ответь строго JSON: {"ok": true}', 'Проверка связи.', null);
-                        await persistAll();
-                        closeWelcomeGate();
-                        renderAll();
-                        showToast('API-ключ подключён! Можно ролить ✓');
-                    } catch (err) {
-                        await persistAll();
-                        closeWelcomeGate();
-                        renderAll();
-                        showToast('Ключ сохранён, но проверка не прошла: ' + describeApiError(err), 8000);
-                    } finally {
-                        if (btn) {
-                            btn.disabled = false;
-                            btn.textContent = 'Проверить ключ и войти в NOIR // RP';
-                        }
-                    }
-                    return;
-                }
-
-                if (action === 'welcome-skip-key') {
-                    state.onboardingDone = true;
-                    await persistAll();
-                    closeWelcomeGate();
-                    renderAll();
-                    showToast('Открыт режим просмотра. Вставить ключ можно в ⚙ Настройках');
-                    return;
-                }
-
-                if (action === 'save-chat-settings') {
-                    const c = state.characters.find(function (item) { return item.id === state.activeCharId; });
-                    if (c) {
-                        const session = ensureChatSession(c.id);
-                        const newLoc = document.getElementById('fsLocationInput').value.trim();
-                        if (newLoc) {
-                            session.sceneContext = newLoc;
-                            c.setting = newLoc;
-                        }
-                    }
-                    state.responseStyle = document.getElementById('fsResponseStyleSelector').value;
-                    state.povStyle = document.getElementById('fsPovStyleSelector').value;
-                    state.tone = document.getElementById('fsToneSelector').value;
-
-                    const rawKey = document.getElementById('apiKeyInput').value.trim();
-                    let rawProv = document.getElementById('apiProviderSelect').value;
-                    let rawModel = document.getElementById('apiModelInput').value.trim();
-                    if (rawProv === 'auto' && rawKey) {
-                        const det = detectProviderFromKey(rawKey);
-                        if (det) {
-                            rawProv = det.provider;
-                            if (!rawModel) rawModel = det.model;
-                        }
-                    }
-
-                    state.apiConfig = {
-                        provider: rawProv,
-                        apiKey: rawKey,
-                        model: rawModel || (rawProv === 'gemini' ? 'gemini-2.5-flash' : 'openrouter/free'),
-                        customUrl: document.getElementById('apiCustomUrlInput').value.trim()
-                    };
-                    if (rawKey) state.onboardingDone = true;
-
-                    await persistAll();
-                    closeAllModals();
-                    renderAll();
-                    showToast('Стиль подачи, настройки сцены и API сохранены ✓');
-                    return;
-                }
-
-                if (action === 'test-api-key') {
-                    const rawKey = document.getElementById('apiKeyInput').value.trim();
-                    let rawProv = document.getElementById('apiProviderSelect').value;
-                    let rawModel = document.getElementById('apiModelInput').value.trim();
-                    if (rawProv === 'auto' && rawKey) {
-                        const det = detectProviderFromKey(rawKey);
-                        if (det) {
-                            rawProv = det.provider;
-                            if (!rawModel) rawModel = det.model;
-                        }
-                    }
-                    state.apiConfig = {
-                        provider: rawProv,
-                        apiKey: rawKey,
-                        model: rawModel || (rawProv === 'gemini' ? 'gemini-2.5-flash' : 'openrouter/free'),
-                        customUrl: document.getElementById('apiCustomUrlInput').value.trim()
-                    };
-                    await persistAll();
-                    renderAll();
-                    showToast('Проверяю соединение с нейросетью...');
-                    try {
-                        const testRes = await callLlmBackend(
-                            'Ответь строго JSON: {"ok": true}',
-                            'Проверка связи. Верни {"ok": true}',
-                            null
-                        );
-                        if (testRes && testRes.length > 0) {
-                            showToast('Ключ работает! Соединение установлено ✓');
-                        } else {
-                            showToast('Пустой ответ от сервера — проверь название модели');
-                        }
-                    } catch (err) {
-                        showToast(err.message === 'NO_API_KEY'
-                            ? 'Вставь API-ключ в поле выше'
-                            : ('Ошибка подключения: ' + describeApiError(err)), 8000);
-                    }
-                    return;
-                }
 
                 if (action === 'reset-chat-starter') {
                     await resetChatWithFreshStarter(state.activeCharId);
@@ -5543,52 +5312,6 @@
             // =========================================================================
             // 14. ОБРАБОТЧИКИ ПОИСКА, АВТООПРЕДЕЛЕНИЯ КЛЮЧА, ФАЙЛОВ И КЛАВИАТУРЫ iOS
             // =========================================================================
-            const welcomeKeyInp = document.getElementById('welcomeApiKeyInput');
-            if (welcomeKeyInp) {
-                welcomeKeyInp.addEventListener('input', function (e) {
-                    const det = detectProviderFromKey(e.target.value);
-                    if (det) {
-                        document.getElementById('welcomeProviderSelect').value = det.provider;
-                        document.getElementById('welcomeModelInput').value = det.model;
-                        document.getElementById('welcomeCustomUrlGroup').classList.add('hidden');
-                    }
-                });
-            }
-
-            const welcomeProvSel = document.getElementById('welcomeProviderSelect');
-            if (welcomeProvSel) {
-                welcomeProvSel.addEventListener('change', function (e) {
-                    const v = e.target.value;
-                    document.getElementById('welcomeCustomUrlGroup').classList.toggle('hidden', v !== 'custom');
-                    if (v === 'ailoot') document.getElementById('welcomeModelInput').value = 'nemotron-lightning';
-                    if (v === 'gemini') document.getElementById('welcomeModelInput').value = 'gemini-2.5-flash';
-                    if (v === 'openrouter') document.getElementById('welcomeModelInput').value = 'openrouter/free';
-                });
-            }
-
-            const settingsKeyInp = document.getElementById('apiKeyInput');
-            if (settingsKeyInp) {
-                settingsKeyInp.addEventListener('input', function (e) {
-                    const det = detectProviderFromKey(e.target.value);
-                    if (det) {
-                        document.getElementById('apiProviderSelect').value = det.provider;
-                        document.getElementById('apiModelInput').value = det.model;
-                        document.getElementById('settingsCustomUrlGroup').classList.add('hidden');
-                    }
-                });
-            }
-
-            const settingsProvSel = document.getElementById('apiProviderSelect');
-            if (settingsProvSel) {
-                settingsProvSel.addEventListener('change', function (e) {
-                    const v = e.target.value;
-                    document.getElementById('settingsCustomUrlGroup').classList.toggle('hidden', v !== 'custom');
-                    if (v === 'ailoot') document.getElementById('apiModelInput').value = 'nemotron-lightning';
-                    if (v === 'gemini') document.getElementById('apiModelInput').value = 'gemini-2.5-flash';
-                    if (v === 'openrouter') document.getElementById('apiModelInput').value = 'openrouter/free';
-                });
-            }
-
             const searchInpEl = document.getElementById('searchInput');
             if (searchInpEl) {
                 searchInpEl.addEventListener('input', function (e) {
@@ -5632,7 +5355,10 @@
                 const file = e.target.files && e.target.files[0];
                 if (!file || !pendingPhotoCharId) return;
                 try {
-                    const dataUrl = await compressImageFile(file);
+                    let dataUrl = await compressImageFile(file);
+                    if (dataUrl.length > 220000) dataUrl = await compressImageFile(file, 512, 0.7);
+                    if (dataUrl.length > 220000) dataUrl = await compressImageFile(file, 400, 0.55);
+                    if (dataUrl.length > 220000) { showToast('Фото слишком большое, выбери другое'); e.target.value = ''; return; }
                     const c = state.characters.find(function (item) { return item.id === pendingPhotoCharId; });
                     if (c) {
                         c.avatar = dataUrl;
@@ -5981,10 +5707,6 @@
                 fillBuiltInAvatars();
                 loadRemoteCharacters();
                 renderAll();
-                const hasValidKey = Boolean(state.apiConfig && state.apiConfig.apiKey && state.apiConfig.apiKey.trim().length > 5);
-                if (!hasValidKey && !state.onboardingDone) {
-                    openWelcomeGate();
-                }
             });
         })();
     </script>
