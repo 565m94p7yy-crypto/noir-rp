@@ -1406,16 +1406,47 @@
         :root[data-theme="light"] .memory-chip-inline { background: #f1ecfb; border-color: #cbbad8; color: #3d3550; }
         :root[data-theme="light"] .memory-chip-inline span { color: #3d3550; }
         :root[data-theme="light"] .memory-chip-inline .ctrl-btn { background: #ffffff; color: #3d3550; border-color: #cbbad8; }
-    
         #startSplash {
-            position: fixed; inset: 0; z-index: 9999;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            background: #0d0b10; color: #f3e9ef; text-align: center; padding: 24px;
-            cursor: pointer; transition: opacity .6s ease;
+            position: fixed; inset: 0; z-index: 9999; overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+            background:
+                radial-gradient(circle at 15% 10%, rgba(139,92,246,.22), transparent 45%),
+                radial-gradient(circle at 85% 95%, rgba(225,29,72,.22), transparent 50%),
+                #060608;
+            color: #f3f4f6; padding: 24px; cursor: pointer;
+            transition: opacity .6s ease;
         }
         #startSplash.fade-out { opacity: 0; pointer-events: none; }
-        #startSplash .splash-title { font-size: 28px; font-weight: 600; line-height: 1.3; }
-        #startSplash .splash-sub { margin-top: 14px; font-size: 12px; opacity: .6; letter-spacing: .5px; }
+        #startSplash .splash-bg-word {
+            position: absolute; left: 50%; bottom: -6vh; transform: translateX(-50%);
+            font-family: var(--font-display, "Newsreader", Georgia, serif);
+            font-size: 46vw; font-weight: 600; line-height: .8; letter-spacing: -.04em;
+            color: rgba(255,255,255,.035); white-space: nowrap; pointer-events: none; user-select: none;
+        }
+        #startSplash .splash-card {
+            position: relative; width: min(88vw, 360px); box-sizing: border-box;
+            padding: 40px 28px 28px; border-radius: 28px; text-align: center;
+            background: rgba(255,255,255,.04);
+            border: 1px solid rgba(255,255,255,.09);
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 24px 60px rgba(0,0,0,.5);
+        }
+        #startSplash .splash-title {
+            font-family: var(--font-display, "Newsreader", Georgia, serif);
+            font-weight: 500; font-size: clamp(34px, 9vw, 44px); line-height: 1.05;
+            letter-spacing: -.02em; color: #f3f4f6;
+        }
+        #startSplash .splash-sub {
+            margin-top: 16px; display: inline-block; padding: 6px 14px; border-radius: 999px;
+            font-family: var(--font-ui, Roboto, sans-serif); font-size: 11px; letter-spacing: 1.4px;
+            color: #8e92a4; border: 1px solid rgba(255,255,255,.08); background: rgba(0,0,0,.25);
+        }
+        #startSplash .splash-enter {
+            margin: 30px auto 0; width: 56px; height: 56px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            background: #f3f4f6; color: #060608; font-size: 22px; line-height: 1;
+            box-shadow: 0 0 0 6px rgba(225,29,72,.18);
+        }
 </style>
 
     <style id="noir-design-system">
@@ -2095,8 +2126,12 @@
 </head>
 <body>
     <div id="startSplash">
-        <div class="splash-title">Добро пожаловать, милый.</div>
-        <div class="splash-sub">Noir feat iGseek</div>
+        <div class="splash-bg-word" aria-hidden="true">NOIR</div>
+        <div class="splash-card">
+            <div class="splash-title">Добро пожаловать, милый.</div>
+            <div class="splash-sub">Noir feat iGseek</div>
+            <div class="splash-enter" aria-hidden="true">→</div>
+        </div>
     </div>
 
     <!-- Скрытые input для загрузки фотографий -->
