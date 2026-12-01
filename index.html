@@ -5407,6 +5407,7 @@
                     if (c) {
                         c.avatar = dataUrl;
                         await persistAll();
+                        if (c.serverId) await syncUpdatedCharacter(c);
                         renderAll();
                         showToast('Фото для «' + c.name + '» сохранено навсегда ✓');
                     }
