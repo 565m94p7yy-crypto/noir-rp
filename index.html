@@ -3123,6 +3123,13 @@
                 } catch (e) {}
 
                 try {
+                    state.characters.forEach(function (c) {
+                        if (c.avatar && c.avatar.indexOf('data:') === 0) {
+                            try { localStorage.setItem('noir_avatar_' + c.id, c.avatar); } catch (ea) {}
+                        }
+                    });
+                } catch (eav) {}
+                try {
                     localStorage.setItem(STORAGE_KEYS.CHARS, JSON.stringify(state.characters.filter(function (c) { return !c.remote; })));
                 } catch (quotaErr) {
                     try {
@@ -3285,6 +3292,15 @@
                         if (state.apiConfig.apiKey) state.onboardingDone = true;
                     }
                 } catch (e) {}
+
+                try {
+                    state.characters.forEach(function (c) {
+                        if (!c.avatar) {
+                            const saved = localStorage.getItem('noir_avatar_' + c.id);
+                            if (saved) c.avatar = saved;
+                        }
+                    });
+                } catch (er) {}
 
                 let migratedAny = false;
                 for (let i = 0; i < LEGACY_PREFIXES.length; i++) {
@@ -5399,9 +5415,9 @@
                 const file = e.target.files && e.target.files[0];
                 if (!file || !pendingPhotoCharId) return;
                 try {
-                    let dataUrl = await compressImageFile(file);
-                    if (dataUrl.length > 220000) dataUrl = await compressImageFile(file, 512, 0.7);
-                    if (dataUrl.length > 220000) dataUrl = await compressImageFile(file, 400, 0.55);
+                    let dataUrl = await compressImageFile(file, 400, 0.72);
+                    if (dataUrl.length > 220000) dataUrl = await compressImageFile(file, 320, 0.6);
+                    if (dataUrl.length > 220000) dataUrl = await compressImageFile(file, 256, 0.55);
                     if (dataUrl.length > 220000) { showToast('Фото слишком большое, выбери другое'); e.target.value = ''; return; }
                     const c = state.characters.find(function (item) { return item.id === pendingPhotoCharId; });
                     if (c) {
