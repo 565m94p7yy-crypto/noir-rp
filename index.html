@@ -4007,6 +4007,7 @@
                         '<div class="msg-wrap ' + alignClass + '">',
                             '<div class="msg-sender"><span>' + escapeHtml(senderName) + '</span></div>',
                             '<div class="msg-bubble">' + formatRpText(m.text) + '</div>',
+                            (m.role === 'bot' && (m.obida || m.impact)) ? ('<div class="msg-hint" style="font-size:12px;color:var(--text-muted);margin:-2px 4px 8px;">' + escapeHtml([m.obida, m.impact].filter(Boolean).join(' · ')) + '</div>') : '',
                             '<div class="msg-controls">',
                                 swipePagerHtml,
                                 '<button class="ctrl-btn" data-action="start-inline-edit" data-idx="' + idx + '">✎ Редактировать</button>',
@@ -4598,8 +4599,11 @@
                     c.speechStyle ? ('Манера речи: ' + c.speechStyle) : '',
                     'Профиль игрока: ' + playerProfileText,
                     'Лицо повествования: ' + (povStyleRules[state.povStyle] || povStyleRules.third),
-                    'ПРАВИЛА ОТВЕТА: 1) Сначала коротко реагируй на последнее сообщение игрока: на его слова и действия. 2) Затем 2–4 предложения: действия в *звёздочках*, речь в «кавычках». 3) Не пиши мысли отдельно, не пиши слова reply, thought, JSON, OOC. 4) Не выходи из роли. 5) Откровенный сексуальный контент запрещён; насилие только художественное.',
-                    'Если игрок оскорбил или обидел персонажа, персонаж показывает обиду или холод.'
+                    'ПАМЯТЬ О ЭТОМ ИГРОКЕ (учитывай, новых фактов не выдумывай):\n' + memoryDump,
+                    'ПРАВИЛА ОТВЕТА: 1) Первой фразой реагируй на последнее сообщение игрока: на его слова и действия. 2) Затем 2-4 предложения: действия в *звёздочках*, речь в «кавычках». 3) Не выходи из роли. 4) Откровенный сексуальный контент запрещён; насилие только художественное.',
+                    'ЧУВСТВА: тёплые, внимательные, смешные или уважительные слова игрока повышают love, trust и interest на 2-10. Грубость, унижение, пренебрежение или угрозы повышают irritation на 5-12 и снижают trust и love на 3-10. Нейтральные реплики дают 0-2. Значения deltas от -12 до +12.',
+                    'Верни строго JSON без пояснений и без markdown: {"reply": "текст ответа персонажа", "thought": "1 короткая фраза личных мыслей персонажа, в reply не попадает", "memory_note": "короткий факт для памяти, только если есть важное: имя, обещание, конфликт, секрет; иначе пустая строка", "memory_tag": "Факт", "offense_detected": false, "offense_reason": "", "deltas": {"love": 0, "irritation": 0, "lust": 0, "fear": 0, "trust": 0, "interest": 0}}',
+                    'Если игрок оскорбил или обидел персонажа, поставь offense_detected: true и кратко опиши причину в offense_reason.'
                 ].filter(Boolean).join('\n');
 
                 const historySlice = (swipeTargetIdx !== null
@@ -4613,7 +4617,7 @@
                 const lastPlayerLine = lastPlayerMsg ? ('\n\nПОСЛЕДНЕЕ СООБЩЕНИЕ ИГРОКА (ответь именно на него): ' + lastPlayerMsg.text + (playerInsulted ? '\n\nВНИМАНИЕ: игрок только что оскорбил персонажа. В первой фразе покажи обиду, холод или злость, не делай вид, что ничего не произошло.' : '')) : '';
                 const conversationPrompt = historySlice.map(function (m) {
                     return (m.role === 'user' ? player.name : c.name) + ': ' + m.text;
-                }).join('\n\n') + lastPlayerLine + '\n\nНапиши ответ от лица ' + c.name + ' по правилам из инструкции. Без JSON.';
+                }).join('\n\n') + lastPlayerLine + '\n\nНапиши ответ от лица ' + c.name + ' строго в формате JSON по правилам из инструкции.';
 
                 try {
                     const rawResponse = await callLlmBackend(systemPrompt, conversationPrompt, myCtrl.signal);
@@ -4796,6 +4800,7 @@
                         if (memNote) targetMsg.memoryNote = memNote;
                         if (linkedMemoryId) targetMsg.memoryId = linkedMemoryId;
                         targetMsg.obida = obidaNote;
+                        targetMsg.impact = impactNotes.join(', ');
                     } else {
                         session.messages.push({
                             role: 'bot',
@@ -4806,6 +4811,7 @@
                             memoryNote: memNote,
                             memoryId: linkedMemoryId,
                             obida: obidaNote,
+                            impact: impactNotes.join(', '),
                             timestamp: Date.now()
                         });
                     }
