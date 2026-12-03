@@ -2124,85 +2124,147 @@
     </style>
 
     <style id="noir-red-atmosphere">
-        /* ===== Красно-чёрная тёмная тема ===== */
+        /* ===== Готическая бордовая тема (тёмная) ===== */
         :root:not([data-theme="light"]) {
-            --bg: #0a0a0a;
-            --surface: #121010;
-            --surface-2: #1a1515;
-            --surface-3: #251b1b;
-            --border: #332323;
-            --border-bright: #573131;
-            --text: #ffffff;
-            --text-muted: #c2b3b3;
-            --crimson: #ff1a1a;
-            --violet: #a86a6a;
+            --bg: #0a0405;
+            --surface: #14080a;
+            --surface-2: #1e0c10;
+            --surface-3: #2d1116;
+            --border: rgba(243, 226, 220, .14);
+            --border-bright: rgba(243, 226, 220, .34);
+            --text: #f5ece8;
+            --text-muted: #c5aeaa;
+            --crimson: #c4122c;
+            --violet: #9c5b62;
+            --wine: #5c0610;
         }
-        :root:not([data-theme="light"]) ::selection { background: rgba(255, 26, 26, .4); color: #fff; }
+        :root:not([data-theme="light"]) body {
+            background:
+                radial-gradient(ellipse at 50% -8%, rgba(150, 10, 28, .55), transparent 55%),
+                radial-gradient(ellipse at 108% 55%, rgba(110, 4, 18, .40), transparent 45%),
+                radial-gradient(ellipse at -8% 92%, rgba(110, 4, 18, .35), transparent 45%),
+                #0a0405 !important;
+            background-attachment: fixed !important;
+        }
+        :root:not([data-theme="light"]) ::selection { background: rgba(196, 18, 44, .45); color: #fff; }
+        :root:not([data-theme="light"]) .app-header { background: rgba(10, 4, 5, .94) !important; }
+        :root:not([data-theme="light"]) .brand { font-weight: 400; letter-spacing: .12em; }
+
         :root:not([data-theme="light"]) .btn-primary,
         :root:not([data-theme="light"]) .btn-roleplay,
-        :root:not([data-theme="light"]) .send-btn { background: #e30d0d !important; border-color: #ff1a1a !important; color: #fff !important; }
+        :root:not([data-theme="light"]) .send-btn {
+            background: linear-gradient(180deg, #a80f25, #6d0714) !important;
+            border: 1px solid rgba(245, 220, 214, .45) !important; color: #fff6f3 !important; border-radius: 999px;
+        }
         :root:not([data-theme="light"]) .btn-primary:hover,
         :root:not([data-theme="light"]) .btn-roleplay:hover,
-        :root:not([data-theme="light"]) .send-btn:hover { background: #ff1a1a !important; }
-        :root:not([data-theme="light"]) .btn-primary:active,
-        :root:not([data-theme="light"]) .btn-roleplay:active,
-        :root:not([data-theme="light"]) .send-btn:active { background: #a80909 !important; }
-        :root:not([data-theme="light"]) .char-card:hover { background: #1a1212; }
-        :root:not([data-theme="light"]) .char-photo-box,
-        :root:not([data-theme="light"]) .photo-placeholder { background: linear-gradient(135deg, #2a1010, #120c0c); }
-        :root:not([data-theme="light"]) .tab-btn.active .tab-count { background: #e30d0d; color: #fff; }
-        :root:not([data-theme="light"]) .badge-crimson { border-color: rgba(255, 26, 26, .6); color: #ffc4c4; }
-        :root:not([data-theme="light"]) .chip.active,
-        :root:not([data-theme="light"]) .guide-link-btn { background: rgba(255, 26, 26, .18); border-color: rgba(255, 26, 26, .6); }
-        :root:not([data-theme="light"]) .search-big-input:focus,
-        :root:not([data-theme="light"]) .input-field:focus,
-        :root:not([data-theme="light"]) .select-field:focus,
-        :root:not([data-theme="light"]) .textarea-field:focus,
-        :root:not([data-theme="light"]) .chat-textarea:focus,
-        :root:not([data-theme="light"]) .inline-edit-textarea:focus { box-shadow: 0 0 0 2px rgba(255, 26, 26, .22); }
-        :root:not([data-theme="light"]) .typing-indicator { border-color: rgba(255, 26, 26, .4); background: rgba(40, 6, 6, .85); color: #ffd0d0; }
+        :root:not([data-theme="light"]) .send-btn:hover { background: linear-gradient(180deg, #c4122c, #850a1a) !important; }
+        :root:not([data-theme="light"]) .btn-pill,
+        :root:not([data-theme="light"]) .btn-icon { border-radius: 999px; }
 
-        #startSplash {
-            background:
-                radial-gradient(circle at 15% 10%, rgba(255, 26, 26, .28), transparent 45%),
-                radial-gradient(circle at 85% 95%, rgba(255, 26, 26, .34), transparent 55%),
-                #0a0a0a;
+        /* Вступительный блок: бордовая панель с тонкой аркой */
+        :root:not([data-theme="light"]) .catalog-intro {
+            position: relative; overflow: hidden; flex-direction: column; align-items: center; text-align: center; gap: 20px;
+            padding: 44px 22px 30px; border: 1px solid var(--border-bright); border-radius: 220px 220px 22px 22px;
+            background: radial-gradient(ellipse at 50% 0%, #8c0a1e, #4a0510 62%, #25040a);
         }
-        #startSplash .splash-enter { box-shadow: 0 0 0 6px rgba(255, 26, 26, .3); }
+        :root:not([data-theme="light"]) .catalog-intro::before {
+            content: ""; position: absolute; inset: 9px; border: 1px solid var(--border); border-radius: 210px 210px 15px 15px; pointer-events: none;
+        }
+        :root:not([data-theme="light"]) .catalog-copy { position: relative; }
+        :root:not([data-theme="light"]) .catalog-title {
+            max-width: 15ch; margin: 0 auto; font-weight: 400; font-size: clamp(28px, 7vw, 48px); line-height: 1.1;
+            text-transform: uppercase; letter-spacing: .02em;
+        }
+        :root:not([data-theme="light"]) .catalog-description { margin-left: auto; margin-right: auto; color: #ecd9d4; }
+        :root:not([data-theme="light"]) .catalog-create { position: relative; width: auto; min-width: 220px; justify-content: center; }
+        :root:not([data-theme="light"]) .section-heading,
+        :root:not([data-theme="light"]) .modal-title,
+        :root:not([data-theme="light"]) .empty-state-title { font-weight: 400; text-transform: uppercase; letter-spacing: .05em; }
 
-        /* ===== Атмосферный фон чата (только тёмная тема) ===== */
-        .fs-scene { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
-        .fs-scene svg { display: block; width: 100%; height: 100%; }
+        /* Карточки персонажей: фото в арке и двойная рамка */
+        :root:not([data-theme="light"]) .char-card {
+            border: 1px solid var(--border-bright); border-radius: 190px 190px 20px 20px; padding: 8px;
+            background: linear-gradient(180deg, #22090e, #100507);
+        }
+        :root:not([data-theme="light"]) .char-card:hover { background: linear-gradient(180deg, #2f0b12, #140608); border-color: rgba(243, 226, 220, .6); }
+        :root:not([data-theme="light"]) .char-photo-box {
+            width: 100%; aspect-ratio: 1 / 1; border: 1px solid var(--border); border-radius: 180px 180px 12px 12px;
+            background: radial-gradient(ellipse at 50% 20%, #5c0a16, #14060a);
+        }
+        :root:not([data-theme="light"]) .char-photo-box img { filter: saturate(.8) brightness(.9); }
+        :root:not([data-theme="light"]) .photo-placeholder { background: transparent; }
+        :root:not([data-theme="light"]) .char-badges { top: auto; bottom: 10px; left: 10px; right: auto; max-width: 52%; flex-direction: column; align-items: flex-start; }
+        :root:not([data-theme="light"]) .badge { max-width: 100%; border-radius: 999px; }
+        :root:not([data-theme="light"]) .badge-crimson { border-color: rgba(196, 18, 44, .8); color: #ffd3d3; }
+        :root:not([data-theme="light"]) .char-name { text-align: center; font-weight: 400; text-transform: uppercase; letter-spacing: .04em; }
+        :root:not([data-theme="light"]) .char-sub { text-align: center; }
+
+        :root:not([data-theme="light"]) .search-panel,
+        :root:not([data-theme="light"]) .form-card,
+        :root:not([data-theme="light"]) .chat-list-item,
+        :root:not([data-theme="light"]) .empty-state { border-radius: 22px; background: linear-gradient(180deg, #1c080c, #100507); }
+        :root:not([data-theme="light"]) .modal-card,
+        :root:not([data-theme="light"]) .welcome-card { border-radius: 26px; background: linear-gradient(180deg, #1f090d, #0f0507); }
+        :root:not([data-theme="light"]) .tab-btn.active .tab-count { background: #a80f25; color: #fff; }
+        :root:not([data-theme="light"]) .chip.active,
+        :root:not([data-theme="light"]) .guide-link-btn { background: rgba(196, 18, 44, .24); border-color: rgba(196, 18, 44, .75); }
+        :root:not([data-theme="light"]) .typing-indicator { border-color: rgba(196, 18, 44, .5); background: rgba(40, 6, 10, .9); color: #ffd8d8; }
+
+        /* Заставка */
+        #startSplash { background: radial-gradient(ellipse at 50% 35%, #7a0a1c 0%, #37040c 42%, #0a0405 78%); }
+        #startSplash .splash-card { border-radius: 200px 200px 24px 24px; padding-top: 70px; border: 1px solid rgba(245, 220, 214, .35); background: rgba(10, 3, 5, .45); box-shadow: 0 0 0 8px rgba(10, 3, 5, .25), 0 0 0 9px rgba(245, 220, 214, .14); }
+        #startSplash .splash-title { font-weight: 400; text-transform: uppercase; letter-spacing: .03em; font-size: clamp(28px, 8vw, 38px); }
+        #startSplash .splash-enter { background: #a80f25; color: #fff; box-shadow: 0 0 0 6px rgba(196, 18, 44, .25); }
+
+        /* ===== Фон чата: фотография (только тёмная тема) ===== */
+        .fs-scene { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: radial-gradient(ellipse at 50% 25%, #5c0a16, #0a0405 75%); }
+        .fs-scene img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .fs-scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 3, 5, .28), rgba(10, 3, 5, 0) 35%, rgba(10, 3, 5, .42)); }
+        :root[data-theme="light"] .fs-scene { display: none; }
         .fullscreen-chat > .fs-topbar,
         .fullscreen-chat > .fs-messages,
         .fullscreen-chat > .fs-bottom { position: relative; z-index: 1; }
-        :root[data-theme="light"] .fs-scene { display: none; }
         :root:not([data-theme="light"]) .fullscreen-chat .fs-messages { background: transparent; }
         :root:not([data-theme="light"]) .fullscreen-chat .fs-topbar,
-        :root:not([data-theme="light"]) .fullscreen-chat .fs-bottom { background: rgba(10, 8, 8, .82); border-color: rgba(255, 255, 255, .1); }
-        :root:not([data-theme="light"]) .fullscreen-chat .msg-wrap.bot .msg-bubble { background: rgba(10, 9, 10, .74); border-color: rgba(255, 255, 255, .13); }
-        :root:not([data-theme="light"]) .fullscreen-chat .msg-wrap.user .msg-bubble { background: rgba(92, 8, 8, .76); border-color: rgba(255, 26, 26, .55); }
-        :root:not([data-theme="light"]) .fullscreen-chat .msg-sender { text-shadow: 0 1px 4px #000; }
-        :root:not([data-theme="light"]) .fullscreen-chat .ctrl-btn,
-        :root:not([data-theme="light"]) .fullscreen-chat .swipe-pager { background-color: rgba(18, 14, 14, .86); }
+        :root:not([data-theme="light"]) .fullscreen-chat .fs-bottom { background: rgba(14, 5, 7, .86); border-color: var(--border); }
 
-        .sc-flicker { animation: scFlicker 7s linear infinite; }
-        .sc-neon { animation: scNeon 5s ease-in-out infinite; }
-        .sc-fog { animation: scFog 18s ease-in-out infinite alternate; }
-        .sc-fire { transform-box: fill-box; transform-origin: 50% 100%; animation: scFire 1.7s ease-in-out infinite alternate; }
-        .sc-twinkle { animation: scTwinkle 4s ease-in-out infinite alternate; }
-        .sc-dust { animation: scDust 16s linear infinite; }
-        .sc-rain { animation: scRain 1.1s linear infinite; }
-        @keyframes scFlicker { 0%, 40%, 46%, 71%, 100% { opacity: 1; } 42% { opacity: .35; } 44% { opacity: .85; } 73% { opacity: .55; } 76% { opacity: .95; } }
-        @keyframes scNeon { 0%, 100% { opacity: .95; } 50% { opacity: .65; } }
-        @keyframes scFog { from { transform: translateX(-40px); } to { transform: translateX(40px); } }
-        @keyframes scFire { from { transform: scale(.95, .9); opacity: .8; } to { transform: scale(1.05, 1.12); opacity: 1; } }
-        @keyframes scTwinkle { from { opacity: .25; } to { opacity: 1; } }
-        @keyframes scDust { from { transform: translateY(0); } to { transform: translateY(-200px); } }
-        @keyframes scRain { from { transform: translateY(-80px); } to { transform: translateY(0); } }
-        @media (prefers-reduced-motion: reduce) {
-            .fs-scene * { animation: none !important; }
-        }
+        /* ===== Чат как сообщения на iPhone ===== */
+        .fullscreen-chat .fs-topbar { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; justify-items: center; align-items: center; column-gap: 6px; row-gap: 3px; padding-bottom: 8px; }
+        .fullscreen-chat .fs-left { display: contents; }
+        .fullscreen-chat .fs-back-btn { grid-column: 1; grid-row: 1; width: 40px; min-width: 40px; height: 40px; min-height: 40px; padding: 0; border-radius: 50%; font-size: 0; overflow: hidden; }
+        .fullscreen-chat .fs-back-btn::before { content: "‹"; font-size: 26px; line-height: 1; }
+        .fullscreen-chat .fs-avatar { grid-column: 2; grid-row: 1; width: 48px; height: 48px; border-radius: 50%; }
+        .fullscreen-chat .fs-char-info { grid-column: 1 / -1; grid-row: 2; max-width: 100%; text-align: center; }
+        .fullscreen-chat .fs-char-name { font: 600 15px/1.25 var(--font-ui); }
+        .fullscreen-chat .fs-char-sub { font-size: 11px; }
+        .fullscreen-chat .fs-right { grid-column: 1 / -1; grid-row: 3; gap: 6px; }
+        .fullscreen-chat .fs-pill-btn { min-width: 36px; min-height: 30px; justify-content: center; padding: 4px 10px; border-radius: 999px; font-size: 11px; }
+
+        .fullscreen-chat .fs-messages { gap: 14px; }
+        .fullscreen-chat .msg-sender { font-size: 11px; padding: 0 10px; text-shadow: 0 1px 4px rgba(0, 0, 0, .8); }
+        :root[data-theme="light"] .fullscreen-chat .msg-sender { text-shadow: none; }
+        .bubble-stack { display: flex; flex-direction: column; gap: 3px; width: 100%; }
+        .msg-wrap.bot .bubble-stack { align-items: flex-start; padding-left: 6px; }
+        .msg-wrap.user .bubble-stack { align-items: flex-end; padding-right: 6px; }
+        .fullscreen-chat .bubble-stack .msg-bubble { position: relative; width: auto; max-width: 84%; padding: 9px 14px; border: 0; border-radius: 20px; font: 400 15.5px/1.45 var(--font-ui); }
+        .bubble-stack .msg-bubble:last-child::after { content: ""; position: absolute; bottom: 0; width: 14px; height: 17px; background: inherit; }
+        .msg-wrap.bot .bubble-stack .msg-bubble:last-child::after { left: -6px; -webkit-clip-path: path("M14 0 C14 9 9 15 0 16 C6 18 11 17 14 14 Z"); clip-path: path("M14 0 C14 9 9 15 0 16 C6 18 11 17 14 14 Z"); }
+        .msg-wrap.user .bubble-stack .msg-bubble:last-child::after { right: -6px; -webkit-clip-path: path("M0 0 C0 9 5 15 14 16 C8 18 3 17 0 14 Z"); clip-path: path("M0 0 C0 9 5 15 14 16 C8 18 3 17 0 14 Z"); }
+        :root:not([data-theme="light"]) .fullscreen-chat .msg-wrap.bot .bubble-stack .msg-bubble { background: rgb(40, 31, 34); color: #f5ece8; }
+        :root:not([data-theme="light"]) .fullscreen-chat .msg-wrap.user .bubble-stack .msg-bubble { background: rgb(135, 11, 34); color: #fff6f4; }
+        :root[data-theme="light"] .fullscreen-chat .msg-wrap.bot .bubble-stack .msg-bubble { background: #e9e5e4; color: #2b2226; }
+        :root[data-theme="light"] .fullscreen-chat .msg-wrap.user .bubble-stack .msg-bubble { background: #91475b; color: #fff; }
+        .fullscreen-chat .msg-wrap.user .bubble-stack .msg-bubble * { color: inherit; }
+        .fullscreen-chat .msg-controls { gap: 5px; margin-top: 6px; padding: 0 6px; }
+        .fullscreen-chat .ctrl-btn { min-height: 30px; padding: 4px 10px; border-radius: 999px; font-size: 11px; }
+        :root:not([data-theme="light"]) .fullscreen-chat .ctrl-btn,
+        :root:not([data-theme="light"]) .fullscreen-chat .swipe-pager { background-color: rgba(18, 8, 10, .82); }
+
+        .fullscreen-chat .input-row { align-items: flex-end; gap: 8px; }
+        .fullscreen-chat .chat-textarea { min-height: 44px; padding: 11px 16px; border-radius: 22px; }
+        .fullscreen-chat .send-btn { width: 44px; min-width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50% !important; font-size: 0; display: inline-flex; align-items: center; justify-content: center; }
+        .fullscreen-chat .send-btn::after { content: "↑"; font: 700 22px/1 var(--font-ui); }
     </style>
 
 </head>
@@ -4014,27 +4076,40 @@
             }
 
             // =========================================================================
-            // АТМОСФЕРНЫЕ ФОНЫ ЧАТА (рисуются кодом, без внешних картинок)
+            // АТМОСФЕРНЫЕ ФОНЫ ЧАТА (фото лежат рядом с index.html)
             // =========================================================================
+            const SCENE_PHOTOS = {
+                asylum: 'bg-kai.jpg',
+                leo: 'bg-leo.jpg',
+                room: 'bg-room.jpg',
+                toilet: 'bg-cypher.jpg',
+                stage: 'bg-stage.jpg',
+                fireplace: 'bg-naruto.jpg',
+                mansion: 'bg-mansion.jpg',
+                camp: 'bg-dan.jpg',
+                zombie: 'bg-mark.jpg',
+                stairs: 'bg-stairs.jpg'
+            };
+
             const SCENE_BY_CHAR = {
-                'char-leo': 'dorm',
+                'char-leo': 'leo',
                 'char-kai': 'asylum',
-                'char-cypher': 'club',
-                'char-naruto': 'mansion',
+                'char-cypher': 'toilet',
+                'char-naruto': 'fireplace',
                 'char-dan-camp': 'camp',
                 'char-mark-zombie': 'zombie'
             };
 
             // Порядок важен: первое совпадение побеждает
             const SCENE_KEYWORDS = [
-                ['zombie', /зомби|апокалип|заражён|заражен|бункер|склад|постапок/],
-                ['asylum', /психиатр|психклин|клиник|палат|больниц|госпитал|лечебниц/],
+                ['zombie', /зомби|апокалип|заражён|заражен|бункер|склад|постапок|заброш|торгов/],
+                ['asylum', /психиатр|психклин|клиник|палат(?!к)|больниц|госпитал|лечебниц/],
                 ['camp', /лагер|поход|костёр|костер|палатк|сосн|(?:^|[^а-яё])лес(?:у|а|ной|ная|ном)?(?![а-яё])/],
-                ['club', /клуб|вечеринк|неон|туалет|(?:^|[^а-яё])бар(?:е|у|а)?(?![а-яё])/],
-                ['mansion', /особняк|замок|замк|поместь|усадьб|дворец|дворц/],
-                ['school', /школ|университет|колледж|аудитор|класс|лицей|академи/],
-                ['dorm', /общаг|общежит|комнат|квартир|спальн/],
-                ['street', /улиц|город|переул|крыш|дожд|подворот|метро/]
+                ['toilet', /туалет|(?:^|[^а-яё])бар(?:е|у|а)?(?![а-яё])/],
+                ['stage', /клуб|вечеринк|неон|концерт|сцен|театр|рок-групп/],
+                ['mansion', /особняк|замок|замк|поместь|усадьб|дворец|дворц|улиц|двор(?![а-яё])|снег|зим/],
+                ['stairs', /школ|университет|колледж|аудитор|класс|лицей|академи|лестниц|библиотек/],
+                ['room', /общаг|общежит|комнат|квартир|спальн/]
             ];
 
             function matchScene(text) {
@@ -4048,219 +4123,96 @@
                 const place = (session && session.sceneContext) || c.setting || '';
                 if (def && place === def.setting) return SCENE_BY_CHAR[c.id];
                 // Локацию сменили или персонаж пользовательский: подбираем по словам
-                return matchScene(place) || SCENE_BY_CHAR[c.id] || matchScene((c.trope || '') + ' ' + (c.setting || '')) || 'noir';
+                return matchScene(place) || SCENE_BY_CHAR[c.id] || matchScene((c.trope || '') + ' ' + (c.setting || '')) || 'stairs';
             }
-
-            function scRect(x, y, w, h, fill, extra) {
-                return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + fill + '" ' + (extra || '') + '/>';
-            }
-
-            function scPath(d, fill, extra) {
-                return '<path d="' + d + '" fill="' + fill + '" ' + (extra || '') + '/>';
-            }
-
-            function scCircle(x, y, r, fill, extra) {
-                return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + fill + '" ' + (extra || '') + '/>';
-            }
-
-            function scGlow(id, color, opacity) {
-                return '<radialGradient id="' + id + '"><stop offset="0" stop-color="' + color + '" stop-opacity="' + opacity + '"/><stop offset="1" stop-color="' + color + '" stop-opacity="0"/></radialGradient>';
-            }
-
-            function scSky(id, top, middle, bottom) {
-                return '<linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + top + '"/><stop offset=".55" stop-color="' + middle + '"/><stop offset="1" stop-color="' + bottom + '"/></linearGradient>';
-            }
-
-            // Детерминированные «случайные» точки: фон не меняется между открытиями
-            function scDots(count, x, y, w, h, r, fill, cls) {
-                let out = '';
-                for (let i = 0; i < count; i++) {
-                    const px = x + ((i * 97 + 31) % 101) / 101 * w;
-                    const py = y + ((i * 53 + 17) % 89) / 89 * h;
-                    const extra = cls ? 'class="' + cls + '" style="animation-delay:-' + (i % 7) * 0.6 + 's"' : '';
-                    out += scCircle(Math.round(px), Math.round(py), r * (1 + (i % 3) * 0.4), fill, extra);
-                }
-                return out;
-            }
-
-            const SCENES = {
-                // Психиатрическая клиника: коридор, плитка, мигающая лампа, фигура вдали
-                asylum: function () {
-                    let tiles = '';
-                    for (let y = 470; y < 800; y += 20 + (y - 470) / 6) tiles += scRect(0, Math.round(y), 400, 1, '#7f9488', 'opacity=".22"');
-                    for (let x = -600; x <= 1000; x += 100) tiles += '<line x1="200" y1="390" x2="' + x + '" y2="800" stroke="#7f9488" stroke-opacity=".18"/>';
-                    let doors = '';
-                    [[18, 250, 44, 360], [86, 300, 30, 235], [338, 250, 44, 360], [284, 300, 30, 235]].forEach(function (d) {
-                        doors += scRect(d[0], d[1], d[2], d[3], '#0a100e', 'stroke="#51655b" stroke-opacity=".5"') +
-                            scRect(d[0] + d[2] / 4, d[1] + 30, d[2] / 2, 26, '#8fa89a', 'opacity=".16"');
-                    });
-                    let bars = '';
-                    for (let x = 175; x <= 225; x += 12) bars += scRect(x, 268, 3, 66, '#050807');
-                    return '<defs>' + scSky('bg', '#0b1411', '#27362f', '#060908') + scGlow('lamp', '#d8ffe6', '.55') + scGlow('red', '#ff1a1a', '.55') + '</defs>' +
-                        scRect(0, 0, 400, 800, 'url(#bg)') +
-                        scPath('M0 0 L140 255 L140 465 L0 700 Z', '#1b2822') + scPath('M400 0 L260 255 L260 465 L400 700 Z', '#1b2822') +
-                        scPath('M0 700 L140 465 L260 465 L400 700 L400 800 L0 800 Z', '#121a17') + tiles +
-                        scRect(140, 255, 120, 210, '#16211d') + scRect(170, 268, 60, 66, '#6d877a', 'opacity=".55"') + bars + doors +
-                        '<g opacity=".92">' + scCircle(200, 372, 11, '#020303') + scPath('M184 466 Q186 386 200 385 Q214 386 216 466 Z', '#020303') +
-                        scCircle(196, 371, 1.6, '#ff2a2a', 'class="sc-twinkle"') + scCircle(204, 371, 1.6, '#ff2a2a', 'class="sc-twinkle"') + '</g>' +
-                        '<g class="sc-flicker">' + scRect(165, 112, 70, 8, '#e9fff1') + scCircle(200, 130, 175, 'url(#lamp)') + '</g>' +
-                        scRect(199, 0, 2, 112, '#000') + scCircle(356, 215, 70, 'url(#red)', 'class="sc-neon"') + scRect(343, 208, 26, 9, '#ff3b3b') +
-                        scPath('M30 90 l18 40 -9 22 22 48 M356 520 l-14 30 10 18 -20 44 M92 170 l-12 26 8 14', 'none', 'stroke="#030504" stroke-width="2" opacity=".8"') +
-                        scPath('M52 560 q8 -30 18 -4 q14 -6 8 16 q-8 22 -24 10 q-14 -6 -2 -22 Z M330 140 q20 -18 24 8 q10 18 -12 22 q-26 0 -12 -30 Z', '#2b0d0b', 'opacity=".65"');
-                },
-                // Комната общаги ночью: окно с огнями домов, тёплая лампа, гирлянда
-                dorm: function () {
-                    let windows = '';
-                    for (let i = 0; i < 42; i++) {
-                        windows += scRect(88 + (i % 7) * 33, 205 + Math.floor(i / 7) * 27, 11, 13, (i * 5) % 7 < 3 ? '#ffbf5e' : '#1d2038');
-                    }
-                    let bulbs = '';
-                    for (let i = 0; i < 11; i++) bulbs += scCircle(20 + i * 36, 76 + (i % 2) * 14, 4, i % 3 ? '#ffb347' : '#ff4d4d', 'class="sc-twinkle" style="animation-delay:-' + i * 0.5 + 's"');
-                    return '<defs>' + scSky('bg', '#1a0f14', '#331a16', '#0d0807') + scSky('night', '#0b1030', '#1b1a3d', '#2a1b33') + scGlow('lamp', '#ffa23a', '.65') + '</defs>' +
-                        scRect(0, 0, 400, 800, 'url(#bg)') +
-                        scRect(72, 130, 256, 250, 'url(#night)') + scCircle(286, 164, 15, '#f3e9d0', 'opacity=".85"') + windows +
-                        scRect(72, 130, 256, 250, 'none', 'stroke="#6b4433" stroke-width="9"') + scRect(197, 130, 6, 250, '#6b4433') + scRect(60, 380, 280, 14, '#744a37') +
-                        scPath('M20 110 H78 Q60 260 84 420 H20 Z M380 110 H322 Q340 260 316 420 H380 Z', '#43161b') +
-                        scPath('M0 66 Q100 105 200 80 Q300 60 400 90', 'none', 'stroke="#241512" stroke-width="2"') + bulbs +
-                        scCircle(62, 520, 190, 'url(#lamp)', 'class="sc-neon"') + scPath('M42 500 L84 500 L98 540 L28 540 Z', '#ffc778') + scRect(60, 540, 5, 62, '#1a0e0a') +
-                        scRect(0, 600, 150, 14, '#2c1a13') + scRect(205, 575, 195, 24, '#4a2430') + scRect(205, 599, 195, 66, '#2a1620') + scRect(330, 548, 60, 28, '#7d6a6a') +
-                        scRect(205, 660, 10, 80, '#140b0b') + scRect(388, 660, 10, 80, '#140b0b') +
-                        scRect(300, 430, 52, 70, '#8c3b3b', 'opacity=".6" transform="rotate(5 326 465)"') + scRect(22, 440, 40, 30, '#c9b79a', 'opacity=".35" transform="rotate(-7 42 455)"');
-                },
-                // Туалет ночного клуба: грязная плитка, красный неон, мутное зеркало, дым
-                club: function () {
-                    let grid = '';
-                    for (let y = 0; y <= 800; y += 38) grid += scRect(0, y, 400, 2, '#000', 'opacity=".6"');
-                    for (let x = 0; x <= 400; x += 38) grid += scRect(x, 0, 2, 800, '#000', 'opacity=".6"');
-                    return '<defs>' + scSky('bg', '#2a0508', '#4d0a10', '#0e0204') + scGlow('red', '#ff1a1a', '.8') + scGlow('pink', '#ff2a7a', '.5') + scGlow('smoke', '#ffb0b0', '.2') + '</defs>' +
-                        scRect(0, 0, 400, 800, 'url(#bg)') + grid +
-                        '<g class="sc-neon">' + scCircle(200, 130, 230, 'url(#red)') +
-                        '<text x="200" y="145" text-anchor="middle" font-family="Georgia, serif" font-size="58" font-weight="700" letter-spacing="8" fill="none" stroke="#ff6a6a" stroke-width="2.5">BOO</text>' +
-                        scRect(112, 166, 176, 3, '#ff3b3b') + '</g>' +
-                        scRect(84, 235, 232, 250, '#180609', 'stroke="#8b1a22" stroke-width="5"') +
-                        scPath('M100 470 L215 250 L248 250 L133 470 Z M190 470 L282 296 L296 296 L204 470 Z', '#ffd0d0', 'opacity=".07"') +
-                        scPath('M205 300 l-22 40 30 22 -40 62 M183 340 l-44 12', 'none', 'stroke="#ffc9c9" stroke-opacity=".35"') +
-                        scPath('M110 520 H290 Q282 585 200 590 Q118 585 110 520 Z', '#c9b9bb', 'opacity=".28"') + scRect(194, 495, 12, 26, '#9b8a8d') + scCircle(200, 612, 3, '#ff8f8f', 'class="sc-twinkle"') +
-                        scCircle(380, 500, 160, 'url(#pink)') +
-                        '<g class="sc-fog">' + scCircle(60, 640, 170, 'url(#smoke)') + scCircle(300, 720, 200, 'url(#smoke)') + scCircle(250, 330, 120, 'url(#smoke)') + '</g>';
-                },
-                // Старый особняк в 01:15: высокое окно, луна, тяжёлые шторы
-                mansion: function () {
-                    return '<defs>' + scSky('bg', '#080a14', '#141a2e', '#05060b') + scSky('glass', '#26375f', '#3c5384', '#1b2542') + scGlow('moon', '#cfdcff', '.6') + scGlow('candle', '#ff9b3a', '.5') + '</defs>' +
-                        scRect(0, 0, 400, 800, 'url(#bg)') +
-                        scPath('M105 500 V200 Q105 80 200 70 Q295 80 295 200 V500 Z', 'url(#glass)') +
-                        scCircle(248, 165, 85, 'url(#moon)') + scCircle(248, 165, 22, '#eef2ff') +
-                        scPath('M105 460 q30 -60 45 -150 q4 55 30 80 q-22 -6 -28 20 q-4 60 -20 110 Z', '#05060b') +
-                        scPath('M105 500 V200 Q105 80 200 70 Q295 80 295 200 V500 Z M200 70 V500 M105 230 H295 M105 365 H295 M152 98 V500 M248 98 V500', 'none', 'stroke="#05060b" stroke-width="7"') +
-                        scPath('M40 40 H118 Q96 250 128 560 H40 Z M360 40 H282 Q304 250 272 560 H360 Z', '#1d0b14') +
-                        scPath('M60 45 Q56 300 66 555 M88 45 Q80 300 98 555 M340 45 Q344 300 334 555 M312 45 Q320 300 302 555', 'none', 'stroke="#000" stroke-width="5" opacity=".5"') +
-                        scPath('M118 500 L282 500 L390 800 L10 800 Z', '#8aa3e0', 'opacity=".1"') +
-                        scRect(0, 560, 400, 6, '#242a42') + scRect(14, 180, 52, 70, '#0b0b12', 'stroke="#5c4a34" stroke-width="4"') + scRect(342, 280, 46, 62, '#0b0b12', 'stroke="#5c4a34" stroke-width="4"') +
-                        '<g class="sc-flicker">' + scCircle(46, 505, 95, 'url(#candle)') + scPath('M46 488 q9 14 0 22 q-9 -8 0 -22 Z', '#ffd58a') + '</g>' + scRect(42, 510, 8, 50, '#cfc3ad') +
-                        '<g class="sc-dust">' + scDots(26, 110, 380, 180, 560, 1, '#dfe7ff', '') + '</g>';
-                },
-                // Летний лагерь ночью: звёзды, сосны, домик и костёр
-                camp: function () {
-                    function pine(x, base, h, color) {
-                        const w = h * 0.24;
-                        return scPath('M' + x + ' ' + (base - h) + ' L' + (x + w * 0.6) + ' ' + (base - h * 0.6) + ' L' + (x + w * 0.35) + ' ' + (base - h * 0.6) + ' L' + (x + w) + ' ' + (base - h * 0.28) + ' L' + (x + w * 0.55) + ' ' + (base - h * 0.28) + ' L' + (x + w * 1.3) + ' ' + base + ' L' + (x - w * 1.3) + ' ' + base + ' L' + (x - w * 0.55) + ' ' + (base - h * 0.28) + ' L' + (x - w) + ' ' + (base - h * 0.28) + ' L' + (x - w * 0.35) + ' ' + (base - h * 0.6) + ' L' + (x - w * 0.6) + ' ' + (base - h * 0.6) + ' Z', color);
-                    }
-                    let far = '';
-                    for (let i = 0; i < 11; i++) far += pine(i * 42 - 6, 560, 130 + (i * 47) % 80, '#0b2128');
-                    return '<defs>' + scSky('bg', '#050b1f', '#12333f', '#061009') + scGlow('fire', '#ff7a1a', '.75') + scGlow('moon', '#fff3c9', '.45') + '</defs>' +
-                        scRect(0, 0, 400, 800, 'url(#bg)') + scDots(60, 0, 0, 400, 340, 0.9, '#ffffff', 'sc-twinkle') +
-                        scCircle(74, 130, 70, 'url(#moon)') + scCircle(74, 130, 20, '#fff4d2') + far +
-                        scRect(0, 558, 400, 242, '#07130d') +
-                        scRect(262, 470, 100, 92, '#24160f') + scPath('M250 472 L312 420 L374 472 Z', '#120b08') + scRect(284, 498, 26, 24, '#ffc35c', 'class="sc-neon"') +
-                        pine(26, 700, 380, '#040c08') + pine(390, 720, 420, '#040c08') + pine(82, 610, 220, '#06120d') +
-                        scCircle(190, 665, 180, 'url(#fire)', 'class="sc-neon"') +
-                        scPath('M190 592 q40 45 22 72 q-22 24 -46 0 q-16 -28 24 -72 Z', '#ff6a14', 'class="sc-fire"') +
-                        scPath('M191 622 q20 24 9 40 q-11 11 -22 0 q-8 -16 13 -40 Z', '#ffd35a', 'class="sc-fire" style="animation-delay:-.6s"') +
-                        scPath('M150 668 L232 686 M232 668 L150 686', 'none', 'stroke="#3a2012" stroke-width="9" stroke-linecap="round"') +
-                        '<g class="sc-dust">' + scDots(14, 140, 640, 100, 300, 1.1, '#ffb056', '') + '</g>';
-                },
-                // Зомби-апокалипсис: заколоченное окно, щели света, руки за досками, пыль
-                zombie: function () {
-                    function hand(x, y, rot) {
-                        return scPath('M-14 40 L-16 8 L-30 -14 L-22 -18 L-11 0 L-13 -34 L-5 -35 L-2 -4 L2 -42 L10 -40 L8 -3 L17 -32 L24 -29 L15 6 L12 40 Z', '#07080a', 'transform="translate(' + x + ' ' + y + ') rotate(' + rot + ')"');
-                    }
-                    function plank(x, y, w, rot) {
-                        return '<g transform="rotate(' + rot + ' ' + (x + w / 2) + ' ' + (y + 17) + ')">' + scRect(x, y, w, 34, '#3d2c1c', 'stroke="#140d07" stroke-width="2"') +
-                            scCircle(x + 14, y + 17, 3, '#8e8678') + scCircle(x + w - 14, y + 17, 3, '#8e8678') + '</g>';
-                    }
-                    return '<defs>' + scSky('bg', '#15170d', '#2c2a17', '#0a0905') + scSky('out', '#7d7a3a', '#a0702c', '#3b1c10') + scGlow('torch', '#d7e58a', '.28') + '</defs>' +
-                        scRect(0, 0, 400, 800, 'url(#bg)') +
-                        scRect(78, 160, 244, 230, 'url(#out)', 'class="sc-neon"') + hand(145, 300, -14) + hand(262, 258, 18) +
-                        scRect(78, 160, 244, 230, 'none', 'stroke="#1b140c" stroke-width="12"') +
-                        plank(58, 182, 284, -6) + plank(64, 250, 276, 5) + plank(55, 322, 288, -3) + plank(70, 356, 262, 9) +
-                        scPath('M90 390 L10 800 L110 800 L150 390 Z M230 390 L260 800 L350 800 L285 390 Z', '#e0c474', 'opacity=".09"') +
-                        scRect(0, 590, 96, 84, '#2e2214', 'stroke="#0d0904" stroke-width="4"') + scRect(14, 520, 68, 70, '#3a2b19', 'stroke="#0d0904" stroke-width="4"') + scRect(305, 610, 95, 100, '#2b2013', 'stroke="#0d0904" stroke-width="4"') +
-                        scPath('M0 590 L96 674 M96 590 L0 674 M305 610 L400 710 M400 610 L305 710', 'none', 'stroke="#0d0904" stroke-width="3"') +
-                        scPath('M348 230 q14 22 2 38 q22 4 12 28 l-6 52 -7 -48 q-24 -4 -12 -28 q-8 -22 11 -42 Z', '#5e0b08', 'opacity=".85"') +
-                        scPath('M20 150 q30 -14 34 14 q22 14 -6 26 q-4 30 -22 8 q-32 -8 -6 -48 Z', '#4a0806', 'opacity=".75"') +
-                        scCircle(120, 520, 190, 'url(#torch)', 'class="sc-flicker"') +
-                        '<g class="sc-dust">' + scDots(45, 20, 200, 360, 780, 0.9, '#e9dcae', '') + '</g>';
-                },
-                // Школа или университет вечером: доска, окна, парты
-                school: function () {
-                    let desks = '';
-                    [[30, 600, 90], [280, 600, 90], [-10, 690, 130], [270, 690, 140]].forEach(function (d) {
-                        desks += scRect(d[0], d[1], d[2], 12, '#3a2a24') + scRect(d[0] + 8, d[1] + 12, 5, 55, '#120d0c') + scRect(d[0] + d[2] - 13, d[1] + 12, 5, 55, '#120d0c');
-                    });
-                    return '<defs>' + scSky('bg', '#141a22', '#222b33', '#090b0e') + scSky('sunset', '#3b2b52', '#b8484a', '#e59152') + scGlow('sun', '#ffb36b', '.35') + '</defs>' +
-                        scRect(0, 0, 400, 800, 'url(#bg)') +
-                        scRect(16, 130, 80, 230, 'url(#sunset)') + scRect(304, 130, 80, 230, 'url(#sunset)') +
-                        scPath('M16 130 H96 V360 H16 Z M56 130 V360 M16 245 H96 M304 130 H384 V360 H304 Z M344 130 V360 M304 245 H384', 'none', 'stroke="#0c0f13" stroke-width="6"') +
-                        scRect(116, 190, 168, 140, '#14291f', 'stroke="#5a4130" stroke-width="7"') +
-                        scPath('M132 220 H220 M132 240 H250 M132 262 H190 M205 295 l18 -22 18 22 Z', 'none', 'stroke="#d8e4d8" stroke-opacity=".35" stroke-width="2"') +
-                        scPath('M96 360 L240 800 L60 800 L16 360 Z', '#ff9d62', 'opacity=".09"') + scCircle(30, 300, 190, 'url(#sun)') + desks;
-                },
-                // Ночная улица под дождём
-                street: function () {
-                    let city = '';
-                    [[0, 210, 90], [88, 290, 64], [150, 170, 80], [228, 320, 62], [288, 230, 112]].forEach(function (b) {
-                        city += scRect(b[0], b[1], b[2], 600 - b[1], '#0b0b12');
-                        for (let i = 0; i < 12; i++) city += scRect(b[0] + 10 + (i % 3) * ((b[2] - 28) / 2), b[1] + 18 + Math.floor(i / 3) * 42, 8, 14, (i * 7 + b[0]) % 5 < 2 ? '#ffb45e' : '#1b1c2b');
-                    });
-                    let rain = '';
-                    for (let i = 0; i < 90; i++) {
-                        const x = (i * 97) % 420;
-                        const y = (i * 61) % 880;
-                        rain += 'M' + x + ' ' + y + ' l-6 22 ';
-                    }
-                    return '<defs>' + scSky('bg', '#10101f', '#2b1424', '#08070b') + scGlow('red', '#ff1a1a', '.6') + scGlow('blue', '#3a7bff', '.35') + '</defs>' +
-                        scRect(0, 0, 400, 800, 'url(#bg)') + city + scRect(0, 600, 400, 200, '#0d0c13') +
-                        scCircle(318, 350, 130, 'url(#red)', 'class="sc-neon"') + scRect(306, 320, 22, 84, '#ff3b3b', 'class="sc-flicker"') + scCircle(40, 470, 120, 'url(#blue)') +
-                        scPath('M300 610 h34 l-8 150 h-18 Z', '#ff2a2a', 'opacity=".28"') + scPath('M24 610 h30 l-6 120 h-16 Z', '#4a86ff', 'opacity=".22"') +
-                        scPath(rain, 'none', 'class="sc-rain" stroke="#b9c8ff" stroke-opacity=".28"');
-                },
-                // Общий нуар: красный свет сквозь жалюзи и силуэт
-                noir: function () {
-                    let blinds = '';
-                    for (let y = 90; y < 470; y += 34) blinds += scPath('M60 ' + (y + 40) + ' L360 ' + (y - 30) + ' L360 ' + (y - 14) + ' L60 ' + (y + 56) + ' Z', '#ff1a1a', 'opacity=".2"');
-                    return '<defs>' + scSky('bg', '#170406', '#33070a', '#070303') + scGlow('red', '#ff1a1a', '.55') + scGlow('smoke', '#ffd0d0', '.13') + '</defs>' +
-                        scRect(0, 0, 400, 800, 'url(#bg)') + scCircle(300, 200, 280, 'url(#red)', 'class="sc-neon"') + blinds +
-                        scCircle(105, 440, 48, '#050202') + scPath('M0 800 Q8 520 105 490 Q205 515 222 800 Z', '#050202') +
-                        '<g class="sc-fog">' + scCircle(120, 650, 200, 'url(#smoke)') + scCircle(320, 420, 160, 'url(#smoke)') + '</g>';
-                }
-            };
 
             function applyChatScene(c, session) {
                 const box = document.getElementById('fsScene');
                 if (!box) return;
                 const key = pickScene(c, session);
-                // Не перерисовываем без нужды, чтобы анимации не начинались заново
                 if (box.dataset.scene === key) return;
                 box.dataset.scene = key;
-                const art = SCENES[key]() +
-                    '<defs><linearGradient id="veil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset=".5" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient></defs>' +
-                    scRect(0, 0, 400, 800, 'url(#veil)');
-                // Свои имена градиентов у каждой сцены, чтобы они не пересекались
-                box.innerHTML = '<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">' +
-                    art.replace(/id="(\w+)"/g, 'id="sc-' + key + '-$1"').replace(/url\(#(\w+)\)/g, 'url(#sc-' + key + '-$1)') + '</svg>';
+                box.innerHTML = '';
+                const img = document.createElement('img');
+                img.alt = '';
+                img.decoding = 'async';
+                // Если фото не загрузилось, остаётся бордовый фон
+                img.onerror = function () { img.remove(); };
+                img.src = SCENE_PHOTOS[key];
+                box.appendChild(img);
             }
 
-            function renderFullscreenChat() {
+            // Длинный пост делится на «пузыри» по абзацам, не разрывая *действия* и «речь»
+            function splitIntoBubbles(text) {
+                const parts = String(text || '').split(/\n\s*\n/);
+                const out = [];
+                let buffer = '';
+                parts.forEach(function (part) {
+                    buffer = buffer ? buffer + '\n\n' + part : part;
+                    const stars = (buffer.match(/\*/g) || []).length;
+                    const open = (buffer.match(/«/g) || []).length;
+                    const close = (buffer.match(/»/g) || []).length;
+                    if (stars % 2 === 0 && open <= close) {
+                        if (buffer.trim()) out.push(buffer.trim());
+                        buffer = '';
+                    }
+                });
+                if (buffer.trim()) out.push(buffer.trim());
+                return out.length ? out : [''];
+            }
+
+            // Живая человеческая речь: общие правила и свой юмор у каждого готового персонажа.
+            // Тексты короткие специально: бесплатный сервер обрезает длинные запросы.
+            function getVoiceRule(c) {
+                const base = 'ЖИВАЯ РЕЧЬ: говори как настоящий человек: разговорно, с паузами и обрывами. Цепляйся за слова игрока, шути из ситуации. Вкусно: одна меткая фраза или неожиданная деталь, цепляющий конец. Без шаблонов («повисла пауза», «пробует слово на вкус», «смакуя каждое слово», «смотрит так, будто…») и повторов прошлых жестов.';
+                const own = {
+                    'char-leo': ' Юмор: ноешь и подкалываешь с невинной улыбочкой. Слова простые, студенческие; никаких «стратегический» и канцелярщины.',
+                    'char-kai': ' Юмор: тихий, жутковатый, странное говоришь по-детски буднично. Не призывай к насилию и не описывай вред себе или другим.',
+                    'char-cypher': ' Юмор: ядовитый ленивый сарказм с флиртом.',
+                    'char-naruto': ' Юмор: ворчишь с каменным лицом.',
+                    'char-dan-camp': ' Юмор: тараторишь, восторженно несёшь чушь и сам веришь.',
+                    'char-mark-zombie': ' Юмор: сухой чёрный, конец света как бытовое неудобство.'
+                };
+                const swear = (c.id === 'char-cypher' && state.tone !== 'literary')
+                    ? ' Мат у тебя сочный и меткий, но редкий: не больше 1–2 раз за пост и только в тему (злость, издёвка, удар в конце).'
+                    : '';
+                return base + (own[c.id] || '') + swear;
+            }
+
+            // Молодёжный сленг: названные персонажи и пользовательские персонажи до 20 лет включительно
+            function getSlangRule(c) {
+                const base = 'СЛЕНГ: только в речи, естественно, 1–2 слова на пост: ';
+                const own = {
+                    'char-leo': 'типа, короче, чел, кринж, жиза.',
+                    'char-cypher': 'кринж, ред флаг, душнила.',
+                    'char-dan-camp': 'вайб, кайф, имба, палево.',
+                    'char-kai': 'очень редко, не в каждом посте; жуткая детская манера важнее.'
+                };
+                if (own[c.id]) return base + own[c.id];
+                if (DEFAULT_CHARACTERS.some(function (d) { return d.id === c.id; })) return '';
+                const age = parseInt(String(c.age || '').match(/\d+/), 10);
+                return age > 0 && age <= 20 ? base + 'кринж, вайб, жиза, краш, душнить.' : '';
+            }
+
+            // Укорачивает текст по границе предложения или слова
+            function clipText(text, max) {
+                const t = String(text || '').replace(/\s+/g, ' ').trim();
+                if (t.length <= max) return t;
+                const cut = t.slice(0, max);
+                const stop = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '));
+                if (stop > max * 0.6) return cut.slice(0, stop + 1);
+                return cut.slice(0, Math.max(cut.lastIndexOf(' '), 1)) + '…';
+            }
+
+            // Оставляет конец длинной реплики: там самое свежее
+            function clipTail(text, max) {
+                const t = String(text || '').replace(/\s+/g, ' ').trim();
+                if (t.length <= max) return t;
+                const cut = t.slice(t.length - max);
+                return '…' + cut.slice(cut.indexOf(' ') + 1);
+            }
+
+function renderFullscreenChat() {
                 const c = state.characters.find(function (item) { return item.id === state.activeCharId; }) || DEFAULT_CHARACTERS[0];
                 if (!c) return;
                 const session = ensureChatSession(c.id);
@@ -4353,7 +4305,7 @@
                     return [
                         '<div class="msg-wrap ' + alignClass + '">',
                             '<div class="msg-sender"><span>' + escapeHtml(senderName) + '</span></div>',
-                            '<div class="msg-bubble">' + formatRpText(m.text) + '</div>',
+                            '<div class="bubble-stack">' + splitIntoBubbles(m.text).map(function (part) { return '<div class="msg-bubble">' + formatRpText(part) + '</div>'; }).join('') + '</div>',
                             (m.role === 'bot' && (m.obida || m.impact)) ? ('<div class="msg-hint" style="font-size:12px;color:var(--text-muted);margin:-2px 4px 8px;">' + escapeHtml([m.obida, m.impact].filter(Boolean).join(' · ')) + '</div>') : '',
                             '<div class="msg-controls">',
                                 swipePagerHtml,
@@ -4883,7 +4835,7 @@
                 const timeoutId = setTimeout(function () {
                     timedOut = true;
                     if (currentAbortController) currentAbortController.abort();
-                }, isDefaultModelMode() ? 150000 : 28000);
+                }, isDefaultModelMode() ? 150000 : 90000);
 
                 const typingBar = document.getElementById('chatTypingBar');
                 const typingText = document.getElementById('typingText');
@@ -4897,74 +4849,102 @@
                 scrollMessagesToBottom(true);
 
                 const toneRules = {
-                    realistic: 'ЖИВОЙ РЕАЛИЗМ С МАТОМ: в прямой речи («в кавычках») персонаж матерится так, как в реальной жизни, по характеру и по ситуации: в эмоциях, в ссоре, при раздражении, иногда в шутку. В авторских описаниях (*в звёздочках*) мат не используй. Лексикон строго по характеру персонажа.',
-                    literary: 'ЛИТЕРАТУРНЫЙ / БЕЗ МАТА: полностью исключи нецензурную лексику как в действиях, так и в прямой речи. Передавай эмоции через интонацию, паузы, взгляд и точные слова в характере персонажа.',
-                    crisis: 'КРИЗИСНЫЙ РЕЖИМ: усиливай эмоциональный накал сцены — при высоком раздражении или страхе персонаж говорит резче и может сорваться на грубость, но в спокойные моменты держит свой естественный голос.'
+                    realistic: 'МАТ: только изредка, в острые моменты, и только в речи.',
+                    literary: 'МАТ запрещён полностью.',
+                    crisis: 'При сильном раздражении или страхе говори резче, можно грубо.'
                 };
 
-                const responseStyleRules = {
-                    cinematic: 'ФОРМАТ ПОДАЧИ — КИНЕМАТОГРАФИЧНЫЙ РЕАЛИЗМ: пиши живые, сбалансированные посты на 2–3 абзаца, сочетая точные детали языка тела, паузы, обстановку и естественную прямую речь.',
-                    dynamic: 'ФОРМАТ ПОДАЧИ — ДИНАМИЧНЫЙ ЧАТ-РИТМ: пиши коротко, хлёстко и быстро (1 компактный абзац, 3–5 предложений максимум). Живой темп переписки без длинных литературных описаний.',
-                    noir: 'ФОРМАТ ПОДАЧИ — ЛИТЕРАТУРНЫЙ DARK-НУАР: глубокая, атмосферная художественная проза (2–3 абзаца) с акцентом на свет, тени, звуки локации, внутреннее напряжение и психологические полутона.',
-                    raw: 'ФОРМАТ ПОДАЧИ — ЖЁСТКИЙ / НАПРЯЖЁННЫЙ: колючая, прямолинейная подача без сглаживания углов, резкие реакции на провокации и давление, суровый тон.'
+const responseStyleRules = {
+                    cinematic: 'ДЛИНА: реакция на слова игрока и ещё 2–4 предложения.',
+                    dynamic: 'ДЛИНА: коротко и хлёстко, 2–4 предложения.',
+                    noir: 'ДЛИНА: 2–4 предложения в духе нуара: свет, тени, звук.',
+                    raw: 'ДЛИНА: 2–4 предложения, жёстко и прямо.'
+                };
+
+                const modifierRules = {
+                    harder: 'ИГРОК ПРОСИТ ЖЁСТЧЕ: резче и напряжённее.',
+                    longer: 'ИГРОК ПРОСИТ ДЛИННЕЕ: 3–4 абзаца, это важнее правила длины.',
+                    no_ooc: 'БЕЗ OOC: никаких комментариев вне роли.'
                 };
 
                 const povStyleRules = {
-                    third: 'ЛИЦО ПОВЕСТВОВАНИЯ — ОТ 3-ГО ЛИЦА («Он / Она / ' + c.name + '»): все действия в *звёздочках* пиши строго в третьем лице (например: *' + c.name + ' медленно поднимает взгляд...* «Чего тебе?»).',
-                    first: 'ЛИЦО ПОВЕСТВОВАНИЯ — ОТ 1-ГО ЛИЦА («Я»): все действия в *звёздочках* пиши строго от первого лица (например: *Я медленно поднимаю взгляд...* «Чего тебе?»).'
+                    third: 'Действия в *звёздочках* от 3-го лица, речь в «кавычках».',
+                    first: 'Действия в *звёздочках* от 1-го лица («Я»), речь в «кавычках».'
                 };
 
-                const playerProfileText = [
-                    'Имя игрока: ' + player.name,
-                    player.ageGender ? ('Возраст/пол: ' + player.ageGender) : '',
-                    player.build ? ('Рост/телосложение: ' + player.build) : '',
-                    player.appearance ? ('Внешность и одежда: ' + player.appearance) : '',
-                    player.habits ? ('Привычки и характер: ' + player.habits) : '',
-                    player.backstory ? ('Роль в сюжете: ' + player.backstory) : ''
-                ].filter(Boolean).join('\n');
+                // Бесплатный сервер обрезает длинные запросы, поэтому для него есть общий лимит в знаках
+                const compact = isDefaultModelMode();
+                const REQUEST_LIMIT = compact ? 4000 : 14000;
 
-                const memoryDump = (session.memories || []).slice(0, 25).map(function (m, i) {
-                    return (i + 1) + '. [' + (m.tag || 'Факт') + (m.impact ? ' | ' + m.impact : '') + '] ' + m.fact;
-                }).join('\n') || 'Пока нет записей.';
+                const playerProfileText = clipText([
+                    player.name,
+                    player.ageGender,
+                    player.appearance,
+                    player.habits
+                ].filter(Boolean).join('; '), compact ? 220 : 600);
+
+                const memoryDump = clipText((session.memories || []).slice(0, compact ? 5 : 25).map(function (m) {
+                    return '• ' + m.fact;
+                }).join(' '), compact ? 300 : 2000);
 
                 const evalState = evaluateEmotionalTriggers(c.id, session);
-                const activeTriggersDump = evalState.triggers.length > 0
-                    ? evalState.triggers.map(function (t) { return '- ' + t.title + ': ' + t.desc; }).join('\n')
-                    : '- Активных пороговых срывов нет, но соблюдай естественную инерцию настроения.';
 
                 let previousVariantsNote = '';
                 if (swipeTargetIdx !== null && session.messages[swipeTargetIdx]) {
-                    const prevList = session.messages[swipeTargetIdx].variants || [session.messages[swipeTargetIdx].text];
-                    previousVariantsNote = 'ИГРОК СВАЙПНУЛ ПРЕДЫДУЩИЙ ОТВЕТ И ЖДЁТ ДРУГОЙ ВАРИАНТ РАЗВИТИЯ СЦЕНЫ! Не повторяй формулировки из прошлых вариантов:\n' +
-                        prevList.slice(-3).map(function (v, k) { return 'Вариант ' + (k + 1) + ': ' + v.slice(0, 220) + '...'; }).join('\n');
+                    previousVariantsNote = 'Игрок свайпнул ответ: напиши совсем другой вариант, не начинай как: ' + clipText(session.messages[swipeTargetIdx].text, 120);
                 }
-
-                const systemPrompt = [
-                    'Ты отыгрываешь персонажа ' + c.name + ' в текстовой ролевой игре. Пиши по-русски.',
-                    'Сеттинг: ' + (session.sceneContext || c.setting) + '.',
-                    'Характер и биография: ' + (c.persona || c.bio),
-                    c.speechStyle ? ('Манера речи: ' + c.speechStyle) : '',
-                    'Профиль игрока: ' + playerProfileText,
-                    'Лицо повествования: ' + (povStyleRules[state.povStyle] || povStyleRules.third),
-                    'ПАМЯТЬ О ЭТОМ ИГРОКЕ (учитывай, новых фактов не выдумывай):\n' + memoryDump,
-                    'ПРАВИЛА ОТВЕТА: 1) Первой фразой реагируй на последнее сообщение игрока: на его слова и действия. 2) Затем 2-4 предложения: действия в *звёздочках*, речь в «кавычках». 3) Не выходи из роли. 4) Откровенный сексуальный контент запрещён; насилие только художественное.',
-                    'ЧУВСТВА: тёплые, внимательные, смешные или уважительные слова игрока повышают love, trust и interest на 2-10. Грубость, унижение, пренебрежение или угрозы повышают irritation на 5-12 и снижают trust и love на 3-10. Нейтральные реплики дают 0-2. Значения deltas от -12 до +12.',
-                    'Верни строго JSON без пояснений и без markdown: {"reply": "текст ответа персонажа", "thought": "1 короткая фраза личных мыслей персонажа, в reply не попадает", "memory_note": "короткий факт для памяти, только если есть важное: имя, обещание, конфликт, секрет; иначе пустая строка", "memory_tag": "Факт", "offense_detected": false, "offense_reason": "", "deltas": {"love": 0, "irritation": 0, "lust": 0, "fear": 0, "trust": 0, "interest": 0}}',
-                    'Если игрок оскорбил или обидел персонажа, поставь offense_detected: true и кратко опиши причину в offense_reason.'
-                ].filter(Boolean).join('\n');
 
                 const historySlice = (swipeTargetIdx !== null
                     ? session.messages.slice(0, swipeTargetIdx)
                     : session.messages
                 ).slice(-14);
 
-                const lastPlayerMsg = historySlice.slice().reverse().find(function (m) { return m.role === 'user'; });
+                let lastPlayerPos = -1;
+                historySlice.forEach(function (m, i) { if (m.role === 'user') lastPlayerPos = i; });
+                const lastPlayerMsg = lastPlayerPos >= 0 ? historySlice[lastPlayerPos] : null;
                 const INSULT_RE = /(дура|дурак|идиот|тупая|тупой|тупица|кретин|урод|дебил|заткнись|отвали|пошла вон|пошёл вон|ненавижу тебя|мерзк|противн|овца|шлюха|сука)/i;
                 const playerInsulted = !!(lastPlayerMsg && INSULT_RE.test(lastPlayerMsg.text));
-                const lastPlayerLine = lastPlayerMsg ? ('\n\nПОСЛЕДНЕЕ СООБЩЕНИЕ ИГРОКА (ответь именно на него): ' + lastPlayerMsg.text + (playerInsulted ? '\n\nВНИМАНИЕ: игрок только что оскорбил персонажа. В первой фразе покажи обиду, холод или злость, не делай вид, что ничего не произошло.' : '')) : '';
-                const conversationPrompt = historySlice.map(function (m) {
-                    return (m.role === 'user' ? player.name : c.name) + ': ' + m.text;
-                }).join('\n\n') + lastPlayerLine + '\n\nНапиши ответ от лица ' + c.name + ' строго в формате JSON по правилам из инструкции.';
+
+                // Последнее сообщение игрока стоит в самом начале запроса, чтобы не потеряться
+                const playerLine = lastPlayerMsg
+                    ? 'ИГРОК СЕЙЧАС СКАЗАЛ: «' + clipText(lastPlayerMsg.text, compact ? 700 : 3000) + '»\nПервая реплика персонажа — прямой ответ на эти слова.' + (playerInsulted ? ' Это оскорбление: покажи обиду, холод или злость.' : '')
+                    : '';
+
+                const systemPrompt = [
+                    playerLine,
+                    'Ты играешь персонажа ' + c.name + ' в ролевой игре. По-русски. Из роли не выходи, за игрока не пиши.',
+                    'Место: ' + clipText(session.sceneContext || c.setting, 120) + '.',
+                    'Характер: ' + clipText(c.persona || c.bio, compact ? 750 : 3000),
+                    c.speechStyle ? ('Речь: ' + clipText(c.speechStyle, compact ? 320 : 1000)) : '',
+                    'Игрок: ' + playerProfileText,
+                    memoryDump ? ('Память: ' + memoryDump) : '',
+                    povStyleRules[state.povStyle] || povStyleRules.third,
+                    responseStyleRules[state.responseStyle] || responseStyleRules.cinematic,
+                    toneRules[state.tone] || toneRules.realistic,
+                    getVoiceRule(c),
+                    getSlangRule(c),
+                    modifierRules[modifier] || '',
+                    previousVariantsNote,
+                    'Откровенный сексуальный контент запрещён; насилие только художественное.',
+                    'Ответ строго JSON без markdown: {"reply":"...","thought":"мысль персонажа","memory_note":"важный факт или пусто","memory_tag":"Факт","offense_detected":false,"offense_reason":"","deltas":{"love":0,"irritation":0,"lust":0,"fear":0,"trust":0,"interest":0}}',
+                    'deltas от -12 до 12: тепло повышает love/trust/interest, грубость повышает irritation; при обиде offense_detected true и причина.'
+                ].filter(Boolean).join('\n');
+
+                // История: от новых реплик к старым, сколько помещается в лимит
+                const closing = '\n\nОтветь за ' + c.name + ' на последние слова игрока. Только JSON.';
+                let room = Math.max(450, REQUEST_LIMIT - systemPrompt.length - closing.length - 100);
+                const lines = [];
+                for (let i = historySlice.length - 1; i >= 0 && room > 80; i--) {
+                    const m = historySlice[i];
+                    const who = (m.role === 'user' ? player.name : c.name) + ': ';
+                    // Последние слова игрока уже стоят в начале запроса
+                    if (i === lastPlayerPos) { lines.unshift(who + '(слова из начала запроса)'); room -= who.length + 30; continue; }
+                    const piece = who + clipTail(m.text, Math.min(room - who.length, compact ? 600 : 4000));
+                    lines.unshift(piece);
+                    room -= piece.length + 2;
+                }
+                const conversationPrompt = lines.join('\n\n') + closing;
+
 
                 try {
                     const rawResponse = await callLlmBackend(systemPrompt, conversationPrompt, myCtrl.signal);
@@ -4984,7 +4964,11 @@
                     } catch (parseErr) {
                         const match = cleanedJson.match(/\{[\s\S]*\}/);
                         if (match) {
-                            try { parsed = JSON.parse(match[0]); } catch (e2) { parsed = null; }
+                            try { parsed = JSON.parse(match[0]); } catch (e2) {
+                                try {
+                                    parsed = JSON.parse(match[0].replace(/"(?:[^"\\]|\\.)*"/g, function (s) { return s.replace(/\n/g, '\\n').replace(/[\r\t]/g, ' '); }));
+                                } catch (e3) { parsed = null; }
+                            }
                         }
                     }
 
@@ -5835,7 +5819,7 @@
                 try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
                 const tg = window.Telegram && window.Telegram.WebApp;
                 if (tg) {
-                    const bg = t === 'dark' ? '#0A0A0A' : '#F6F1EE';
+                    const bg = t === 'dark' ? '#0A0405' : '#F6F1EE';
                     try {
                         if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor(bg);
                         if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor(bg);
@@ -6055,7 +6039,7 @@
                 const pairs = [
                     ['fsResponseStyleSelector', function (v) { state.responseStyle = v; try { localStorage.setItem(STORAGE_KEYS.RESPONSE_STYLE, v); } catch (e) {} }],
                     ['fsToneSelector', function (v) { state.tone = v; try { localStorage.setItem(STORAGE_KEYS.TONE, v); } catch (e) {} }],
-                    ['fsPovStyleSelector', function (v) { state.povStyle = v; }]
+                    ['fsPovStyleSelector', function (v) { state.povStyle = v; try { localStorage.setItem(STORAGE_KEYS.POV_STYLE, v); } catch (e) {} }]
                 ];
                 pairs.forEach(function (pair) {
                     const el = document.getElementById(pair[0]);
@@ -6086,8 +6070,8 @@
                 try {
                     tg.ready();
                     tg.expand();
-                    if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor('#0A0A0A');
-                    if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#0A0A0A');
+                    if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor('#0A0405');
+                    if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor('#0A0405');
                 } catch (e) {}
             })();
 
