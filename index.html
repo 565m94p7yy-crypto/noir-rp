@@ -4522,7 +4522,7 @@ function renderFullscreenChat() {
             ];
 
             function providerLabel(p) {
-                if (p === 'igseek') return 'IGseek';
+                if (p === 'igseek') return 'Сервер нейросети';
                 return p === 'gemini' ? 'Gemini' : p === 'openrouter' ? 'OpenRouter' : p === 'ailoot' ? 'Ailoot' : 'сервер нейросети';
             }
 
@@ -4570,12 +4570,33 @@ function renderFullscreenChat() {
                 return 'HTTP_ERROR';
             }
 
+            function status403(err) { return Number(err && err.status) === 403; }
+
+            // Можно ли повторить запрос автоматически: пустой или оборванный ответ, перегрузка, сбой сети
+            function isRetryableApiError(err) {
+                if (!err || err.name === 'AbortError') return false;
+                const code = err.code || err.message || '';
+                const d = String(err.detail || '').toLowerCase();
+                if (code === 'EMPTY_REPLY' || code === 'CUT_REPLY' || code === 'SERVER_DOWN' || code === 'NETWORK') return true;
+                return code === 'HTTP_ERROR' && /temporar|unavailable|overload|try again|прервалось|недоступен/.test(d);
+            }
+
             // Единая функция: любая ошибка нейросети -> понятный текст для пользователя
             function describeApiError(err) {
                 if (!err) return 'неизвестная ошибка';
                 const code = err.code || err.message || '';
                 const prov = providerLabel(err.provider);
                 const tail = err.detail ? ' (' + err.detail + ')' : '';
+                // Встроенная нейросеть идёт через наш воркер: свои понятные тексты
+                if (err.provider === 'igseek') {
+                    const d = String(err.detail || '').toLowerCase();
+                    if (code === 'EMPTY_REPLY' || code === 'CUT_REPLY') return 'нейросеть не успела прислать ответ. Нажми «Свайпнуть» или отправь сообщение ещё раз';
+                    if (code === 'BAD_KEY') return 'сервер нейросети не принял ключ ApiMira (401). Проверь секрет APIMIRA_API_KEY в настройках воркера Cloudflare';
+                    if (code === 'NO_CREDITS') return 'на балансе ApiMira закончились деньги (402). Пополни баланс в кабинете ApiMira';
+                    if (status403(err)) return 'сервер нейросети отказал в доступе (403)' + tail;
+                    if (code === 'RATE_LIMIT') return 'слишком много запросов подряд (429). Подожди минуту и попробуй снова';
+                    if (code === 'SERVER_DOWN' || /temporar|unavailable|overload|try again/.test(d)) return 'сервер нейросети сейчас перегружен. Подожди минуту и попробуй ещё раз';
+                }
                 switch (code) {
                     case 'NO_INTERNET':
                         return 'нет интернета на устройстве. Проверь подключение к сети и попробуй ещё раз';
@@ -4600,7 +4621,7 @@ function renderFullscreenChat() {
                     case 'NO_CUSTOM_URL':
                         return 'для режима «Свой URL» укажи адрес API в ⚙ Настройках';
                     case 'EMPTY_REPLY':
-                        return 'модель вернула ответ не в формате JSON. Попробуй ещё раз или смени модель';
+                        return 'нейросеть прислала пустой ответ. Нажми «Свайпнуть» или отправь сообщение ещё раз';
                     case 'HTTP_ERROR':
                         return prov + ' вернул ошибку ' + (err.status || '') + tail;
                     default:
@@ -4719,10 +4740,26 @@ function renderFullscreenChat() {
                     try { reader.cancel(); } catch (e) {}
                 }
 
-                if (!text.trim() && serverError) {
-                    throw makeApiError('HTTP_ERROR', 'igseek', 0, String(serverError).slice(0, 160));
+                if (!text.trim()) {
+                    if (serverError) throw makeApiError('HTTP_ERROR', 'igseek', 0, String(serverError).slice(0, 160));
+                    // Сервер закрыл соединение, ничего не прислав
+                    throw makeApiError('EMPTY_REPLY', 'igseek');
+                }
+                if (!finished && !/\[статы/i.test(text)) {
+                    // Ответ оборвался: короткий обрывок повторяем, длинный показываем до конца последнего предложения
+                    const trimmed = trimToLastSentence(text);
+                    if (trimmed.length < 400) throw makeApiError('CUT_REPLY', 'igseek');
+                    return trimmed;
                 }
                 return text;
+            }
+
+            function trimToLastSentence(text) {
+                const t = String(text || '').replace(/\s+$/, '');
+                const re = /[.!?…][»"”)]?(?=\s|$)/g;
+                let last = -1, m;
+                while ((m = re.exec(t))) last = m.index + m[0].length;
+                return last > 0 ? t.slice(0, last) : t;
             }
 
             async function callLlmBackend(systemPrompt, conversationPrompt, signal) {
@@ -4850,7 +4887,7 @@ function renderFullscreenChat() {
                 const timeoutId = setTimeout(function () {
                     timedOut = true;
                     if (currentAbortController) currentAbortController.abort();
-                }, isDefaultModelMode() ? 150000 : 90000);
+                }, isDefaultModelMode() ? 240000 : 90000);
 
                 const typingBar = document.getElementById('chatTypingBar');
                 const typingText = document.getElementById('typingText');
@@ -4953,7 +4990,19 @@ function renderFullscreenChat() {
 
 
                 try {
-                    const rawResponse = await callLlmBackend(systemPrompt, conversationPrompt, myCtrl.signal);
+                    // До 3 попыток: сервер нейросети иногда молчит, обрывает ответ или пишет, что перегружен
+                    let rawResponse = '';
+                    for (let attempt = 1; ; attempt++) {
+                        try {
+                            rawResponse = await callLlmBackend(systemPrompt, conversationPrompt, myCtrl.signal);
+                            break;
+                        } catch (callErr) {
+                            if (attempt >= 3 || !isRetryableApiError(callErr) || myCtrl.signal.aborted || myCtrl !== currentAbortController) throw callErr;
+                            typingText.textContent = 'Сервер нейросети не ответил, пробую ещё раз (' + (attempt + 1) + ' из 3)...';
+                            await new Promise(function (r) { setTimeout(r, 2500 * attempt); });
+                            if (myCtrl.signal.aborted || myCtrl !== currentAbortController) throw callErr;
+                        }
+                    }
                     if (myCtrl !== currentAbortController) return;
                     const withoutThink = String(rawResponse || '')
                         .replace(/<think>[\s\S]*?<\/think>/gi, '')
