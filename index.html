@@ -4591,8 +4591,8 @@ function renderFullscreenChat() {
                 if (err.provider === 'igseek') {
                     const d = String(err.detail || '').toLowerCase();
                     if (code === 'EMPTY_REPLY' || code === 'CUT_REPLY') return 'нейросеть не успела прислать ответ. Нажми «Свайпнуть» или отправь сообщение ещё раз';
-                    if (code === 'BAD_KEY') return 'сервер нейросети не принял ключ ApiMira (401). Проверь секрет APIMIRA_API_KEY в настройках воркера Cloudflare';
-                    if (code === 'NO_CREDITS') return 'на балансе ApiMira закончились деньги (402). Пополни баланс в кабинете ApiMira';
+                    if (code === 'BAD_KEY') return 'сервер нейросети не принял ключ (401). Проверь секрет с ключом в настройках воркера Cloudflare (AIKEYS_API_KEY)';
+                    if (code === 'NO_CREDITS') return 'у ключа нейросети закончились деньги или лимит (402). Пополни баланс у продавца ключа';
                     if (status403(err)) return 'сервер нейросети отказал в доступе (403)' + tail;
                     if (code === 'RATE_LIMIT') return 'слишком много запросов подряд (429). Подожди минуту и попробуй снова';
                     if (code === 'SERVER_DOWN' || /temporar|unavailable|overload|try again/.test(d)) return 'сервер нейросети сейчас перегружен. Подожди минуту и попробуй ещё раз';
