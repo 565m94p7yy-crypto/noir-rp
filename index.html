@@ -2714,6 +2714,12 @@
                             <option value="G/G">G/G (Фемслэш)</option>
                         </select>
                     </div>
+                    <div class="field-group">
+                        <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:14px;line-height:1.45;">
+                            <input type="checkbox" id="newCharAdult" style="margin-top:2px;width:18px;height:18px;flex:0 0 auto;">
+                            <span>🔞 Персонаж для раздела 18+<br><span style="color:var(--text-muted);font-size:12px;">Откровенные сцены. Только если персонажу 18 лет или больше: укажи возраст числом.</span></span>
+                        </label>
+                    </div>
                 </div>
                 <div class="field-group">
                     <label class="field-label">Сеттинг и место действия</label>
@@ -2770,6 +2776,12 @@
                             <option value="B/B">B/B (Слэш)</option>
                             <option value="G/G">G/G (Фемслэш)</option>
                         </select>
+                    </div>
+                    <div class="field-group">
+                        <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:14px;line-height:1.45;">
+                            <input type="checkbox" id="editCharAdult" style="margin-top:2px;width:18px;height:18px;flex:0 0 auto;">
+                            <span>🔞 Персонаж для раздела 18+<br><span style="color:var(--text-muted);font-size:12px;">Откровенные сцены. Только если персонажу 18 лет или больше: укажи возраст числом.</span></span>
+                        </label>
                     </div>
                 </div>
                 <div class="field-group">
@@ -4441,6 +4453,18 @@
             function storageGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
             function storageSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
+            // Можно ли сделать персонажа 18+: возраст числом от 18 и никаких признаков несовершеннолетия
+            const MINOR_RE = /школьни|подрост|несовершеннолет|ребён|ребен|малолет|лоли|шота|(^|[^\d])(1[0-7]|[1-9])\s*-?\s*(лет|год)|класс(а|е|ник|ница)(?![а-яё])/i;
+            function adultAgeProblem(ch) {
+                const ageText = String(ch.age || '');
+                const m = ageText.match(/\d+/);
+                if (!m) return 'Для раздела 18+ укажи возраст персонажа числом, например «23 года».';
+                if (Number(m[0]) < 18) return 'В раздел 18+ можно только персонажей от 18 лет.';
+                const text = [ch.age, ch.bio, ch.persona, ch.setting, ch.starter].join(' ');
+                if (MINOR_RE.test(text)) return 'В описании есть признаки несовершеннолетнего персонажа. Такого персонажа нельзя сделать 18+.';
+                return '';
+            }
+
             function isAdultConfirmed() { return storageGet(ADULT_KEY) === '1'; }
             function confirmAdultSection() {
                 if (isAdultConfirmed()) return true;
@@ -4727,6 +4751,8 @@ function renderFullscreenChat() {
                 document.getElementById('editCharAge').value = c.age || '';
                 document.getElementById('editCharTrope').value = c.trope || '';
                 document.getElementById('editCharPairing').value = c.pairing || 'Любой';
+                const editAdultEl = document.getElementById('editCharAdult');
+                if (editAdultEl) editAdultEl.checked = !!c.adult;
                 document.getElementById('editCharSetting').value = c.setting || '';
                 document.getElementById('editCharBio').value = c.bio || '';
                 document.getElementById('editCharSpeech').value = c.speechStyle || '';
@@ -5933,6 +5959,15 @@ function renderFullscreenChat() {
                     c.speechStyle = document.getElementById('editCharSpeech').value.trim();
                     c.starter = newStarter;
                     c.persona = 'Ты ' + c.name + '. ' + c.bio;
+                    const wantAdult = !!(document.getElementById('editCharAdult') || {}).checked;
+                    if (wantAdult) {
+                        const problem = adultAgeProblem(c);
+                        if (problem) { showToast(problem, 6000); return; }
+                        if (!confirmAdultSection()) return;
+                    }
+                    const adultChanged = !!c.adult !== wantAdult;
+                    c.adult = wantAdult;
+                    if (adultChanged) state.activeTab = wantAdult ? 'adult' : 'chars';
 
                     if (state.chats[c.id]) {
                         state.chats[c.id].sceneContext = c.setting;
@@ -6050,8 +6085,15 @@ function renderFullscreenChat() {
                         persona: 'Ты ' + name + '. ' + bioVal,
                         starter: starter
                     };
+                    if ((document.getElementById('newCharAdult') || {}).checked) {
+                        newChar.age = document.getElementById('newCharAge').value.trim();
+                        const problem = adultAgeProblem(newChar);
+                        if (problem) { showToast(problem, 6000); return; }
+                        if (!confirmAdultSection()) return;
+                        newChar.adult = true;
+                    }
                     state.characters.unshift(newChar);
-                    state.activeTab = 'chars';
+                    state.activeTab = newChar.adult ? 'adult' : 'chars';
                     closeAllModals();
                     await persistAll();
                     renderAll();
@@ -6313,6 +6355,7 @@ function renderFullscreenChat() {
                     starter: c.starter,
                     thought: c.thought,
                     photoHint: c.photoHint,
+                    adult: !!c.adult,
                     avatar: await serverAvatar(c.avatar),
                     adultConfirmed: true
                 };
